@@ -17,7 +17,8 @@ const canvas = document.getElementById('chart');
 const labelEl = document.getElementById('chart-label');
 const labelTextEl = document.getElementById('chart-label-text');
 
-// Menu data: center + 3 outer segments (Chrome-style palette)
+// Menu data: one center disc plus one outer sector per project. Sector
+// angles are derived at build time (360° / N), so adding an entry is enough.
 const MENU = [
   {
     id: 'about',
@@ -35,8 +36,7 @@ const MENU = [
     href: 'proyectos.html#agents-manager',
     color: 0xff3355, // neon red
     css: '#ffffff',
-    sr: 'sr-p1',
-    center: 90
+    sr: 'sr-p1'
   },
   {
     id: 'p2',
@@ -45,8 +45,7 @@ const MENU = [
     href: 'proyectos.html#qa-flow-checker',
     color: 0xffe600, // neon yellow
     css: '#ffffff',
-    sr: 'sr-p2',
-    center: -30
+    sr: 'sr-p2'
   },
   {
     id: 'p3',
@@ -55,8 +54,7 @@ const MENU = [
     href: 'proyectos.html#jira-trace-mapper',
     color: 0x2bff88, // neon green
     css: '#ffffff',
-    sr: 'sr-p3',
-    center: 210
+    sr: 'sr-p3'
   },
   {
     id: 'p4',
@@ -65,8 +63,7 @@ const MENU = [
     href: 'proyectos.html#harness-tweaker',
     color: 0x9b5cff, // neon violet
     css: '#ffffff',
-    sr: 'sr-p4',
-    center: 0
+    sr: 'sr-p4'
   }
 ];
 
@@ -177,6 +174,13 @@ function init(renderer) {
   const segments = MENU.filter((m) => m.kind === 'segment');
   // Sectors are equal slices of the ring: 360° / N, minus a small gap.
   const SECTOR = (Math.PI * 2) / segments.length;
+  // Each sector's centre angle is derived from its position in MENU (no
+  // hardcoded angles to forget when a project is added). Angles run
+  // clockwise-negative so one ArrowRight step (+SECTOR) lands exactly on
+  // the next entry; the first one loads facing the camera.
+  segments.forEach((m, i) => {
+    m.center = -i * (360 / segments.length);
+  });
 
   const meshes = [];
 
