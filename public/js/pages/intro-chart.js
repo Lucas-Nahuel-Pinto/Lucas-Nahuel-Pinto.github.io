@@ -4,6 +4,10 @@
  * Sectors are menu entries; hovering/selecting one stretches it upward and
  * shows its label, clicking navigates. Side arrows, arrow keys and the
  * mouse wheel rotate the chart.
+ *
+ * Sectors are equal slices (360° / number of segments): adding a project
+ * only means adding a MENU entry — geometry, arrows, nav order and the
+ * board-row highlight all derive from that list.
  */
 
 import * as THREE from '/assets/vendor/three.module.min.js';
@@ -53,6 +57,16 @@ const MENU = [
     css: '#ffffff',
     sr: 'sr-p3',
     center: 210
+  },
+  {
+    id: 'p4',
+    kind: 'segment',
+    label: 'Harness Tweaker',
+    href: 'proyectos.html#harness-tweaker',
+    color: 0x9b5cff, // neon violet
+    css: '#ffffff',
+    sr: 'sr-p4',
+    center: 0
   }
 ];
 
@@ -160,12 +174,16 @@ function init(renderer) {
     curveSegments: 64
   };
 
+  const segments = MENU.filter((m) => m.kind === 'segment');
+  // Sectors are equal slices of the ring: 360° / N, minus a small gap.
+  const SECTOR = (Math.PI * 2) / segments.length;
+
   const meshes = [];
 
-  // 3 outer segments (interactive)
-  MENU.filter((m) => m.kind === 'segment').forEach((m) => {
-    const a1 = (m.center - 60) * DEG + GAP / 2;
-    const a2 = (m.center + 60) * DEG - GAP / 2;
+  // Outer segments (interactive), one per project.
+  segments.forEach((m) => {
+    const a1 = (m.center * DEG) - SECTOR / 2 + GAP / 2;
+    const a2 = (m.center * DEG) + SECTOR / 2 - GAP / 2;
     const geo = new THREE.ExtrudeGeometry(sectorShape(R_IN, R_OUT, a1, a2), extrude);
     const mat = new THREE.MeshStandardMaterial({
       color: m.color,
@@ -238,7 +256,7 @@ function init(renderer) {
 
   // Sectors that present a "clickable" hand cursor on hover.
   // Keep in sync with MENU entries that are meant to read as links.
-  const POINTER_HOVER_IDS = new Set(['about', 'p1', 'p2', 'p3']);
+  const POINTER_HOVER_IDS = new Set(MENU.map((m) => m.id));
   let selected = null; // mesh tapped (touch)
   let focused = null; // mesh whose sr link has keyboard focus
 
@@ -345,7 +363,7 @@ function init(renderer) {
   });
 
   // ---------- Scroll / arrow keys / side arrows: rotate the menu ----------
-  const MENU_STEP = (Math.PI * 2) / 3; // one sector position per click
+  const MENU_STEP = SECTOR; // one sector position per click
   // Camera sits at (5.5, 4.5, 5.5): horizontal direction +X/+Z (45deg).
   // A sector with local center angle C points at world angle C+z, so
   // z = -45deg - C puts it exactly in front of the user.
@@ -357,7 +375,7 @@ function init(renderer) {
   group.rotation.z = targetZ;
 
   // Traversal order: the center (My Methodology) is part of the arrow list too.
-  const NAV_ORDER = ['about', 'p1', 'p2', 'p3'];
+  const NAV_ORDER = MENU.map((m) => m.id);
   let navIdx = 1; // first segment is in front at load
 
   // One click = one position, endlessly, in the requested direction.
@@ -395,7 +413,7 @@ function init(renderer) {
   });
 
   // ---------- Board rows drive the same highlight ----------
-  // The painted Projects panel lists the same three projects as the outer
+  // The painted Projects panel lists the same projects as the outer
   // sectors, so rows and sectors match by href (never by order). A row
   // under the pointer — or holding keyboard focus — turns its sector to
   // face the user, stretches it and shows its name above the chart,

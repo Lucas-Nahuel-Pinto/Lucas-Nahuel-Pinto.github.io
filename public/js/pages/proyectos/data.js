@@ -59,5 +59,23 @@ export const PROJECTS = [
         'MCPs went uncontrolled, models were inherited out of habit, and scripts were opaque: with no view of what was installed, operating the harness depended on its author.',
       metricLabel: 'for any agent harness'
     }
+  },
+  {
+    slug: 'harness-tweaker',
+    title: 'Harness Tweaker',
+    accent: '#9b5cff',
+    icon: 'sliders',
+    idea:
+      'La idea: ajustar un arnés de agentes obligaba a editar archivos a mano y probar de nuevo, sin forma de comparar configuraciones ni volver atrás. Armé una herramienta que deja variar un arnés a la vez —modelo, skills, subagentes— con vista previa del cambio y reversión en un clic.',
+    problems:
+      'Cada ajuste al arnés era a ciegas: sin diff no se sabía qué cambió, y sin reversión un experimento malo costaba una tarde entera de retrabajo.',
+    metric: { value: '1 clic', label: 'para probar y revertir un ajuste' },
+    en: {
+      idea:
+        'The idea: tweaking an agent harness meant editing files by hand and testing again, with no way to compare configurations or roll back. I built a tool that varies one harness at a time —model, skills, subagents— with a preview of the change and one-click revert.',
+      problems:
+        'Every harness tweak was blind: without a diff you could not tell what changed, and without a revert a bad experiment cost a whole afternoon of rework.',
+      metricLabel: 'to try and revert a tweak'
+    }
   }
 ];

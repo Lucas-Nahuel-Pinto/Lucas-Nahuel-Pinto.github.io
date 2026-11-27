@@ -50,6 +50,11 @@
   background: #f92312;
 }
 
+/* Harness Tweaker: no hero video yet — flat violet field. */
+.slide[data-slug="harness-tweaker"] .slide-media {
+  background: #9b5cff;
+}
+
 .slide-media video {
   position: absolute;
   inset: 0;
