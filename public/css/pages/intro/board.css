@@ -181,6 +181,51 @@
   transform: translateX(-16px);
 }
 
+/* Stepping backwards mirrors the motion: the incoming slide arrives from the
+   left and the outgoing one leaves to the right. */
+#board-slider.is-reverse .board-slide:not(.is-active) .board-slide-text {
+  transform: translateX(-16px);
+}
+
+#board-slider.is-reverse .board-slide.is-leaving .board-slide-text {
+  transform: translateX(16px);
+}
+
+/* Side arrows: same glass recipe as the pie's own arrows, so the board reads
+   as another HUD surface. */
+.board-menu .board-arrow {
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+}
+
+.board-menu .board-arrow-bg {
+  fill: rgba(2, 34, 82, 0.62);
+  stroke: rgba(126, 232, 255, 0.8);
+  stroke-width: 1.2;
+  transition: fill 0.15s ease, stroke 0.15s ease;
+}
+
+.board-menu .board-arrow:hover .board-arrow-bg,
+.board-menu .board-arrow:focus-visible .board-arrow-bg {
+  fill: rgba(0, 96, 200, 0.8);
+  stroke: #eaf9ff;
+}
+
+.board-menu .board-arrow-icon {
+  fill: none;
+  stroke: #eaf9ff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.board-menu .board-arrow:focus-visible .board-arrow-bg {
+  stroke: #facc15;
+  stroke-width: 1.8;
+}
+
 .board-pager .pager-dot {
   fill: rgba(126, 240, 255, 0.5);
   transition: fill 0.3s ease;

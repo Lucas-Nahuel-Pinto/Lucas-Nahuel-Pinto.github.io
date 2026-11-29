@@ -386,6 +386,18 @@
             <rect class="pager-dot" x="1246" y="393" width="18" height="5" rx="2.5" transform="rotate(3.5 1255 395.5)" />
             <rect class="pager-dot" x="1272" y="393" width="18" height="5" rx="2.5" transform="rotate(3.5 1281 395.5)" />
           </g>
+
+          <!-- Side arrows: step one section back/forward. They sit above the
+               slide links (painted last) and carry their own handler, so a
+               click on them never navigates. -->
+          <g class="board-arrow board-arrow--prev" role="button" tabindex="0" aria-label="Sección anterior" data-i18n-aria="prevSection">
+            <rect class="board-arrow-bg" x="1101" y="281" width="34" height="34" rx="7" />
+            <path class="board-arrow-icon" d="M1123 291 L1114 299 L1123 307" />
+          </g>
+          <g class="board-arrow board-arrow--next" role="button" tabindex="0" aria-label="Sección siguiente" data-i18n-aria="nextSection">
+            <rect class="board-arrow-bg" x="1335" y="284" width="34" height="34" rx="7" />
+            <path class="board-arrow-icon" d="M1347 294 L1356 302 L1347 310" />
+          </g>
         </g>
       </svg>
 
