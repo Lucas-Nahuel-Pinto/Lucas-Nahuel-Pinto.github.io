@@ -176,7 +176,9 @@
   transform: translateX(0);
 }
 
-.board-slide.is-leaving .board-slide-text {
+/* Only a slide that is no longer live can play the leave animation; an active
+   slide always wins, so a fast run never shows an empty panel. */
+.board-slide.is-leaving:not(.is-active) .board-slide-text {
   opacity: 0;
   transform: translateX(-16px);
 }
@@ -185,6 +187,12 @@
    left and the outgoing one leaves to the right. */
 #board-slider.is-reverse .board-slide:not(.is-active) .board-slide-text {
   transform: translateX(-16px);
+}
+
+/* A burst of steps swaps titles with no fade: the 450ms transition can't keep
+   up with a fast scroll and the panel would read as empty. */
+#board-slider.is-instant .board-slide-text {
+  transition: none;
 }
 
 #board-slider.is-reverse .board-slide.is-leaving .board-slide-text {

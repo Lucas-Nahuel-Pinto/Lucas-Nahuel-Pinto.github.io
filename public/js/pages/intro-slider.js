@@ -16,6 +16,9 @@ const TRANSITION_MS = 450;
 // rest of the gesture so one flick never skips several slides.
 const WHEEL_THRESHOLD = 40;
 const WHEEL_LOCK_MS = TRANSITION_MS + 150;
+// Two steps closer than one full transition count as a burst: the fade can't
+// keep up, so the board swaps titles instantly until the burst stops.
+const FAST_STEP_MS = TRANSITION_MS;
 
 export function initBoardSlider() {
   const board = document.getElementById('board-slider');
@@ -28,7 +31,11 @@ export function initBoardSlider() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0;
   let timer = null;
-  let leavingTimer = null;
+  // One leave timer per slide: a fast run can overlap transitions, and a
+  // shared timer would leave earlier slides stuck mid-leave.
+  const leaveTimers = new Map();
+  let lastStepAt = 0;
+  let instantTimer = null;
 
   function paintPager() {
     dots.forEach((dot, i) => dot.classList.toggle('is-active', i === index));
@@ -37,15 +44,33 @@ export function initBoardSlider() {
   /** Show one slide. `direction` only flips which side the titles travel. */
   function show(next, direction = 1) {
     if (next === index || next < 0 || next >= slides.length) return;
+    const now = Date.now();
+    // A burst of steps outruns the fade, which reads as empty slides: drop the
+    // transition until the burst goes quiet, then fade normally again.
+    if (now - lastStepAt < FAST_STEP_MS) {
+      board.classList.add('is-instant');
+      clearTimeout(instantTimer);
+      instantTimer = setTimeout(() => board.classList.remove('is-instant'), FAST_STEP_MS + 150);
+    }
+    lastStepAt = now;
     board.classList.toggle('is-reverse', direction < 0);
     const previous = slides[index];
-    slides[next].classList.add('is-active');
+    const incoming = slides[next];
+    // Stepping quickly can land on a slide that is still mid-leave: drop the
+    // stale class (and its timer) so its title is visible again.
+    incoming.classList.remove('is-leaving');
+    clearTimeout(leaveTimers.get(incoming));
+    leaveTimers.delete(incoming);
+    incoming.classList.add('is-active');
     previous.classList.remove('is-active');
     // Outgoing slide leaves while the incoming one arrives; the class is
     // dropped once its transition is done.
     previous.classList.add('is-leaving');
-    clearTimeout(leavingTimer);
-    leavingTimer = setTimeout(() => previous.classList.remove('is-leaving'), TRANSITION_MS + 60);
+    clearTimeout(leaveTimers.get(previous));
+    leaveTimers.set(previous, setTimeout(() => {
+      previous.classList.remove('is-leaving');
+      leaveTimers.delete(previous);
+    }, TRANSITION_MS + 60));
     index = next;
     paintPager();
   }
