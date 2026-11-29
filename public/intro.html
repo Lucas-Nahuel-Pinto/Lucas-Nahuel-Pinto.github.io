@@ -302,27 +302,91 @@
           </g>
         </g>
 
-        <!-- Logros board: the painted "Test Execution" screen is a link.
+        <!-- Logros board: the painted "Test Execution" screen rotates through
+             four sections (Logros, Experiencia, Habilidades, Contactar).
              Transparent overlay — the artwork shows through untouched.
              The painted screen is a TRAPEZOID (left edge 161px tall, right
              edge 223px), so its box can't be an affine rect: both polygons
              carry the 4 vertices measured off mainPage-bg-night.jpg
              (TL 1082,202 / TR 1390,174 / BR 1390,421 / BL 1078,383) —
-             edit each point independently to re-register the box. -->
-        <a class="board-link" href="about.html#resueltos" data-no-zoom aria-label="Ir a Logros" data-i18n-aria="goToAchievements">
-          <!-- Invisible hit area: frame glow centerline -->
-          <polygon class="board-hit" points="1082,202 1390,174 1390,421 1078,383" />
-          <!-- Hover halo: same quad inset 11px, just inside the glow -->
-          <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
-          <!-- Title and chevron ride the same perspective: each is a
-               least-squares affine of the homography into the halo quad -->
-          <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,222.1906)">
-            <text class="board-link-title" x="150" y="18" text-anchor="middle" data-i18n="achievements">Logros</text>
+             edit each point independently to re-register the box.
+             js/pages/intro-slider.js advances the slides every 5s and pauses
+             while the pointer or the keyboard focus rests on the board. -->
+        <g id="board-slider">
+          <g class="board-slide is-active">
+            <a class="board-link" href="about.html#resueltos" data-no-zoom aria-label="Ir a Logros" data-i18n-aria="goToAchievements">
+              <!-- Invisible hit area: frame glow centerline -->
+              <polygon class="board-hit" points="1082,202 1390,174 1390,421 1078,383" />
+              <!-- Hover halo: same quad inset 11px, just inside the glow -->
+              <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
+              <!-- Title and chevron ride the same perspective: each is a
+                   least-squares affine of the homography into the halo quad.
+                   .board-slide-text is the animated wrapper (CSS transform). -->
+              <g class="board-slide-text">
+                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,222.1906)">
+                  <text class="board-link-title" x="150" y="18" text-anchor="middle" data-i18n="achievements">Logros</text>
+                </g>
+              </g>
+              <g transform="matrix(0.9613,-0.1432,-0.0043,0.9031,1035.0991,214.7926)">
+                <path class="board-link-chev" d="M294 42 L306 54 L294 66" />
+              </g>
+            </a>
           </g>
-          <g transform="matrix(0.9613,-0.1432,-0.0043,0.9031,1035.0991,214.7926)">
-            <path class="board-link-chev" d="M294 42 L306 54 L294 66" />
+
+          <g class="board-slide">
+            <a class="board-link" href="about.html#experiencia" data-no-zoom aria-label="Ir a Experiencia" data-i18n-aria="goToExperience">
+              <polygon class="board-hit" points="1082,202 1390,174 1390,421 1078,383" />
+              <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
+              <g class="board-slide-text">
+                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,222.1906)">
+                  <text class="board-link-title" x="150" y="18" text-anchor="middle" data-i18n="experience">Experiencia</text>
+                </g>
+              </g>
+              <g transform="matrix(0.9613,-0.1432,-0.0043,0.9031,1035.0991,214.7926)">
+                <path class="board-link-chev" d="M294 42 L306 54 L294 66" />
+              </g>
+            </a>
           </g>
-        </a>
+
+          <g class="board-slide">
+            <a class="board-link" href="about.html#herramientas" data-no-zoom aria-label="Ir a Habilidades" data-i18n-aria="goToSkills">
+              <polygon class="board-hit" points="1082,202 1390,174 1390,421 1078,383" />
+              <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
+              <g class="board-slide-text">
+                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,222.1906)">
+                  <text class="board-link-title" x="150" y="18" text-anchor="middle" data-i18n="tools">Habilidades</text>
+                </g>
+              </g>
+              <g transform="matrix(0.9613,-0.1432,-0.0043,0.9031,1035.0991,214.7926)">
+                <path class="board-link-chev" d="M294 42 L306 54 L294 66" />
+              </g>
+            </a>
+          </g>
+
+          <g class="board-slide">
+            <a class="board-link" href="about.html#contacto" data-no-zoom aria-label="Ir a Contactar" data-i18n-aria="goToContact">
+              <polygon class="board-hit" points="1082,202 1390,174 1390,421 1078,383" />
+              <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
+              <g class="board-slide-text">
+                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,222.1906)">
+                  <text class="board-link-title" x="150" y="18" text-anchor="middle" data-i18n="contact">Contactar</text>
+                </g>
+              </g>
+              <g transform="matrix(0.9613,-0.1432,-0.0043,0.9031,1035.0991,214.7926)">
+                <path class="board-link-chev" d="M294 42 L306 54 L294 66" />
+              </g>
+            </a>
+          </g>
+
+          <!-- Pager: which of the four sections is on screen. Decorative —
+               the four slides above are the real, focusable links. -->
+          <g class="board-pager" aria-hidden="true">
+            <rect class="pager-dot is-active" x="1194" y="393" width="18" height="5" rx="2.5" transform="rotate(3.5 1203 395.5)" />
+            <rect class="pager-dot" x="1220" y="393" width="18" height="5" rx="2.5" transform="rotate(3.5 1229 395.5)" />
+            <rect class="pager-dot" x="1246" y="393" width="18" height="5" rx="2.5" transform="rotate(3.5 1255 395.5)" />
+            <rect class="pager-dot" x="1272" y="393" width="18" height="5" rx="2.5" transform="rotate(3.5 1281 395.5)" />
+          </g>
+        </g>
       </svg>
 
       <!-- Real links: keyboard, SEO and semantic layer over the 3D canvas -->

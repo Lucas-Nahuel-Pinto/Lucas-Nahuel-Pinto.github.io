@@ -4,12 +4,14 @@ import { initPageLoader, showLoader } from '/js/lib/loader.js';
 import { initPageTransitions, setPageExitAnimation, VEIL_FADE_MS, wait } from '/js/lib/transitions.js';
 import { zoomPageOut } from '/js/lib/page-zoom.js';
 import { initBoardListScroll } from '/js/pages/intro-board.js';
+import { initBoardSlider } from '/js/pages/intro-slider.js';
 
 initPageLoader();
 initPageTransitions();
 initLangSwitch();
 initThemeSwitch();
 initBoardListScroll();
+initBoardSlider();
 
 // ---------- Exit dive (intro -> About) ----------
 // Scaling #page-zoom moves the WHOLE scene — background, navbar, chart and

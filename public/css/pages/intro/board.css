@@ -148,3 +148,51 @@
 .board-menu a:focus-visible .board-link-chev {
   opacity: 1;
 }
+
+/* --- Logros board: rotating sections ---
+   Four stacked slides share the same hit quad; only the live one takes the
+   pointer. The title rides in .board-slide-text so it can slide in and out
+   without touching the perspective matrix on its inner group. */
+.board-slide {
+  pointer-events: none;
+}
+
+.board-slide.is-active {
+  pointer-events: auto;
+}
+
+.board-slide:not(.is-active) a {
+  pointer-events: none;
+}
+
+.board-slide-text {
+  opacity: 0;
+  transform: translateX(16px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.board-slide.is-active .board-slide-text {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.board-slide.is-leaving .board-slide-text {
+  opacity: 0;
+  transform: translateX(-16px);
+}
+
+.board-pager .pager-dot {
+  fill: rgba(126, 240, 255, 0.5);
+  transition: fill 0.3s ease;
+}
+
+.board-pager .pager-dot.is-active {
+  fill: #eaf9ff;
+  filter: drop-shadow(0 0 3px rgba(160, 245, 255, 0.9));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board-slide-text {
+    transition: none;
+  }
+}
