@@ -25,7 +25,6 @@ export function initBoardSlider() {
   if (!board) return;
 
   const slides = Array.from(board.querySelectorAll('.board-slide'));
-  const dots = Array.from(board.querySelectorAll('.pager-dot'));
   if (slides.length < 2) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -36,10 +35,6 @@ export function initBoardSlider() {
   const leaveTimers = new Map();
   let lastStepAt = 0;
   let instantTimer = null;
-
-  function paintPager() {
-    dots.forEach((dot, i) => dot.classList.toggle('is-active', i === index));
-  }
 
   /** Show one slide. `direction` only flips which side the titles travel. */
   function show(next, direction = 1) {
@@ -72,7 +67,6 @@ export function initBoardSlider() {
       leaveTimers.delete(previous);
     }, TRANSITION_MS + 60));
     index = next;
-    paintPager();
   }
 
   function step(direction) {
@@ -140,6 +134,5 @@ export function initBoardSlider() {
     });
   });
 
-  paintPager();
   start();
 }

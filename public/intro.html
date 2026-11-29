@@ -225,6 +225,16 @@
         aria-label="Seleccionar proyecto"
         data-i18n-aria="selectProject"
       >
+        <defs>
+          <!-- Soft dark lens behind the section icon: the glyph is white line
+               art over the painted chart, and this keeps it legible on the
+               bright bars without drawing a box around it. -->
+          <radialGradient id="board-icon-scrim" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#021a3a" stop-opacity="0.5" />
+            <stop offset="45%" stop-color="#021a3a" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="#021a3a" stop-opacity="0" />
+          </radialGradient>
+        </defs>
         <!-- Projects board: project menu.
              Panel-local coordinates (340x216) mapped onto the board's quad.
              The painted frame has real perspective (its edges converge), so
@@ -313,16 +323,29 @@
              js/pages/intro-slider.js advances the slides every 5s and pauses
              while the pointer or the keyboard focus rests on the board. -->
         <g id="board-slider">
+          <!-- Fixed lens under the icons, so the glyph always sits on the same
+               soft shadow no matter which slide is live. -->
+          <circle class="board-icon-lens" cx="12" cy="12" r="11.5" fill="url(#board-icon-scrim)" aria-hidden="true" transform="translate(1235,297) rotate(-2) scale(2.3) translate(-12,-12)" />
           <g class="board-slide is-active">
             <a class="board-link" href="about.html#resueltos" data-no-zoom aria-label="Ir a Logros" data-i18n-aria="goToAchievements">
               <!-- Invisible hit area: frame glow centerline -->
               <polygon class="board-hit" points="1082,202 1390,174 1390,421 1078,383" />
               <!-- Hover halo: same quad inset 11px, just inside the glow -->
               <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
-              <!-- Title and chevron ride the same perspective: each is a
-                   least-squares affine of the homography into the halo quad.
-                   .board-slide-text is the animated wrapper (CSS transform). -->
+              <!-- Icon, title and chevron ride the same perspective: the icon
+                   is hand-drawn line art on a 24x24 grid, scaled and centred on
+                   the panel; the texts are least-squares affines of the
+                   homography into the halo quad. .board-slide-text is the
+                   animated wrapper (CSS transform). -->
               <g class="board-slide-text">
+                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,297) rotate(-2) scale(2.3) translate(-12,-12)">
+                  <path d="M8 3.5h8v4.2a4 4 0 0 1-8 0z" />
+                  <path d="M8 5H5.2a2.6 2.6 0 0 0 2.7 3.7" />
+                  <path d="M16 5h2.8a2.6 2.6 0 0 1-2.7 3.7" />
+                  <path d="M12 11.7v4.1" />
+                  <path d="M9.4 15.8h5.2v4.6H9.4z" />
+                  <path d="M8.2 20.4h7.6" />
+                </g>
                 <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,222.1906)">
                   <text class="board-link-title" x="150" y="18" text-anchor="middle" data-i18n="achievements">Logros</text>
                 </g>
@@ -338,6 +361,11 @@
               <polygon class="board-hit" points="1082,202 1390,174 1390,421 1078,383" />
               <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
               <g class="board-slide-text">
+                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,297) rotate(-2) scale(2.3) translate(-12,-12)">
+                  <path d="M5 7.6h14a1.6 1.6 0 0 1 1.6 1.6v9.2A1.6 1.6 0 0 1 19 20H5a1.6 1.6 0 0 1-1.6-1.6V9.2A1.6 1.6 0 0 1 5 7.6z" />
+                  <path d="M9 7.6V6.2A1.6 1.6 0 0 1 10.6 4.6h2.8A1.6 1.6 0 0 1 15 6.2v1.4" />
+                  <path d="M10.2 12.4h3.6v3h-3.6z" />
+                </g>
                 <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,222.1906)">
                   <text class="board-link-title" x="150" y="18" text-anchor="middle" data-i18n="experience">Experiencia</text>
                 </g>
@@ -353,6 +381,12 @@
               <polygon class="board-hit" points="1082,202 1390,174 1390,421 1078,383" />
               <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
               <g class="board-slide-text">
+                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,297) rotate(-2) scale(2.3) translate(-12,-12)">
+                  <circle cx="12" cy="12" r="6.2" />
+                  <circle cx="12" cy="12" r="2.2" />
+                  <path class="icon-tooth" d="M18.2 12h2.9M12 18.2v2.9M5.8 12H2.9M12 5.8V2.9" />
+                  <path class="icon-tooth" d="M16.38 16.38 18.44 18.44M7.62 16.38 5.56 18.44M7.62 7.62 5.56 5.56M16.38 7.62 18.44 5.56" />
+                </g>
                 <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,222.1906)">
                   <text class="board-link-title" x="150" y="18" text-anchor="middle" data-i18n="tools">Habilidades</text>
                 </g>
@@ -368,6 +402,10 @@
               <polygon class="board-hit" points="1082,202 1390,174 1390,421 1078,383" />
               <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
               <g class="board-slide-text">
+                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,297) rotate(-2) scale(2.3) translate(-12,-12)">
+                  <path d="M5 5.8h14a1.6 1.6 0 0 1 1.6 1.6v9.2A1.6 1.6 0 0 1 19 18.2H5a1.6 1.6 0 0 1-1.6-1.6V7.4A1.6 1.6 0 0 1 5 5.8z" />
+                  <path d="M3.6 7.2 12 13.4 20.4 7.2" />
+                </g>
                 <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,222.1906)">
                   <text class="board-link-title" x="150" y="18" text-anchor="middle" data-i18n="contact">Contactar</text>
                 </g>
@@ -378,25 +416,17 @@
             </a>
           </g>
 
-          <!-- Pager: which of the four sections is on screen. Decorative —
-               the four slides above are the real, focusable links. -->
-          <g class="board-pager" aria-hidden="true">
-            <rect class="pager-dot is-active" x="1194" y="393" width="18" height="5" rx="2.5" transform="rotate(3.5 1203 395.5)" />
-            <rect class="pager-dot" x="1220" y="393" width="18" height="5" rx="2.5" transform="rotate(3.5 1229 395.5)" />
-            <rect class="pager-dot" x="1246" y="393" width="18" height="5" rx="2.5" transform="rotate(3.5 1255 395.5)" />
-            <rect class="pager-dot" x="1272" y="393" width="18" height="5" rx="2.5" transform="rotate(3.5 1281 395.5)" />
-          </g>
-
           <!-- Side arrows: step one section back/forward. They sit above the
                slide links (painted last) and carry their own handler, so a
-               click on them never navigates. -->
+               click on them never navigates. Only the chevron is painted; the
+               hit rect is transparent and the ring shows on keyboard focus. -->
           <g class="board-arrow board-arrow--prev" role="button" tabindex="0" aria-label="Sección anterior" data-i18n-aria="prevSection">
-            <rect class="board-arrow-bg" x="1101" y="281" width="34" height="34" rx="7" />
-            <path class="board-arrow-icon" d="M1123 291 L1114 299 L1123 307" />
+            <rect class="board-arrow-hit" x="1100" y="280" width="40" height="40" rx="8" />
+            <path class="board-arrow-icon" d="M1128 289 L1116 300 L1128 311" />
           </g>
           <g class="board-arrow board-arrow--next" role="button" tabindex="0" aria-label="Sección siguiente" data-i18n-aria="nextSection">
-            <rect class="board-arrow-bg" x="1335" y="284" width="34" height="34" rx="7" />
-            <path class="board-arrow-icon" d="M1347 294 L1356 302 L1347 310" />
+            <rect class="board-arrow-hit" x="1329" y="282" width="40" height="40" rx="8" />
+            <path class="board-arrow-icon" d="M1340 291 L1352 302 L1340 313" />
           </g>
         </g>
       </svg>

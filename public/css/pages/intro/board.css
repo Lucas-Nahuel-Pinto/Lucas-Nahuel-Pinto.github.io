@@ -199,49 +199,59 @@
   transform: translateX(16px);
 }
 
-/* Side arrows: same glass recipe as the pie's own arrows, so the board reads
-   as another HUD surface. */
+/* Side arrows: the chevron alone, no container. A transparent rect keeps a
+   comfortable hit target; the ring only appears for keyboard focus. */
 .board-menu .board-arrow {
   pointer-events: auto;
   cursor: pointer;
   outline: none;
 }
 
-.board-menu .board-arrow-bg {
-  fill: rgba(2, 34, 82, 0.62);
-  stroke: rgba(126, 232, 255, 0.8);
-  stroke-width: 1.2;
-  transition: fill 0.15s ease, stroke 0.15s ease;
-}
-
-.board-menu .board-arrow:hover .board-arrow-bg,
-.board-menu .board-arrow:focus-visible .board-arrow-bg {
-  fill: rgba(0, 96, 200, 0.8);
-  stroke: #eaf9ff;
+.board-menu .board-arrow-hit {
+  fill: transparent;
 }
 
 .board-menu .board-arrow-icon {
   fill: none;
-  stroke: #eaf9ff;
-  stroke-width: 2.2;
+  stroke: #d9f8ff;
+  stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
   pointer-events: none;
+  filter: drop-shadow(0 0 3px rgba(120, 230, 255, 0.55));
+  transition: stroke 0.15s ease, filter 0.15s ease;
 }
 
-.board-menu .board-arrow:focus-visible .board-arrow-bg {
+.board-menu .board-arrow:hover .board-arrow-icon {
+  stroke: #ffffff;
+  filter: drop-shadow(0 0 5px rgba(170, 245, 255, 0.95)) drop-shadow(0 0 12px rgba(0, 150, 255, 0.6));
+}
+
+/* Keyboard focus: no box around the chevron, just the chevron itself turning
+   gold with a halo, so the indicator matches the boxless design. */
+.board-menu .board-arrow:focus-visible .board-arrow-icon {
   stroke: #facc15;
-  stroke-width: 1.8;
+  filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.95)) drop-shadow(0 0 14px rgba(250, 204, 21, 0.55));
 }
 
-.board-pager .pager-dot {
-  fill: rgba(126, 240, 255, 0.5);
-  transition: fill 0.3s ease;
+/* Slide icon: hand-drawn line art over the painted chart. The lens under it
+   (see #board-icon-scrim in intro.html) carries the contrast, so the glyph
+   only needs a light glow. */
+.board-slide-icon {
+  fill: none;
+  stroke: #f7feff;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px rgba(150, 240, 255, 0.8));
 }
 
-.board-pager .pager-dot.is-active {
-  fill: #eaf9ff;
-  filter: drop-shadow(0 0 3px rgba(160, 245, 255, 0.9));
+.board-slide-icon .icon-tooth {
+  stroke-width: 1.9;
+}
+
+.board-icon-lens {
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
