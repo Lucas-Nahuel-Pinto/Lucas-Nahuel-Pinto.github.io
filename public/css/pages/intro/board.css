@@ -134,21 +134,6 @@
   stroke: #7ef0ff;
 }
 
-.board-menu .board-link-chev {
-  fill: none;
-  stroke: #eaf9ff;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0.45;
-  transition: opacity 0.15s ease;
-}
-
-.board-menu a:hover .board-link-chev,
-.board-menu a:focus-visible .board-link-chev {
-  opacity: 1;
-}
-
 /* --- Logros board: rotating sections ---
    Four stacked slides share the same hit quad; only the live one takes the
    pointer. The title rides in .board-slide-text so it can slide in and out
