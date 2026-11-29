@@ -229,37 +229,76 @@
              Panel-local coordinates (340x216) mapped onto the board's quad.
              The painted frame has real perspective (its edges converge), so
              each element gets its own best-fit affine of the homography —
-             one matrix per row keeps every row parallel to its own edge. -->
-        <g>
+             one matrix per row keeps every row parallel to its own edge.
+
+             The panel shows three rows but the menu lists one row per
+             project, so the list scrolls instead of shrinking the type:
+             the rows live in #board-list-scroll, clipped to the panel's
+             inner quad, and the bar on the right is a real control
+             (js/pages/intro-board.js). -->
+        <g id="board-projects">
           <g transform="matrix(0.9258,0.0082,0.0626,0.8358,269.6518,215.6371)">
             <text class="panel-title" x="98" y="37" fill="#ffffff" data-i18n="projects">Proyectos</text>
           </g>
 
-          <g transform="matrix(0.9299,-0.0282,0.0623,0.8483,264.5511,235.2481)">
-            <a href="proyectos.html#jira-trace-mapper" aria-label="Ir a Jira Trace Mapper" data-i18n-aria="goToJira">
-              <rect class="row-bg" x="12" y="58" width="318" height="40" rx="8" />
-              <circle cx="30" cy="78" r="8.5" fill="#43e05a" />
-              <text class="row-label" x="47" y="86">Jira Trace Mapper</text>
-              <path class="row-chev" d="M309 72 L315 78 L309 84" fill="none" stroke="#eaf9ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-            </a>
-          </g>
+          <!-- List window: the panel's inner quad in viewBox units (rows at
+               panel-local y 58..184 of the 340x216 panel space). Each row
+               carries its own affine, so a panel-local clip would not map to
+               a single polygon — the window is clipped here instead. -->
+          <clipPath id="board-list-clip" clipPathUnits="userSpaceOnUse">
+            <polygon points="268.16,284.45 584.33,274.86 591.97,371.31 276.24,402.79" />
+          </clipPath>
 
-          <g transform="matrix(0.9293,-0.0603,0.0625,0.8516,264.6319,240.4101)">
-            <a href="proyectos.html#qa-flow-checker" aria-label="Ir a QA Flow Checker" data-i18n-aria="goToQa">
-              <rect class="row-bg" x="12" y="100" width="318" height="40" rx="8" />
-              <circle cx="30" cy="120" r="8.5" fill="#ffd22b" />
-              <text class="row-label" x="47" y="128">QA Flow Checker</text>
-              <path class="row-chev" d="M309 114 L315 120 L309 126" fill="none" stroke="#eaf9ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-            </a>
-          </g>
+          <g clip-path="url(#board-list-clip)">
+            <!-- Pointer/wheel catcher for the gaps between rows: painted
+                 first so the row links stay on top of it. -->
+            <rect class="board-list-hit" x="250" y="255" width="360" height="170" />
 
-          <g transform="matrix(0.9286,-0.0926,0.0627,0.855,264.7044,245.4722)">
-            <a href="proyectos.html#agents-manager" aria-label="Ir a Agents Manager" data-i18n-aria="goToHarness">
-              <rect class="row-bg" x="12" y="142" width="318" height="40" rx="8" />
-              <circle cx="30" cy="162" r="8.5" fill="#ff5545" />
-              <text class="row-label" x="47" y="170">Agents Manager</text>
-              <path class="row-chev" d="M309 156 L315 162 L309 168" fill="none" stroke="#eaf9ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-            </a>
+            <g id="board-list-scroll">
+              <g transform="matrix(0.9299,-0.0282,0.0623,0.8483,264.5511,235.2481)">
+                <a href="proyectos.html#jira-trace-mapper" aria-label="Ir a Jira Trace Mapper" data-i18n-aria="goToJira">
+                  <rect class="row-bg" x="12" y="58" width="318" height="40" rx="8" />
+                  <circle cx="30" cy="78" r="8.5" fill="#43e05a" />
+                  <text class="row-label" x="47" y="86">Jira Trace Mapper</text>
+                  <path class="row-chev" d="M309 72 L315 78 L309 84" fill="none" stroke="#eaf9ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </a>
+              </g>
+
+              <g transform="matrix(0.9293,-0.0603,0.0625,0.8516,264.6319,240.4101)">
+                <a href="proyectos.html#qa-flow-checker" aria-label="Ir a QA Flow Checker" data-i18n-aria="goToQa">
+                  <rect class="row-bg" x="12" y="100" width="318" height="40" rx="8" />
+                  <circle cx="30" cy="120" r="8.5" fill="#ffd22b" />
+                  <text class="row-label" x="47" y="128">QA Flow Checker</text>
+                  <path class="row-chev" d="M309 114 L315 120 L309 126" fill="none" stroke="#eaf9ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </a>
+              </g>
+
+              <g transform="matrix(0.9286,-0.0926,0.0627,0.855,264.7044,245.4722)">
+                <a href="proyectos.html#agents-manager" aria-label="Ir a Agents Manager" data-i18n-aria="goToHarness">
+                  <rect class="row-bg" x="12" y="142" width="318" height="40" rx="8" />
+                  <circle cx="30" cy="162" r="8.5" fill="#ff5545" />
+                  <text class="row-label" x="47" y="170">Agents Manager</text>
+                  <path class="row-chev" d="M309 156 L315 162 L309 168" fill="none" stroke="#eaf9ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </a>
+              </g>
+
+              <g transform="matrix(0.928,-0.1247,0.0629,0.8584,264.778,250.63)">
+                <a href="proyectos.html#harness-tweaker" aria-label="Ir a Harness Tweaker" data-i18n-aria="goToTweaker">
+                  <rect class="row-bg" x="12" y="184" width="318" height="40" rx="8" />
+                  <circle cx="30" cy="204" r="8.5" fill="#9b5cff" />
+                  <text class="row-label" x="47" y="212">Harness Tweaker</text>
+                  <path class="row-chev" d="M309 198 L315 204 L309 210" fill="none" stroke="#eaf9ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </a>
+              </g>
+            </g>
+
+            <!-- Scrollbar: rides the middle row's affine so it sits in the
+                 panel's perspective; the thumb's y is set by intro-board.js
+                 in panel-local units. -->
+            <g id="board-scrollbar" transform="matrix(0.9293,-0.0603,0.0625,0.8516,264.6319,240.4101)" aria-hidden="true">
+              <rect class="scroll-track" x="321" y="58" width="6" height="126" rx="3" />
+              <rect class="scroll-thumb" x="321" y="58" width="6" height="95" rx="3" />
+            </g>
           </g>
         </g>
 

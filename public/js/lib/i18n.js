@@ -47,6 +47,7 @@ const DICTIONARIES = {
     goToJira: 'Ir a Jira Trace Mapper',
     goToQa: 'Ir a QA Flow Checker',
     goToHarness: 'Ir a Agents Manager',
+    goToTweaker: 'Ir a Harness Tweaker',
     portfolioSections: 'Secciones del portfolio'
   },
   en: {
@@ -84,6 +85,7 @@ const DICTIONARIES = {
     goToJira: 'Go to Jira Trace Mapper',
     goToQa: 'Go to QA Flow Checker',
     goToHarness: 'Go to Agents Manager',
+    goToTweaker: 'Go to Harness Tweaker',
     portfolioSections: 'Portfolio sections'
   }
 };

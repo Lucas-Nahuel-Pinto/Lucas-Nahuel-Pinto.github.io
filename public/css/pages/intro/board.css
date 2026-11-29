@@ -61,6 +61,38 @@
   letter-spacing: 0.02em;
 }
 
+/* --- Projects board: scrollable list ---
+   The painted panel shows three rows; the rest of the menu scrolls inside it
+   (js/pages/intro-board.js drives #board-list-scroll and the thumb). */
+.board-menu .board-list-hit {
+  fill: transparent;
+  pointer-events: auto;
+}
+
+.board-menu .scroll-track {
+  fill: rgba(4, 22, 48, 0.4);
+  stroke: rgba(126, 240, 255, 0.3);
+  stroke-width: 0.5;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.board-menu .scroll-thumb {
+  fill: #d9f8ff;
+  fill-opacity: 0.85;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(0 0 2.5px rgba(126, 240, 255, 0.8));
+  transition: fill 0.15s ease;
+}
+
+.board-menu .scroll-thumb:hover,
+.board-menu .scroll-thumb.is-dragging {
+  fill: #ffffff;
+  cursor: grabbing;
+}
+
 /* --- Logros board: whole-board link --- */
 .board-menu .board-hit {
   fill: transparent;
