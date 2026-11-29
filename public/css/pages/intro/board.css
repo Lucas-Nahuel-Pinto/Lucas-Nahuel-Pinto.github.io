@@ -250,6 +250,12 @@
   stroke-width: 1.9;
 }
 
+/* Illustrated icon (raster art with its own outlines): no stroke, no cyan
+   glow — just a soft drop shadow so it sits on the painted panel. */
+.board-slide-icon--art {
+  filter: drop-shadow(0 2px 6px rgba(2, 18, 42, 0.8));
+}
+
 .board-icon-lens {
   pointer-events: none;
 }
