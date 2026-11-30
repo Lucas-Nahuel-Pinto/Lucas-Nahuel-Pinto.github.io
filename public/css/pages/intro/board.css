@@ -219,30 +219,11 @@
   filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.95)) drop-shadow(0 0 14px rgba(250, 204, 21, 0.55));
 }
 
-/* Slide icon: hand-drawn line art over the painted chart. The lens under it
-   (see #board-icon-scrim in intro.html) carries the contrast, so the glyph
-   only needs a light glow. */
+/* Slide icon: all four sections use illustrated art with its own outlines, so
+   the only treatment is the same soft cyan halo — no scrim, no black shadow
+   behind the artwork. */
 .board-slide-icon {
-  fill: none;
-  stroke: #f7feff;
-  stroke-width: 1.35;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 4px rgba(150, 240, 255, 0.8));
-}
-
-.board-slide-icon .icon-tooth {
-  stroke-width: 1.9;
-}
-
-/* Illustrated icon (raster art with its own outlines): no stroke, no cyan
-   glow — just a soft drop shadow so it sits on the painted panel. */
-.board-slide-icon--art {
-  filter: drop-shadow(0 2px 6px rgba(2, 18, 42, 0.8));
-}
-
-.board-icon-lens {
-  pointer-events: none;
+  filter: drop-shadow(0 0 4px rgba(150, 240, 255, 0.75));
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -226,14 +226,9 @@
         data-i18n-aria="selectProject"
       >
         <defs>
-          <!-- Soft dark lens behind the section icon: the glyph is white line
-               art over the painted chart, and this keeps it legible on the
-               bright bars without drawing a box around it. -->
-          <radialGradient id="board-icon-scrim" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#021a3a" stop-opacity="0.5" />
-            <stop offset="45%" stop-color="#021a3a" stop-opacity="0.34" />
-            <stop offset="100%" stop-color="#021a3a" stop-opacity="0" />
-          </radialGradient>
+          <!-- The section icons are drawn over the painted chart; the line-art
+               ones carry their own neon glow, the illustrated trophy carries
+               its own outlines, so no scrim is needed under either. -->
         </defs>
         <!-- Projects board: project menu.
              Panel-local coordinates (340x216) mapped onto the board's quad.
@@ -323,9 +318,6 @@
              js/pages/intro-slider.js advances the slides every 5s and pauses
              while the pointer or the keyboard focus rests on the board. -->
         <g id="board-slider">
-          <!-- Fixed lens under the icons, so the glyph always sits on the same
-               soft shadow no matter which slide is live. -->
-          <circle class="board-icon-lens" cx="12" cy="12" r="11.5" fill="url(#board-icon-scrim)" aria-hidden="true" transform="translate(1235,297) rotate(-2) scale(2.3) translate(-12,-12)" />
           <g class="board-slide is-active">
             <a class="board-link" href="about.html#resueltos" data-no-zoom aria-label="Ir a Logros" data-i18n-aria="goToAchievements">
               <!-- Invisible hit area: frame glow centerline -->
@@ -338,11 +330,11 @@
                    homography into the halo quad. .board-slide-text is the
                    animated wrapper (CSS transform). -->
               <g class="board-slide-text">
-                <g class="board-slide-icon board-slide-icon--art" aria-hidden="true" transform="translate(1235,297) rotate(-2) scale(2.95) translate(-12,-12)">
-                  <image href="/Achievements-icon.png" x="0" y="1.03" width="24" height="21.94" preserveAspectRatio="xMidYMid meet" />
+                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,297) rotate(-2) scale(2.95) translate(-12,-12)">
+                  <image href="/achievements-icon.png" x="-9" y="-1.03" width="38" height="35.94" preserveAspectRatio="xMidYMid meet" />
                 </g>
                 <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,226.4)">
-                  <text class="board-link-title" x="150" y="18" text-anchor="middle" data-i18n="achievements">Logros</text>
+                  <text class="board-link-title" x="175" y="18" text-anchor="middle" data-i18n="achievements">Logros</text>
                 </g>
               </g>
             </a>
@@ -354,12 +346,10 @@
               <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
               <g class="board-slide-text">
                 <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,297) rotate(-2) scale(2.3) translate(-12,-12)">
-                  <path d="M5 7.6h14a1.6 1.6 0 0 1 1.6 1.6v9.2A1.6 1.6 0 0 1 19 20H5a1.6 1.6 0 0 1-1.6-1.6V9.2A1.6 1.6 0 0 1 5 7.6z" />
-                  <path d="M9 7.6V6.2A1.6 1.6 0 0 1 10.6 4.6h2.8A1.6 1.6 0 0 1 15 6.2v1.4" />
-                  <path d="M10.2 12.4h3.6v3h-3.6z" />
+                  <image href="/experience-icon.png" x="-14" y="-7" width="50" height="50.94" preserveAspectRatio="xMidYMid meet"></image>
                 </g>
                 <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,226.4)">
-                  <text class="board-link-title" x="150" y="18" text-anchor="middle" data-i18n="experience">Experiencia</text>
+                  <text class="board-link-title" x="190" y="18" text-anchor="middle" data-i18n="experience">Experiencia</text>
                 </g>
               </g>
             </a>
@@ -371,13 +361,10 @@
               <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
               <g class="board-slide-text">
                 <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,297) rotate(-2) scale(2.3) translate(-12,-12)">
-                  <circle cx="12" cy="12" r="6.2" />
-                  <circle cx="12" cy="12" r="2.2" />
-                  <path class="icon-tooth" d="M18.2 12h2.9M12 18.2v2.9M5.8 12H2.9M12 5.8V2.9" />
-                  <path class="icon-tooth" d="M16.38 16.38 18.44 18.44M7.62 16.38 5.56 18.44M7.62 7.62 5.56 5.56M16.38 7.62 18.44 5.56" />
+                  <image href="/skills-icon.png" x="-14" y="-7" width="50" height="50.94" preserveAspectRatio="xMidYMid meet"></image>
                 </g>
                 <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,226.4)">
-                  <text class="board-link-title" x="150" y="18" text-anchor="middle" data-i18n="tools">Habilidades</text>
+                  <text class="board-link-title" x="180" y="18" text-anchor="middle" data-i18n="tools">Habilidades</text>
                 </g>
               </g>
             </a>
@@ -389,8 +376,7 @@
               <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
               <g class="board-slide-text">
                 <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,297) rotate(-2) scale(2.3) translate(-12,-12)">
-                  <path d="M5 5.8h14a1.6 1.6 0 0 1 1.6 1.6v9.2A1.6 1.6 0 0 1 19 18.2H5a1.6 1.6 0 0 1-1.6-1.6V7.4A1.6 1.6 0 0 1 5 5.8z" />
-                  <path d="M3.6 7.2 12 13.4 20.4 7.2" />
+                <image href="/contact-icon.png" x="-14" y="-7" width="50" height="50.94" preserveAspectRatio="xMidYMid meet"></image>
                 </g>
                 <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,226.4)">
                   <text class="board-link-title" x="150" y="18" text-anchor="middle" data-i18n="contact">Contactar</text>
