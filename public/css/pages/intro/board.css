@@ -110,24 +110,28 @@
 }
 
 .board-menu .board-link-title {
-  fill: #eaf9ff;
+  fill: #ffffff;
   font-family: var(--font-heading);
   font-size: 28px;
   letter-spacing: 0.06em;
-  /* The title now sits under the icon, over the painted bars. A dark stroke
-     painted behind the fill hugs each glyph (no dark plate behind the text),
-     so the white type stays readable on the bright cyan. */
+  /* The title sits on top of the illustrated icon, which is bright and busy.
+     Two layers keep the white type legible without hiding the art: a dark
+     stroke painted behind the fill (hugs each glyph, no plate) and a soft
+     dark halo blurred under it. */
   paint-order: stroke fill;
-  stroke: rgba(1, 14, 32, 0.9);
-  stroke-width: 2.2px;
+  stroke: rgba(0, 10, 26, 0.92);
+  stroke-width: 3.6px;
   stroke-linejoin: round;
+  filter: drop-shadow(0 1px 5px rgba(0, 8, 20, 0.85));
   transition: fill 0.15s ease, filter 0.15s ease;
 }
 
 .board-menu a:hover .board-link-title,
 .board-menu a:focus-visible .board-link-title {
   fill: #ffffff;
-  filter: drop-shadow(0 0 6px rgba(160, 245, 255, 0.9));
+  filter:
+    drop-shadow(0 1px 5px rgba(0, 8, 20, 0.85))
+    drop-shadow(0 0 6px rgba(160, 245, 255, 0.9));
 }
 
 .board-menu .board-link-rule {
