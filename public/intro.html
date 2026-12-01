@@ -336,17 +336,18 @@
               <polygon class="board-hit" points="1082,202 1390,174 1390,421 1078,383" />
               <!-- Hover halo: same quad inset 11px, just inside the glow -->
               <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
-              <!-- Icon, title and chevron ride the same perspective: the icon
-                   is hand-drawn line art on a 24x24 grid, scaled and centred on
-                   the panel; the texts are least-squares affines of the
-                   homography into the halo quad. .board-slide-text is the
-                   animated wrapper (CSS transform). -->
+              <!-- Icon and title ride the same perspective. The icon is
+                   centred on the halo quad's centroid (1235,295): each <image>
+                   is offset by half its own box so the artwork's middle lands
+                   on that point. The title overlays the icon centre and is a
+                   least-squares affine of the homography into the halo quad.
+                   .board-slide-text is the animated wrapper (CSS transform). -->
               <g class="board-slide-text">
-                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,262) rotate(-2) scale(2.95) translate(-12,-12)">
-                  <image href="/achievements-icon.png" x="-9" y="-1.03" width="38" height="35.94" preserveAspectRatio="xMidYMid meet" />
+                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,295) rotate(-2) scale(2.95)">
+                  <image href="/achievements-icon.png" x="-19" y="-18.43" width="38" height="35.94" preserveAspectRatio="xMidYMid meet" />
                 </g>
-                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,360)">
-                  <text class="board-link-title" x="191" y="18" text-anchor="middle" data-i18n="achievements">Logros</text>
+                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,297)">
+                  <text class="board-link-title" x="198.8" y="18" text-anchor="middle" data-i18n="achievements">Logros</text>
                 </g>
               </g>
             </a>
@@ -357,11 +358,11 @@
               <polygon class="board-hit" points="1082,202 1390,174 1390,421 1078,383" />
               <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
               <g class="board-slide-text">
-                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,262) rotate(-2) scale(2.3) translate(-12,-12)">
-                  <image href="/experience-icon.png" x="-14" y="-7" width="50" height="50.94" preserveAspectRatio="xMidYMid meet"></image>
+                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,295) rotate(-2) scale(2.3)">
+                  <image href="/experience-icon.png" x="-25" y="-26.12" width="50" height="50.94" preserveAspectRatio="xMidYMid meet"></image>
                 </g>
-                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,360)">
-                  <text class="board-link-title" x="191" y="18" text-anchor="middle" data-i18n="experience">Experiencia</text>
+                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,297)">
+                  <text class="board-link-title" x="198.8" y="18" text-anchor="middle" data-i18n="experience">Experiencia</text>
                 </g>
               </g>
             </a>
@@ -372,11 +373,11 @@
               <polygon class="board-hit" points="1082,202 1390,174 1390,421 1078,383" />
               <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
               <g class="board-slide-text">
-                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,262) rotate(-2) scale(2.3) translate(-12,-12)">
-                  <image href="/skills-icon.png" x="-14" y="-7" width="50" height="50.94" preserveAspectRatio="xMidYMid meet"></image>
+                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,295) rotate(-2) scale(2.3)">
+                  <image href="/skills-icon.png" x="-24.71" y="-25.91" width="50" height="50.94" preserveAspectRatio="xMidYMid meet"></image>
                 </g>
-                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,360)">
-                  <text class="board-link-title" x="191" y="18" text-anchor="middle" data-i18n="tools">Habilidades</text>
+                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,297)">
+                  <text class="board-link-title" x="198.8" y="18" text-anchor="middle" data-i18n="tools">Habilidades</text>
                 </g>
               </g>
             </a>
@@ -387,11 +388,11 @@
               <polygon class="board-hit" points="1082,202 1390,174 1390,421 1078,383" />
               <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
               <g class="board-slide-text">
-                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,262) rotate(-2) scale(2.3) translate(-12,-12)">
-                <image href="/contact-icon.png" x="-14" y="-7" width="50" height="50.94" preserveAspectRatio="xMidYMid meet"></image>
+                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,295) rotate(-2) scale(2.3)">
+                <image href="/contact-icon.png" x="-25.1" y="-25.14" width="50" height="50.94" preserveAspectRatio="xMidYMid meet"></image>
                 </g>
-                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,360)">
-                  <text class="board-link-title" x="191" y="18" text-anchor="middle" data-i18n="contact">Contactar</text>
+                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,297)">
+                  <text class="board-link-title" x="198.8" y="18" text-anchor="middle" data-i18n="contact">Contactar</text>
                 </g>
               </g>
             </a>
