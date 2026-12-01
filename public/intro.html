@@ -226,9 +226,21 @@
         data-i18n-aria="selectProject"
       >
         <defs>
-          <!-- The section icons are drawn over the painted chart; the line-art
-               ones carry their own neon glow, the illustrated trophy carries
-               its own outlines, so no scrim is needed under either. -->
+          <!-- The panel reads as a screen: horizontal scanlines plus a slow
+               sweep band, clipped to the panel's halo quad so both follow its
+               perspective. Painted over the slides (pointer-events: none). -->
+          <pattern id="board-scanlines" width="12" height="3" patternUnits="userSpaceOnUse">
+            <rect x="0" y="0" width="12" height="1" fill="#00121f" opacity="0.22" />
+          </pattern>
+          <linearGradient id="board-sweep" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c8f8ff" stop-opacity="0" />
+            <stop offset="45%" stop-color="#c8f8ff" stop-opacity="0.14" />
+            <stop offset="55%" stop-color="#c8f8ff" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#c8f8ff" stop-opacity="0" />
+          </linearGradient>
+          <clipPath id="board-slider-clip">
+            <polygon points="1093,212 1379,186 1379,409 1089,373" />
+          </clipPath>
         </defs>
         <!-- Projects board: project menu.
              Panel-local coordinates (340x216) mapped onto the board's quad.
@@ -330,11 +342,11 @@
                    homography into the halo quad. .board-slide-text is the
                    animated wrapper (CSS transform). -->
               <g class="board-slide-text">
-                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,297) rotate(-2) scale(2.95) translate(-12,-12)">
+                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,262) rotate(-2) scale(2.95) translate(-12,-12)">
                   <image href="/achievements-icon.png" x="-9" y="-1.03" width="38" height="35.94" preserveAspectRatio="xMidYMid meet" />
                 </g>
-                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,226.4)">
-                  <text class="board-link-title" x="175" y="18" text-anchor="middle" data-i18n="achievements">Logros</text>
+                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,360)">
+                  <text class="board-link-title" x="191" y="18" text-anchor="middle" data-i18n="achievements">Logros</text>
                 </g>
               </g>
             </a>
@@ -345,11 +357,11 @@
               <polygon class="board-hit" points="1082,202 1390,174 1390,421 1078,383" />
               <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
               <g class="board-slide-text">
-                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,297) rotate(-2) scale(2.3) translate(-12,-12)">
+                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,262) rotate(-2) scale(2.3) translate(-12,-12)">
                   <image href="/experience-icon.png" x="-14" y="-7" width="50" height="50.94" preserveAspectRatio="xMidYMid meet"></image>
                 </g>
-                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,226.4)">
-                  <text class="board-link-title" x="190" y="18" text-anchor="middle" data-i18n="experience">Experiencia</text>
+                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,360)">
+                  <text class="board-link-title" x="191" y="18" text-anchor="middle" data-i18n="experience">Experiencia</text>
                 </g>
               </g>
             </a>
@@ -360,11 +372,11 @@
               <polygon class="board-hit" points="1082,202 1390,174 1390,421 1078,383" />
               <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
               <g class="board-slide-text">
-                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,297) rotate(-2) scale(2.3) translate(-12,-12)">
+                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,262) rotate(-2) scale(2.3) translate(-12,-12)">
                   <image href="/skills-icon.png" x="-14" y="-7" width="50" height="50.94" preserveAspectRatio="xMidYMid meet"></image>
                 </g>
-                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,226.4)">
-                  <text class="board-link-title" x="180" y="18" text-anchor="middle" data-i18n="tools">Habilidades</text>
+                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,360)">
+                  <text class="board-link-title" x="191" y="18" text-anchor="middle" data-i18n="tools">Habilidades</text>
                 </g>
               </g>
             </a>
@@ -375,11 +387,11 @@
               <polygon class="board-hit" points="1082,202 1390,174 1390,421 1078,383" />
               <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
               <g class="board-slide-text">
-                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,297) rotate(-2) scale(2.3) translate(-12,-12)">
+                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,262) rotate(-2) scale(2.3) translate(-12,-12)">
                 <image href="/contact-icon.png" x="-14" y="-7" width="50" height="50.94" preserveAspectRatio="xMidYMid meet"></image>
                 </g>
-                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,226.4)">
-                  <text class="board-link-title" x="150" y="18" text-anchor="middle" data-i18n="contact">Contactar</text>
+                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,360)">
+                  <text class="board-link-title" x="191" y="18" text-anchor="middle" data-i18n="contact">Contactar</text>
                 </g>
               </g>
             </a>
@@ -396,6 +408,14 @@
           <g class="board-arrow board-arrow--next" role="button" tabindex="0" aria-label="Sección siguiente" data-i18n-aria="nextSection">
             <rect class="board-arrow-hit" x="1329" y="282" width="40" height="40" rx="8" />
             <path class="board-arrow-icon" d="M1340 291 L1352 302 L1340 313" />
+          </g>
+
+          <!-- Screen effect: scanlines + a slow sweep band, clipped to the
+               panel. Painted last so it covers icon and title like a display
+               overlay; pointer-events stay off so the controls work. -->
+          <g class="board-screen" clip-path="url(#board-slider-clip)" aria-hidden="true">
+            <rect class="board-scanlines" x="1080" y="170" width="320" height="260" fill="url(#board-scanlines)" />
+            <rect class="board-sweep" x="1080" y="168" width="320" height="86" fill="url(#board-sweep)" />
           </g>
         </g>
       </svg>

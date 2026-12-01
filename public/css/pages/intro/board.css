@@ -114,6 +114,13 @@
   font-family: var(--font-heading);
   font-size: 28px;
   letter-spacing: 0.06em;
+  /* The title now sits under the icon, over the painted bars. A dark stroke
+     painted behind the fill hugs each glyph (no dark plate behind the text),
+     so the white type stays readable on the bright cyan. */
+  paint-order: stroke fill;
+  stroke: rgba(1, 14, 32, 0.9);
+  stroke-width: 2.2px;
+  stroke-linejoin: round;
   transition: fill 0.15s ease, filter 0.15s ease;
 }
 
@@ -224,6 +231,36 @@
    behind the artwork. */
 .board-slide-icon {
   filter: drop-shadow(0 0 4px rgba(150, 240, 255, 0.75));
+}
+
+/* Screen overlay: the panel reads as a display transmitting the image. Thin
+   dark scanlines plus a slow sweep band, clipped to the panel quad. */
+.board-screen {
+  pointer-events: none;
+}
+
+.board-scanlines {
+  opacity: 0.85;
+}
+
+.board-sweep {
+  animation: board-scan-sweep 6.5s linear infinite;
+}
+
+@keyframes board-scan-sweep {
+  from {
+    transform: translateY(-86px);
+  }
+  to {
+    transform: translateY(260px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board-sweep {
+    animation: none;
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
