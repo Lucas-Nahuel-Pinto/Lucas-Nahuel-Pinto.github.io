@@ -114,9 +114,9 @@
    right edge: a clip wipe opens from its own left border (the side facing the
    panel) instead of sliding the whole chip, so the type never stretches. The
    insets are negative on the other three sides so the chip's drop shadow is
-   not clipped once it is open. It only shows while the panel is hovered or the
-   link holds keyboard focus; pointer-events stays off so the chip never
-   becomes a second target. */
+   not clipped once it is open. It shows while the panel (or one of its side
+   arrows) is hovered or holds keyboard focus; pointer-events stays off so the
+   chip never becomes a second target. */
 .board-float {
   opacity: 0;
   clip-path: inset(-20px 100% -20px 0);
@@ -125,7 +125,9 @@
 }
 
 .board-slide a:hover .board-float,
-.board-slide a:focus-visible .board-float {
+.board-slide a:focus-visible .board-float,
+#board-slider:hover .board-slide.is-active .board-float,
+#board-slider:has(.board-arrow:focus-visible) .board-slide.is-active .board-float {
   opacity: 1;
   clip-path: inset(-20px);
 }
@@ -250,6 +252,13 @@
 
 .board-sweep {
   animation: board-scan-sweep 6.5s linear infinite;
+}
+
+/* Offset the projects board so the two sweeps never travel in lockstep: a
+   negative delay starts it mid-cycle (no empty first pass) while keeping the
+   same 6.5s loop. */
+#board-projects .board-sweep {
+  animation-delay: -2.6s;
 }
 
 @keyframes board-scan-sweep {
