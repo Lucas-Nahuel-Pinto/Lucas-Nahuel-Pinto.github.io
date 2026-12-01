@@ -241,6 +241,12 @@
           <clipPath id="board-slider-clip">
             <polygon points="1093,212 1379,186 1379,409 1089,373" />
           </clipPath>
+          <!-- Projects board screen: measured off the painted panel's inner
+               edge, so the scanlines and the sweep stay inside the frame even
+               though this board is bigger and tilted the other way. -->
+          <clipPath id="board-projects-clip">
+            <polygon points="246.6,210.9 572,225 574,368 273.6,428" />
+          </clipPath>
         </defs>
         <!-- Projects board: project menu.
              Panel-local coordinates (340x216) mapped onto the board's quad.
@@ -316,6 +322,15 @@
               <rect class="scroll-track" x="321" y="58" width="6" height="126" rx="3" />
               <rect class="scroll-thumb" x="321" y="58" width="6" height="95" rx="3" />
             </g>
+          </g>
+
+          <!-- Screen effect, same language as the Logros board: scanlines plus
+               a slow sweep band, clipped to this panel. Painted last so it
+               covers the list like a display overlay; pointer-events stay off
+               so the rows and the scrollbar keep working. -->
+          <g class="board-screen" clip-path="url(#board-projects-clip)" aria-hidden="true">
+            <rect class="board-scanlines" x="240" y="196" width="350" height="250" fill="url(#board-scanlines)" />
+            <rect class="board-sweep" x="240" y="190" width="350" height="86" fill="url(#board-sweep)" />
           </g>
         </g>
 
