@@ -336,18 +336,22 @@
               <polygon class="board-hit" points="1082,202 1390,174 1390,421 1078,383" />
               <!-- Hover halo: same quad inset 11px, just inside the glow -->
               <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
-              <!-- Icon and title ride the same perspective. The icon is
+              <!-- Icon and label ride the same perspective. The icon is
                    centred on the halo quad's centroid (1235,295): each <image>
                    is offset by half its own box so the artwork's middle lands
-                   on that point. The title overlays the icon centre and is a
-                   least-squares affine of the homography into the halo quad.
-                   .board-slide-text is the animated wrapper (CSS transform). -->
+                   on that point. The section name is the .board-float chip
+                   parked right of the panel, above the raccoon; it fades in on
+                   hover. .board-slide-text is the animated wrapper. -->
               <g class="board-slide-text">
                 <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,295) rotate(-2) scale(2.95)">
                   <image href="/achievements-icon.png" x="-29" y="-28.65" width="58" height="55.94" preserveAspectRatio="xMidYMid meet" />
                 </g>
-                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,297)">
-                  <text class="board-link-title" x="198.8" y="18" text-anchor="middle" data-i18n="achievements">Logros</text>
+                <!-- Floating label: the section name appears to the right of the panel,
+                     above the raccoon, while the pointer or keyboard focus rests here. -->
+                <g class="board-float" aria-hidden="true">
+                  <rect class="board-float-bg" x="1402" y="150" width="166" height="40" rx="9" />
+                  <rect class="board-float-tab" x="1413" y="159" width="3.5" height="22" rx="1.75" />
+                  <text class="board-float-text" x="1488" y="177" text-anchor="middle" data-i18n="achievements">Logros</text>
                 </g>
               </g>
             </a>
@@ -361,8 +365,12 @@
                 <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,295) rotate(-2) scale(2.3)">
                   <image href="/experience-icon.png" x="-29" y="-28.65" width="58" height="55.94" preserveAspectRatio="xMidYMid meet"></image>
                 </g>
-                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,297)">
-                  <text class="board-link-title" x="198.8" y="18" text-anchor="middle" data-i18n="experience">Experiencia</text>
+                <!-- Floating label: the section name appears to the right of the panel,
+                     above the raccoon, while the pointer or keyboard focus rests here. -->
+                <g class="board-float" aria-hidden="true">
+                  <rect class="board-float-bg" x="1402" y="150" width="166" height="40" rx="9" />
+                  <rect class="board-float-tab" x="1413" y="159" width="3.5" height="22" rx="1.75" />
+                  <text class="board-float-text" x="1488" y="177" text-anchor="middle" data-i18n="experience">Experiencia</text>
                 </g>
               </g>
             </a>
@@ -376,8 +384,12 @@
                 <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,295) rotate(-2) scale(2.3)">
                   <image href="/skills-icon.png" x="-28.66" y="-28.42" width="58" height="55.94" preserveAspectRatio="xMidYMid meet"></image>
                 </g>
-                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,297)">
-                  <text class="board-link-title" x="198.8" y="18" text-anchor="middle" data-i18n="tools">Habilidades</text>
+                <!-- Floating label: the section name appears to the right of the panel,
+                     above the raccoon, while the pointer or keyboard focus rests here. -->
+                <g class="board-float" aria-hidden="true">
+                  <rect class="board-float-bg" x="1402" y="150" width="166" height="40" rx="9" />
+                  <rect class="board-float-tab" x="1413" y="159" width="3.5" height="22" rx="1.75" />
+                  <text class="board-float-text" x="1488" y="177" text-anchor="middle" data-i18n="tools">Habilidades</text>
                 </g>
               </g>
             </a>
@@ -391,8 +403,12 @@
                 <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,295) rotate(-2) scale(2.3)">
                 <image href="/contact-icon.png" x="-29.11" y="-27.63" width="58" height="55.94" preserveAspectRatio="xMidYMid meet"></image>
                 </g>
-                <g transform="matrix(0.7308,-0.0337,-0.0122,0.7861,1089.7238,297)">
-                  <text class="board-link-title" x="198.8" y="18" text-anchor="middle" data-i18n="contact">Contactar</text>
+                <!-- Floating label: the section name appears to the right of the panel,
+                     above the raccoon, while the pointer or keyboard focus rests here. -->
+                <g class="board-float" aria-hidden="true">
+                  <rect class="board-float-bg" x="1402" y="150" width="166" height="40" rx="9" />
+                  <rect class="board-float-tab" x="1413" y="159" width="3.5" height="22" rx="1.75" />
+                  <text class="board-float-text" x="1488" y="177" text-anchor="middle" data-i18n="contact">Contactar</text>
                 </g>
               </g>
             </a>

@@ -109,29 +109,39 @@
   filter: drop-shadow(0 0 9px rgba(126, 240, 255, 0.9));
 }
 
-.board-menu .board-link-title {
-  fill: #ffffff;
-  font-family: var(--font-heading);
-  font-size: 28px;
-  letter-spacing: 0.06em;
-  /* The title sits on top of the illustrated icon, which is bright and busy.
-     Two layers keep the white type legible without hiding the art: a dark
-     stroke painted behind the fill (hugs each glyph, no plate) and a soft
-     dark halo blurred under it. */
-  paint-order: stroke fill;
-  stroke: rgba(0, 10, 26, 0.92);
-  stroke-width: 3.6px;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 1px 5px rgba(0, 8, 20, 0.85));
-  transition: fill 0.15s ease, filter 0.15s ease;
+/* Floating label: the section name leaves the artwork alone and rides out to
+   the right of the panel, above the raccoon. It only shows while the panel is
+   hovered or the link holds keyboard focus. pointer-events stays off so the
+   chip never becomes a second target. */
+.board-float {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  pointer-events: none;
 }
 
-.board-menu a:hover .board-link-title,
-.board-menu a:focus-visible .board-link-title {
+.board-slide a:hover .board-float,
+.board-slide a:focus-visible .board-float {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.board-float-bg {
+  fill: rgba(2, 16, 36, 0.72);
+  stroke: rgba(126, 240, 255, 0.6);
+  stroke-width: 1.4;
+  filter: drop-shadow(0 4px 14px rgba(0, 8, 20, 0.6));
+}
+
+.board-float-tab {
+  fill: #7ef0ff;
+}
+
+.board-float-text {
   fill: #ffffff;
-  filter:
-    drop-shadow(0 1px 5px rgba(0, 8, 20, 0.85))
-    drop-shadow(0 0 6px rgba(160, 245, 255, 0.9));
+  font-family: var(--font-heading);
+  font-size: 19px;
+  letter-spacing: 0.07em;
 }
 
 .board-menu .board-link-rule {
@@ -147,8 +157,8 @@
 
 /* --- Logros board: rotating sections ---
    Four stacked slides share the same hit quad; only the live one takes the
-   pointer. The title rides in .board-slide-text so it can slide in and out
-   without touching the perspective matrix on its inner group. */
+   pointer. Icon and floating label ride in .board-slide-text so they can
+   slide in and out without touching the perspective matrix on their groups. */
 .board-slide {
   pointer-events: none;
 }
@@ -268,7 +278,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .board-slide-text {
+  .board-slide-text,
+  .board-float {
     transition: none;
   }
 }
