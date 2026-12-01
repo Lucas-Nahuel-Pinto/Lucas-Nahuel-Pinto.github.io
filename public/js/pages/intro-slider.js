@@ -36,8 +36,8 @@ export function initBoardSlider() {
   let lastStepAt = 0;
   let instantTimer = null;
 
-  /** Show one slide. `direction` only flips which side the titles travel. */
-  function show(next, direction = 1) {
+  /** Show one slide. The swap is a pure crossfade. */
+  function show(next) {
     if (next === index || next < 0 || next >= slides.length) return;
     const now = Date.now();
     // A burst of steps outruns the fade, which reads as empty slides: drop the
@@ -48,11 +48,10 @@ export function initBoardSlider() {
       instantTimer = setTimeout(() => board.classList.remove('is-instant'), FAST_STEP_MS + 150);
     }
     lastStepAt = now;
-    board.classList.toggle('is-reverse', direction < 0);
     const previous = slides[index];
     const incoming = slides[next];
     // Stepping quickly can land on a slide that is still mid-leave: drop the
-    // stale class (and its timer) so its title is visible again.
+    // stale class (and its timer) so its icon is visible again.
     incoming.classList.remove('is-leaving');
     clearTimeout(leaveTimers.get(incoming));
     leaveTimers.delete(incoming);
@@ -70,7 +69,7 @@ export function initBoardSlider() {
   }
 
   function step(direction) {
-    show((index + direction + slides.length) % slides.length, direction);
+    show((index + direction + slides.length) % slides.length);
   }
 
   function start() {
@@ -80,7 +79,7 @@ export function initBoardSlider() {
     if (reducedMotion.matches) return;
     timer = setInterval(() => {
       if (document.hidden) return;
-      show((index + 1) % slides.length, 1);
+      show((index + 1) % slides.length);
     }, INTERVAL);
   }
 
@@ -94,7 +93,7 @@ export function initBoardSlider() {
   board.addEventListener('pointerleave', start);
   board.addEventListener('focusin', (event) => {
     const slide = event.target.closest ? event.target.closest('.board-slide') : null;
-    if (slide) show(slides.indexOf(slide), slides.indexOf(slide) > index ? 1 : -1);
+    if (slide) show(slides.indexOf(slide));
     stop();
   });
   board.addEventListener('focusout', (event) => {

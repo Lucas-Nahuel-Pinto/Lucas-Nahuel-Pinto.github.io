@@ -110,20 +110,24 @@
 }
 
 /* Floating label: the section name leaves the artwork alone and rides out to
-   the right of the panel, above the raccoon. It only shows while the panel is
-   hovered or the link holds keyboard focus. pointer-events stays off so the
-   chip never becomes a second target. */
+   the right of the panel, above the raccoon. It unfolds out of the panel's
+   right edge: a clip wipe opens from its own left border (the side facing the
+   panel) instead of sliding the whole chip, so the type never stretches. The
+   insets are negative on the other three sides so the chip's drop shadow is
+   not clipped once it is open. It only shows while the panel is hovered or the
+   link holds keyboard focus; pointer-events stays off so the chip never
+   becomes a second target. */
 .board-float {
   opacity: 0;
-  transform: translateX(-10px);
-  transition: opacity 0.22s ease, transform 0.22s ease;
+  clip-path: inset(-20px 100% -20px 0);
+  transition: opacity 0.18s ease, clip-path 0.4s cubic-bezier(0.25, 0.8, 0.3, 1);
   pointer-events: none;
 }
 
 .board-slide a:hover .board-float,
 .board-slide a:focus-visible .board-float {
   opacity: 1;
-  transform: translateX(0);
+  clip-path: inset(-20px);
 }
 
 .board-float-bg {
@@ -157,8 +161,8 @@
 
 /* --- Logros board: rotating sections ---
    Four stacked slides share the same hit quad; only the live one takes the
-   pointer. Icon and floating label ride in .board-slide-text so they can
-   slide in and out without touching the perspective matrix on their groups. */
+   pointer. Icon and floating label ride in .board-slide-text so they can fade
+   in and out without touching the perspective matrix on their groups. */
 .board-slide {
   pointer-events: none;
 }
@@ -173,36 +177,23 @@
 
 .board-slide-text {
   opacity: 0;
-  transform: translateX(16px);
-  transition: opacity 0.45s ease, transform 0.45s ease;
+  transition: opacity 0.35s ease;
 }
 
 .board-slide.is-active .board-slide-text {
   opacity: 1;
-  transform: translateX(0);
 }
 
 /* Only a slide that is no longer live can play the leave animation; an active
    slide always wins, so a fast run never shows an empty panel. */
 .board-slide.is-leaving:not(.is-active) .board-slide-text {
   opacity: 0;
-  transform: translateX(-16px);
 }
 
-/* Stepping backwards mirrors the motion: the incoming slide arrives from the
-   left and the outgoing one leaves to the right. */
-#board-slider.is-reverse .board-slide:not(.is-active) .board-slide-text {
-  transform: translateX(-16px);
-}
-
-/* A burst of steps swaps titles with no fade: the 450ms transition can't keep
-   up with a fast scroll and the panel would read as empty. */
+/* A burst of steps swaps icons with no fade: the transition can't keep up
+   with a fast scroll and the panel would read as empty. */
 #board-slider.is-instant .board-slide-text {
   transition: none;
-}
-
-#board-slider.is-reverse .board-slide.is-leaving .board-slide-text {
-  transform: translateX(16px);
 }
 
 /* Side arrows: the chevron alone, no container. A transparent rect keeps a
