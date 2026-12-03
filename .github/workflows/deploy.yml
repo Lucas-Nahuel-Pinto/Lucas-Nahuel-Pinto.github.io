@@ -17,15 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-      - run: bun install --frozen-lockfile
-      - run: bun run check
-      - run: bun run build
-      - name: Publish dist to gh-pages
+      # The site is plain static files: public/ is published as-is.
+      - name: Publish public/ to gh-pages
         run: |
-          cd dist
+          cd public
           touch .nojekyll
           git init -b gh-pages
           git add -A
