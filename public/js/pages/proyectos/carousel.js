@@ -8,6 +8,7 @@ import { getLang, t } from '/js/lib/i18n.js';
 export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) {
   const carousel = document.getElementById(carouselId);
   const slides = Array.prototype.slice.call(carousel.querySelectorAll('.slide'));
+  const infoSection = document.getElementById('proyectos-info');
   const infoContent = document.getElementById('info-content');
   const chipsWrap = document.getElementById('info-chips');
   const dotsWrap = document.getElementById('car-dots');
@@ -55,7 +56,7 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
     const copy = localized(project);
     const tagline = copy.tagline ? '<p class="info-tagline">' + copy.tagline + '</p>' : '';
     infoContent.innerHTML =
-      '<h1 style="color:' + project.accent + ';">' + project.title + '</h1>' +
+      '<h1>' + project.title + '</h1>' +
       tagline +
       '<div class="info-block">' +
         '<h3>' + t('ideaHeading') + '</h3><p>' + copy.idea + '</p>' +
@@ -91,6 +92,9 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
 
   function render() {
     const project = projects[current];
+    // Drives the section palette (see info.css): the background takes the
+    // project's field colour and the copy flips to dark ink.
+    infoSection.dataset.project = project.slug;
     slides.forEach((slide, index) => {
       slide.classList.toggle('is-active', index === current);
     });
