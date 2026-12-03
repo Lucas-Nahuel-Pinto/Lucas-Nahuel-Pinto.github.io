@@ -209,20 +209,99 @@
   margin-bottom: 56px;
 }
 
-.info-block h3 {
-  margin: 0 0 10px;
+/* Each block is a disclosure. The heading element keeps the section's label
+   type (accent, caps, tracking) and the button inherits it, so the trigger
+   reads exactly like the old static label — with a rule and a chevron as the
+   affordance. min-height keeps the row a comfortable touch target. */
+.info-block-heading {
+  margin: 0;
   font-family: var(--font-heading);
   font-size: 15px;
+  font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--info-accent);
 }
 
+.info-block-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  min-height: 52px;
+  padding: 16px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(4, 6, 15, 0.22);
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Chevron drawn from two borders; top offsets the V optically. */
+.info-block-toggle::after {
+  content: '';
+  position: relative;
+  top: -3px;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 240ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.info-block.is-open .info-block-toggle::after {
+  transform: rotate(225deg);
+}
+
+.info-block-toggle:hover .info-block-title {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.info-block-toggle:focus-visible {
+  outline: 2px solid var(--info-ink);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Height animation without measuring: the row goes 0fr -> 1fr and the inner
+   wrapper clips the copy, so nothing bleeds mid-transition. min-height: 0 is
+   what lets the 0fr row actually collapse (grid items default to auto). */
+.info-block-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.info-block.is-open .info-block-panel {
+  grid-template-rows: 1fr;
+}
+
+.info-block-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
 .info-block p {
   margin: 0;
+  padding-top: 16px;
   font-size: clamp(16px, 1.6vw, 18px);
   line-height: 1.65;
   color: var(--info-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .info-block-panel,
+  .info-block-toggle::after {
+    transition: none;
+  }
 }
 
 .info-metric {

@@ -49,6 +49,10 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
     chips.removeAttribute('id');
     const content = infoContent.cloneNode(true);
     content.removeAttribute('id');
+    // The snapshot is aria-hidden and inert, but its ids and aria-controls
+    // would still collide with the live disclosure targets while it exists.
+    content.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+    content.querySelectorAll('[aria-controls]').forEach((el) => el.removeAttribute('aria-controls'));
     layer.appendChild(chips);
     layer.appendChild(content);
     infoSection.appendChild(layer);
@@ -93,22 +97,73 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
     };
   }
 
+  /** Detail blocks are disclosures: the heading is a button that expands the
+      copy. The open state is remembered per project, so flipping ES/EN (which
+      re-renders the section) or arriving back from a wipe does not close what
+      the reader just opened. A project starts collapsed the first time. */
+  const openBlocks = new Map();
+
+  function openSetFor(slug) {
+    let set = openBlocks.get(slug);
+    if (!set) {
+      set = new Set();
+      openBlocks.set(slug, set);
+    }
+    return set;
+  }
+
+  function blockMarkup(project, key, heading, body) {
+    const open = openSetFor(project.slug).has(key);
+    const id = 'info-block-' + project.slug + '-' + key;
+    return (
+      '<div class="info-block' + (open ? ' is-open' : '') + '">' +
+        '<h3 class="info-block-heading">' +
+          '<button type="button" class="info-block-toggle" id="' + id + '-toggle"' +
+            ' data-block="' + key + '"' +
+            ' aria-expanded="' + (open ? 'true' : 'false') + '"' +
+            ' aria-controls="' + id + '-panel">' +
+            '<span class="info-block-title">' + heading + '</span>' +
+          '</button>' +
+        '</h3>' +
+        '<div class="info-block-panel" id="' + id + '-panel"' +
+          ' role="region" aria-labelledby="' + id + '-toggle"' +
+          (open ? '' : ' inert') + '>' +
+          '<div class="info-block-inner"><p>' + body + '</p></div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
   function renderInfo(project) {
     const copy = localized(project);
     const tagline = copy.tagline ? '<p class="info-tagline">' + copy.tagline + '</p>' : '';
     infoContent.innerHTML =
       '<h1>' + project.title + '</h1>' +
       tagline +
-      '<div class="info-block">' +
-        '<h3>' + t('ideaHeading') + '</h3><p>' + copy.idea + '</p>' +
-      '</div>' +
-      '<div class="info-block">' +
-        '<h3>' + t('problemsHeading') + '</h3><p>' + copy.problems + '</p>' +
-      '</div>' +
+      blockMarkup(project, 'idea', t('ideaHeading'), copy.idea) +
+      blockMarkup(project, 'problems', t('problemsHeading'), copy.problems) +
       '<div class="info-metric">' +
         '<span class="metric-value">' + project.metric.value + '</span>' +
         '<span class="metric-label">' + copy.metricLabel + '</span>' +
       '</div>';
+  }
+
+  /** One listener on the container survives every render: renderInfo()
+      replaces the markup, the delegation stays. */
+  function initInfoBlocks() {
+    infoContent.addEventListener('click', (event) => {
+      const button = event.target.closest('.info-block-toggle');
+      if (!button) return;
+      const block = button.closest('.info-block');
+      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', open ? 'true' : 'false');
+      block.classList.toggle('is-open', open);
+      if (panel) panel.toggleAttribute('inert', !open);
+      const set = openSetFor(infoSection.dataset.project);
+      if (open) set.add(button.dataset.block);
+      else set.delete(button.dataset.block);
+    });
   }
 
   function renderChips() {
@@ -309,6 +364,7 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
   initSwipe();
   initScrollHint();
   initInfoArrows();
+  initInfoBlocks();
   current = indexOfSlug(window.location.hash.replace('#', ''));
   render();
 
