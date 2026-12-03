@@ -3,8 +3,8 @@ import { initThemeSwitch } from '/js/lib/theme.js';
 import { initPageLoader, showLoader } from '/js/lib/loader.js';
 import { initPageTransitions, setPageExitAnimation, VEIL_FADE_MS, wait } from '/js/lib/transitions.js';
 import { zoomPageOut } from '/js/lib/page-zoom.js';
-import { initBoardListScroll } from '/js/pages/intro-board.js';
-import { initBoardSlider } from '/js/pages/intro-slider.js';
+import { initBoardListScroll } from '/js/pages/intro/board.js';
+import { initBoardSlider } from '/js/pages/intro/slider.js';
 
 initPageLoader();
 initPageTransitions();

@@ -63,7 +63,7 @@
 
 /* --- Projects board: scrollable list ---
    The painted panel shows three rows; the rest of the menu scrolls inside it
-   (js/pages/intro-board.js drives #board-list-scroll and the thumb). */
+   (js/pages/intro/board.js drives #board-list-scroll and the thumb). */
 .board-menu .board-list-hit {
   fill: transparent;
   pointer-events: auto;

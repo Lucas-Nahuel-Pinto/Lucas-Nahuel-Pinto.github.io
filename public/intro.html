@@ -88,6 +88,7 @@
     </style>
     <noscript><style>#page-loader { display: none; }</style></noscript>
     <link rel="stylesheet" href="/css/base/reset.css" />
+    <link rel="stylesheet" href="/css/base/tokens.css" />
     <link rel="stylesheet" href="/css/pages/intro/tokens.css" />
     <link rel="stylesheet" href="/css/base/hud.css" />
     <link rel="stylesheet" href="/css/pages/intro/stage.css" />
@@ -258,7 +259,7 @@
              project, so the list scrolls instead of shrinking the type:
              the rows live in #board-list-scroll, clipped to the panel's
              inner quad, and the bar on the right is a real control
-             (js/pages/intro-board.js). -->
+             (js/pages/intro/board.js). -->
         <g id="board-projects">
           <g transform="matrix(0.9258,0.0082,0.0626,0.8358,269.6518,215.6371)">
             <text class="panel-title" x="98" y="37" fill="#ffffff" data-i18n="projects">Proyectos</text>
@@ -316,7 +317,7 @@
             </g>
 
             <!-- Scrollbar: rides the middle row's affine so it sits in the
-                 panel's perspective; the thumb's y is set by intro-board.js
+                 panel's perspective; the thumb's y is set by js/pages/intro/board.js
                  in panel-local units. -->
             <g id="board-scrollbar" transform="matrix(0.9293,-0.0603,0.0625,0.8516,264.6319,240.4101)" aria-hidden="true">
               <rect class="scroll-track" x="321" y="58" width="6" height="126" rx="3" />
@@ -342,7 +343,7 @@
              carry the 4 vertices measured off mainPage-bg-night.jpg
              (TL 1082,202 / TR 1390,174 / BR 1390,421 / BL 1078,383) —
              edit each point independently to re-register the box.
-             js/pages/intro-slider.js advances the slides every 5s and pauses
+             js/pages/intro/slider.js advances the slides every 5s and pauses
              while the pointer or the keyboard focus rests on the board. -->
         <g id="board-slider">
           <g class="board-slide is-active">
@@ -359,7 +360,7 @@
                    hover. .board-slide-text is the animated wrapper. -->
               <g class="board-slide-text">
                 <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,295) rotate(-2) scale(2.3)">
-                  <image href="/achievements-icon.png" x="-29" y="-28.2" width="58" height="55.94" preserveAspectRatio="xMidYMid meet" />
+                  <image href="/assets/media/icons/achievements-icon.png" x="-29" y="-28.2" width="58" height="55.94" preserveAspectRatio="xMidYMid meet" />
                 </g>
                 <!-- Floating label: the section name appears to the right of the panel,
                      above the raccoon, while the pointer or keyboard focus rests here. -->
@@ -378,7 +379,7 @@
               <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
               <g class="board-slide-text">
                 <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,295) rotate(-2) scale(2.3)">
-                  <image href="/experience-icon.png" x="-29" y="-28.65" width="58" height="55.94" preserveAspectRatio="xMidYMid meet"></image>
+                  <image href="/assets/media/icons/experience-icon.png" x="-29" y="-28.65" width="58" height="55.94" preserveAspectRatio="xMidYMid meet"></image>
                 </g>
                 <!-- Floating label: the section name appears to the right of the panel,
                      above the raccoon, while the pointer or keyboard focus rests here. -->
@@ -397,7 +398,7 @@
               <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
               <g class="board-slide-text">
                 <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,295) rotate(-2) scale(2.3)">
-                  <image href="/skills-icon.png" x="-28.66" y="-28.42" width="58" height="55.94" preserveAspectRatio="xMidYMid meet"></image>
+                  <image href="/assets/media/icons/skills-icon.png" x="-28.66" y="-28.42" width="58" height="55.94" preserveAspectRatio="xMidYMid meet"></image>
                 </g>
                 <!-- Floating label: the section name appears to the right of the panel,
                      above the raccoon, while the pointer or keyboard focus rests here. -->
@@ -416,7 +417,7 @@
               <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
               <g class="board-slide-text">
                 <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,295) rotate(-2) scale(2.3)">
-                <image href="/contact-icon.png" x="-29.11" y="-27.63" width="58" height="55.94" preserveAspectRatio="xMidYMid meet"></image>
+                <image href="/assets/media/icons/contact-icon.png" x="-29.11" y="-27.63" width="58" height="55.94" preserveAspectRatio="xMidYMid meet"></image>
                 </g>
                 <!-- Floating label: the section name appears to the right of the panel,
                      above the raccoon, while the pointer or keyboard focus rests here. -->
@@ -463,8 +464,8 @@
     </main>
     </div><!-- /#page-zoom -->
 
-    <script type="module" src="/js/pages/intro.js"></script>
+    <script type="module" src="/js/pages/intro/index.js"></script>
 
-    <script type="module" src="/js/pages/intro-chart.js"></script>
+    <script type="module" src="/js/pages/intro/chart.js"></script>
   </body>
 </html>

@@ -24,8 +24,8 @@ const STORAGE_KEY = 'portfolio-theme';
 const DEFAULT_THEME = 'dark';
 
 const BACKGROUNDS = {
-  dark: '/mainPage-bg-night.jpg',
-  light: '/mainPage-bg-day.jpg'
+  dark: '/assets/media/backgrounds/mainPage-bg-night.jpg',
+  light: '/assets/media/backgrounds/mainPage-bg-day.jpg'
 };
 
 // aria-label announces the ACTION (the mode the click switches to).

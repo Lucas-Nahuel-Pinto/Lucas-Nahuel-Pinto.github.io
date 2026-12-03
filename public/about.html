@@ -91,6 +91,7 @@
     <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/5ac3fe7c6abd2f62067f266d89671492?family=HelveticaNowDisplay-Medium" type="text/css" />
     <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/1aa3377e489837a26d019bba501e779d?family=HelveticaNowDisplayW01-Rg" type="text/css" />
     <link rel="stylesheet" href="/css/vendor/tailwind.css" />
+    <link rel="stylesheet" href="/css/base/tokens.css" />
     <link rel="stylesheet" href="/css/pages/about/base.css" />
     <link rel="stylesheet" href="/css/base/hud.css" />
     <link rel="stylesheet" href="/css/pages/about/nav.css" />
@@ -120,7 +121,7 @@
         preload="auto"
         class="pointer-events-none fixed inset-0 z-0 h-full w-full object-cover [object-position:70%_center]"
       >
-        <source src="/assets/aistudio/face-aboutMe_030dc440.mp4" type="video/mp4" />
+        <source src="/assets/media/video/about-face.mp4" type="video/mp4" />
       </video>
 
       <!-- FACE VEIL: flat image in the video's own background tone
@@ -139,9 +140,9 @@
            matching data-theme (night by default, day under [data-theme=light]). -->
       <img
         id="about-overlay"
-        src="/about-bg-night.jpg"
-        data-theme-src-dark="/about-bg-night.jpg"
-        data-theme-src-light="/about-bg-day.jpg"
+        src="/assets/media/backgrounds/about-bg-night.jpg"
+        data-theme-src-dark="/assets/media/backgrounds/about-bg-night.jpg"
+        data-theme-src-light="/assets/media/backgrounds/about-bg-day.jpg"
         alt=""
         aria-hidden="true"
         class="pointer-events-none"

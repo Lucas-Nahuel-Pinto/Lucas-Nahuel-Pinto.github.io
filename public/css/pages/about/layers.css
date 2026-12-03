@@ -21,7 +21,7 @@
   position: fixed;
   inset: 0;
   z-index: 0;
-  background: url('/about-face-veil.png') center / cover no-repeat;
+  background: url('/assets/media/backgrounds/about-face-veil.png') center / cover no-repeat;
   opacity: 0;
   pointer-events: none;
   transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1);

@@ -1,13 +1,8 @@
-/* Tokens and page defaults for the projects carousel. */
+/* Projects page: tokens and defaults specific to the carousel. Shared tokens
+   (fonts, text, accent, focus) come from css/base/tokens.css. */
 :root {
-  --font-heading: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-body: 'HelveticaNowDisplayW01-Rg', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --bg: #04060f;
   --panel: rgba(10, 40, 80, 0.55);
-  --panel-border: rgba(120, 220, 255, 0.35);
-  --text: #fff;
-  --muted: rgba(255, 255, 255, 0.72);
-  --accent: #facc15;
 }
 
 body {
