@@ -13,6 +13,14 @@
    rim, soft glow.
    Rendered into every page by js/lib/hud.js (one markup source); this file
    owns the geometry, fills and states. */
+:root {
+  /* The SVG is drawn in a 260-unit space and rendered at --hud-scale, so
+     --hud-size is the real footprint pages must clear. Keep both here: the
+     wedge and every page that avoids it read the same numbers. */
+  --hud-scale: 0.5;
+  --hud-size: calc(260px * var(--hud-scale));
+}
+
 .corner-hud {
   position: fixed;
   top: 0;
@@ -23,8 +31,8 @@
   /* Only the core link and the three sector buttons take clicks; the rest is decor. */
   pointer-events: none;
   /* The SVG and every slot below stay in the 260px coordinate space;
-     this renders the whole wedge at 50% of its drawn size. */
-  transform: scale(var(--hud-scale, 0.5));
+     this renders the whole wedge at --hud-scale of its drawn size. */
+  transform: scale(var(--hud-scale));
   transform-origin: top left;
 }
 
@@ -273,15 +281,16 @@ html[data-theme] .corner-hud:has(.hud-sector--theme:focus-visible) .corner-hud__
 }
 
 /* Shrink the wedge on narrow screens so it never swallows the content
-   (multipliers on top of the base 0.5). */
+   (multipliers on top of the base 0.5). Kept at :root so --hud-size, which
+   pages use to stay clear of the corner, follows the same steps. */
 @media (max-width: 900px) {
-  .corner-hud {
+  :root {
     --hud-scale: 0.39;
   }
 }
 
 @media (max-width: 560px) {
-  .corner-hud {
+  :root {
     --hud-scale: 0.3;
   }
 }

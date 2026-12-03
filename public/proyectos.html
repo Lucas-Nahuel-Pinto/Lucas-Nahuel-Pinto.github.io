@@ -162,6 +162,14 @@
       </section>
 
       <section id="proyectos-info">
+        <!-- Side arrows for this section: visually the carousel's glass
+             buttons, fixed while the copy scrolls. Hidden under 768px. -->
+        <button type="button" class="car-arrow car-arrow--prev info-arrow" id="info-prev" aria-label="Proyecto anterior" data-i18n-aria="prevProject">
+          <svg viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M1 1 L9 5 L17 9" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <button type="button" class="car-arrow car-arrow--next info-arrow" id="info-next" aria-label="Proyecto siguiente" data-i18n-aria="nextProject">
+          <svg viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M1 9 L9 5 L17 1" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
         <div class="info-chips" id="info-chips"></div>
         <div id="info-content"></div>
       </section>

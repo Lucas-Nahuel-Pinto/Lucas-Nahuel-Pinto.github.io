@@ -232,10 +232,36 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
     );
   }
 
+  /**
+   * Side arrows for the detail section: fixed to the viewport so the copy
+   * scrolls under them, shown only while the section overlaps the middle of
+   * the screen — the carousel arrows already own the top of the page.
+   */
+  function initInfoArrows() {
+    const section = document.getElementById('proyectos-info');
+    const prev = document.getElementById('info-prev');
+    const next = document.getElementById('info-next');
+    if (!section || !prev || !next) return;
+
+    prev.addEventListener('click', () => goTo(current - 1));
+    next.addEventListener('click', () => goTo(current + 1));
+
+    if (!('IntersectionObserver' in window)) {
+      section.classList.add('is-inview');
+      return;
+    }
+
+    new IntersectionObserver(
+      ([entry]) => section.classList.toggle('is-inview', entry.isIntersecting),
+      { rootMargin: '-25% 0px -25% 0px' }
+    ).observe(section);
+  }
+
   buildDots();
   initNavigation();
   initSwipe();
   initScrollHint();
+  initInfoArrows();
   current = indexOfSlug(window.location.hash.replace('#', ''));
   render();
 

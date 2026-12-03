@@ -1,8 +1,50 @@
-/* Project detail section below the carousel. */
+/* Project detail section below the carousel. The side gutter clears the
+   corner HUD at every breakpoint (--hud-size lives in base/hud.css), so no
+   copy ever scrolls under the wedge. */
 #proyectos-info {
   position: relative;
-  padding: 96px clamp(24px, 8vw, 96px) 140px;
+  --info-gutter: max(24px, calc(var(--hud-size) + 24px));
+  padding: 96px var(--info-gutter) 140px;
   background: var(--bg);
+}
+
+@media (max-width: 560px) {
+  /* The wedge is 78px here; a tighter gap keeps the text column usable. */
+  #proyectos-info {
+    --info-gutter: calc(var(--hud-size) + 16px);
+  }
+}
+
+/* Side arrows for the section: same glass buttons as the carousel, fixed to
+   the viewport so they stay reachable while the copy scrolls. They only show
+   while the section overlaps the middle of the screen (carousel.js toggles
+   .is-inview); the chips carry navigation on narrow screens. */
+.info-arrow {
+  position: fixed;
+  z-index: 6;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 220ms ease, visibility 0s linear 220ms,
+    background 0.2s ease, border-color 0.2s ease;
+}
+
+#proyectos-info.is-inview .info-arrow {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 220ms ease, visibility 0s linear 0s,
+    background 0.2s ease, border-color 0.2s ease;
+}
+
+@media (max-width: 767px) {
+  .info-arrow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .info-arrow {
+    transition: none;
+  }
 }
 
 #proyectos-info .info-chips {
