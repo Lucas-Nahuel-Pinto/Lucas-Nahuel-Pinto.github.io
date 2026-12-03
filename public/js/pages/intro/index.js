@@ -1,3 +1,4 @@
+import { initHud } from '/js/lib/hud.js';
 import { initLangSwitch } from '/js/lib/i18n.js';
 import { initThemeSwitch } from '/js/lib/theme.js';
 import { initPageLoader, showLoader } from '/js/lib/loader.js';
@@ -6,6 +7,9 @@ import { zoomPageOut } from '/js/lib/page-zoom.js';
 import { initBoardListScroll } from '/js/pages/intro/board.js';
 import { initBoardSlider } from '/js/pages/intro/slider.js';
 
+// HUD first: the theme and language modules bind to the sector buttons it
+// renders.
+initHud();
 initPageLoader();
 initPageTransitions();
 initLangSwitch();

@@ -5,11 +5,15 @@
 import { PROJECTS } from '/js/pages/proyectos/data.js';
 import { createCarousel } from '/js/pages/proyectos/carousel.js';
 import { createVideoScrub } from '/js/lib/video-scrub.js';
+import { initHud } from '/js/lib/hud.js';
 import { initLangSwitch } from '/js/lib/i18n.js';
 import { initPageLoader } from '/js/lib/loader.js';
 import { initPageTransitions } from '/js/lib/transitions.js';
 import { initThemeSwitch } from '/js/lib/theme.js';
 
+// HUD first: the theme and language modules bind to the sector buttons it
+// renders.
+initHud();
 initPageLoader();
 initPageTransitions();
 initLangSwitch();

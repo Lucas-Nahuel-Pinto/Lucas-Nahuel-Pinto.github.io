@@ -4,6 +4,7 @@
  */
 import { createVideoScrub } from '/js/lib/video-scrub.js';
 import { initContactLinks } from '/js/lib/contact-link.js';
+import { initHud } from '/js/lib/hud.js';
 import { initLangSwitch } from '/js/lib/i18n.js';
 import { initPageLoader } from '/js/lib/loader.js';
 import { initPageTransitions } from '/js/lib/transitions.js';
@@ -12,6 +13,9 @@ import { createOptionPanel } from '/js/pages/about/option-panel.js';
 import { createWheel } from '/js/pages/about/wheel.js';
 import { initMobileMenu } from '/js/pages/about/mobile-menu.js';
 
+// HUD first: the theme and language modules bind to the sector buttons it
+// renders, and option-panel measures the wedge to pan the wheel under it.
+initHud();
 initPageLoader();
 initPageTransitions();
 initLangSwitch();

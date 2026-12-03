@@ -11,8 +11,8 @@
    state (selected lang, light mode) in the old chip's cyan gradient. The
    fills mirror the artwork's holograms: dark translucent glass, thin cyan
    rim, soft glow.
-   Used by intro.html, about.html and proyectos.html — keep all three in
-   sync with this file. */
+   Rendered into every page by js/lib/hud.js (one markup source); this file
+   owns the geometry, fills and states. */
 .corner-hud {
   position: fixed;
   top: 0;
