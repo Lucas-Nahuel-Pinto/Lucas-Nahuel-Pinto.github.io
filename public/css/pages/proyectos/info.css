@@ -209,10 +209,28 @@
   margin-bottom: 56px;
 }
 
-/* Each block is a disclosure. The heading element keeps the section's label
-   type (accent, caps, tracking) and the button inherits it, so the trigger
-   reads exactly like the old static label — with a rule and a chevron as the
-   affordance. min-height keeps the row a comfortable touch target. */
+/* Each block is a disclosure on the same dark glass as the metric card, so
+   the copy always sits on near-black regardless of which field colour is
+   behind it. The heading keeps the section's label type (caps, tracking) but
+   flips to white; the trigger is the whole header row plus the chevron. */
+.info-block {
+  max-width: 760px;
+  margin-bottom: 20px;
+  padding: 0 28px;
+  border: 1px solid rgba(120, 220, 255, 0.35);
+  border-radius: 14px;
+  background: var(--info-card-bg);
+  transition: border-color 200ms ease;
+}
+
+.info-block:hover {
+  border-color: rgba(160, 235, 255, 0.55);
+}
+
+.info-block:focus-within {
+  border-color: rgba(160, 235, 255, 0.8);
+}
+
 .info-block-heading {
   margin: 0;
   font-family: var(--font-heading);
@@ -220,7 +238,7 @@
   font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--info-accent);
+  color: #fff;
 }
 
 .info-block-toggle {
@@ -229,10 +247,10 @@
   justify-content: space-between;
   gap: 24px;
   width: 100%;
-  min-height: 52px;
-  padding: 16px 0;
+  min-height: 60px;
+  padding: 18px 0;
   border: 0;
-  border-bottom: 1px solid rgba(4, 6, 15, 0.22);
+  border-bottom: 1px solid transparent;
   background: none;
   color: inherit;
   font: inherit;
@@ -240,6 +258,12 @@
   text-transform: inherit;
   text-align: left;
   cursor: pointer;
+  transition: border-color 200ms ease;
+}
+
+/* Divider only while open: a closed card is just its header row. */
+.info-block.is-open .info-block-toggle {
+  border-bottom-color: rgba(255, 255, 255, 0.14);
 }
 
 /* Chevron drawn from two borders; top offsets the V optically. */
@@ -266,9 +290,9 @@
 }
 
 .info-block-toggle:focus-visible {
-  outline: 2px solid var(--info-ink);
+  outline: 2px solid #fff;
   outline-offset: 2px;
-  border-radius: 2px;
+  border-radius: 6px;
 }
 
 /* Height animation without measuring: the row goes 0fr -> 1fr and the inner
@@ -291,10 +315,22 @@
 
 .info-block p {
   margin: 0;
-  padding-top: 16px;
+  padding: 16px 0 24px;
   font-size: clamp(16px, 1.6vw, 18px);
   line-height: 1.65;
-  color: var(--info-ink);
+  /* White on the dark glass: 19:1 on every field, since the card sits at
+     90% opacity over the project colour. */
+  color: #fff;
+}
+
+@media (max-width: 560px) {
+  /* The HUD gutter protects the left rail only, so let the card run to the
+     right edge instead of squeezing the copy into a ~166px column; 18px is
+     the same inset the card keeps everywhere. */
+  .info-block {
+    padding: 0 18px;
+    margin-right: calc(18px - var(--info-gutter));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
