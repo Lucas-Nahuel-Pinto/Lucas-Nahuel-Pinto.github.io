@@ -81,7 +81,14 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
   }
 
   function goTo(index) {
-    current = (index + projects.length) % projects.length;
+    const target = (index + projects.length) % projects.length;
+    // Direction drives the wipe: the new slide enters from the side the
+    // navigation moves towards. Raw index keeps the wrap-around honest
+    // (prev from 0 passes -1, so the seam still comes from the left).
+    if (target !== current) {
+      carousel.dataset.dir = index > current ? 'next' : 'prev';
+    }
+    current = target;
     render();
     const hash = '#' + projects[current].slug;
     if (window.location.hash !== hash) history.replaceState(null, '', hash);

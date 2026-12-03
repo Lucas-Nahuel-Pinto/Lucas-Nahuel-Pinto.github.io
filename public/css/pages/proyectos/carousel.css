@@ -16,17 +16,54 @@
   justify-content: center;
   text-align: center;
   padding: 96px 24px 80px;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 420ms ease, visibility 0s linear 420ms;
   pointer-events: none;
+  /* Horizontal wipe: the incoming slide is revealed by a seam that travels
+     across the outgoing one, which stays painted underneath until the sweep
+     has covered it. That is why the resting state is unclipped but hidden —
+     dropping .is-active must not punch a hole in the slide being replaced.
+     data-dir on the carousel picks the side the new slide enters from. */
+  --wipe-ms: 560ms;
+  clip-path: inset(0 0 0 0);
+  visibility: hidden;
+  /* Stacking is explicit: the incoming slide must paint over the outgoing
+     one, otherwise the wipe is invisible whenever the target sits earlier
+     in the DOM (every step backwards). */
+  z-index: 1;
+  transition: visibility 0s linear calc(var(--wipe-ms) + 80ms);
 }
 
 .slide.is-active {
-  opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: opacity 420ms ease, visibility 0s linear 0s;
+  z-index: 2;
+  transition: visibility 0s linear 0s;
+  animation: slide-wipe var(--wipe-ms) cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+/* Advancing: the seam enters at the right edge and travels left. */
+@keyframes slide-wipe {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Going back: same sweep, mirrored. */
+@keyframes slide-wipe-back {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+#proyectos-carousel[data-dir="prev"] .slide.is-active {
+  animation-name: slide-wipe-back;
 }
 
 /* Slide video (mouse-scrub controlled) */
@@ -310,6 +347,10 @@
 @media (prefers-reduced-motion: reduce) {
   .slide {
     transition: none;
+  }
+
+  .slide.is-active {
+    animation: none;
   }
 
   .car-dot {
