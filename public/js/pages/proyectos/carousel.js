@@ -13,6 +13,25 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
   const dotsWrap = document.getElementById('car-dots');
 
   let current = 0;
+  let infoWipe = null;
+
+  /** The detail section below rides the same sweep as the slide that
+      triggered it: the copy is revealed by a seam entering from the side
+      the carousel moves towards. The clip sits on #info-content, so the
+      chips row stays put while the copy wipes under it. */
+  function wipeInfo(dir) {
+    if (!infoContent || typeof infoContent.animate !== 'function') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (infoWipe) infoWipe.cancel();
+    const ms = parseFloat(getComputedStyle(carousel).getPropertyValue('--wipe-ms')) || 560;
+    infoWipe = infoContent.animate(
+      [
+        { clipPath: dir === 'prev' ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)' },
+        { clipPath: 'inset(0 0 0 0)' }
+      ],
+      { duration: ms, easing: 'cubic-bezier(0.76, 0, 0.24, 1)' }
+    );
+  }
 
   function indexOfSlug(slug) {
     const index = projects.findIndex((project) => project.slug === slug);
@@ -85,11 +104,12 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
     // Direction drives the wipe: the new slide enters from the side the
     // navigation moves towards. Raw index keeps the wrap-around honest
     // (prev from 0 passes -1, so the seam still comes from the left).
-    if (target !== current) {
-      carousel.dataset.dir = index > current ? 'next' : 'prev';
-    }
+    const moved = target !== current;
+    const dir = index > current ? 'next' : 'prev';
+    if (moved) carousel.dataset.dir = dir;
     current = target;
     render();
+    if (moved) wipeInfo(dir);
     const hash = '#' + projects[current].slug;
     if (window.location.hash !== hash) history.replaceState(null, '', hash);
   }

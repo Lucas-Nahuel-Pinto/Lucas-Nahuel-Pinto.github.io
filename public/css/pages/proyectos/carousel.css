@@ -6,6 +6,9 @@
   height: 100dvh;
   overflow: hidden;
   background: var(--bg);
+  /* One duration for both halves of the page: the slides use it in CSS and
+     goTo() reads it back to sweep the detail section below. */
+  --wipe-ms: 560ms;
 }
 
 .slide {
@@ -22,7 +25,6 @@
      has covered it. That is why the resting state is unclipped but hidden —
      dropping .is-active must not punch a hole in the slide being replaced.
      data-dir on the carousel picks the side the new slide enters from. */
-  --wipe-ms: 560ms;
   clip-path: inset(0 0 0 0);
   visibility: hidden;
   /* Stacking is explicit: the incoming slide must paint over the outgoing
