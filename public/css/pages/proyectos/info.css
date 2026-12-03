@@ -2,7 +2,8 @@
    corner HUD at every breakpoint (--hud-size lives in base/hud.css), so no
    copy ever scrolls under the wedge. The background follows the active
    project: render() writes its slug to data-project and the palette below
-   takes over. */
+   takes over. No background transition: navigation is a clip-path wipe (see
+   .info-wipe), so the incoming field must already be final under the seam. */
 #proyectos-info {
   position: relative;
   --info-gutter: max(24px, calc(var(--hud-size) + 24px));
@@ -14,14 +15,14 @@
   padding: 96px var(--info-gutter) 140px;
   background: var(--info-bg);
   color: var(--info-ink);
-  transition: background-color 420ms ease;
 }
 
 /* One field colour per project, sampled from its hero artwork; Harness has
    no hero yet, so it borrows the artwork's orange family. All four are light
    enough for dark copy, so the ink flips and the headings keep a darker tint
    of the same hue (>= 4.5:1 for the 15px section labels). */
-#proyectos-info[data-project="qa-flow-checker"] {
+#proyectos-info[data-project="qa-flow-checker"],
+#proyectos-info .info-wipe[data-project="qa-flow-checker"] {
   --info-bg: #fcc714;
   --info-ink: #12130f;
   --info-muted: #3d3004;
@@ -29,7 +30,8 @@
   --info-card-bg: rgba(4, 6, 15, 0.9);
 }
 
-#proyectos-info[data-project="jira-trace-mapper"] {
+#proyectos-info[data-project="jira-trace-mapper"],
+#proyectos-info .info-wipe[data-project="jira-trace-mapper"] {
   --info-bg: #40b22b;
   --info-ink: #0d130c;
   --info-muted: #0c270c;
@@ -37,7 +39,8 @@
   --info-card-bg: rgba(4, 6, 15, 0.9);
 }
 
-#proyectos-info[data-project="agents-manager"] {
+#proyectos-info[data-project="agents-manager"],
+#proyectos-info .info-wipe[data-project="agents-manager"] {
   --info-bg: #f92312;
   --info-ink: #15090a;
   --info-muted: #2b0a0c;
@@ -45,12 +48,31 @@
   --info-card-bg: rgba(4, 6, 15, 0.9);
 }
 
-#proyectos-info[data-project="harness-tweaker"] {
+#proyectos-info[data-project="harness-tweaker"],
+#proyectos-info .info-wipe[data-project="harness-tweaker"] {
   --info-bg: #f97316;
   --info-ink: #1a1108;
   --info-muted: #3a2008;
   --info-accent: #4a2000;
   --info-card-bg: rgba(4, 6, 15, 0.9);
+}
+
+/* Outgoing snapshot. startSectionWipe() clones the section's chips and copy
+   into this layer before render() swaps to the incoming project, then clips
+   the layer away. The incoming field is already painted underneath, so the
+   seam travels across the whole section — gutters, chips and copy — exactly
+   like the carousel slide above, instead of the new text appearing over a
+   recoloured background. */
+.info-wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: inherit;
+  overflow: hidden;
+  background: var(--info-bg, var(--bg));
+  color: var(--info-ink, var(--text));
+  pointer-events: none;
+  will-change: clip-path;
 }
 
 @media (max-width: 560px) {

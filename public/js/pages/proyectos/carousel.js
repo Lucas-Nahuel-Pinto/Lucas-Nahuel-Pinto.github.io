@@ -14,23 +14,64 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
   const dotsWrap = document.getElementById('car-dots');
 
   let current = 0;
-  let infoWipe = null;
+  let sectionWipe = null;
+
+  /** Drop the outgoing snapshot (if any) and any clip animation still
+      running. The real section already holds the committed project, so
+      removing the layer just reveals it. */
+  function clearSectionWipe() {
+    if (!sectionWipe) return;
+    sectionWipe.anim.cancel();
+    sectionWipe.el.remove();
+    sectionWipe = null;
+  }
 
   /** The detail section below rides the same sweep as the slide that
-      triggered it: the copy is revealed by a seam entering from the side
-      the carousel moves towards. The clip sits on #info-content, so the
-      chips row stays put while the copy wipes under it. */
-  function wipeInfo(dir) {
-    if (!infoContent || typeof infoContent.animate !== 'function') return;
+      triggered it. Unlike the copy itself, the section has no outgoing
+      layer in the DOM, so a plain clip on #info-content reveals the new text
+      over a recoloured background with nothing on the far side of the seam.
+      Instead, snapshot the outgoing chips and copy into a full-section
+      layer (with its palette), let render() paint the incoming project
+      underneath, and clip the snapshot away. The seam then travels across
+      the whole field exactly like the carousel slide, gutters included.
+      Must run before render() commits the new project. */
+  function startSectionWipe(dir, fromIndex) {
+    if (!infoSection || typeof infoSection.animate !== 'function') return;
+    clearSectionWipe();
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (infoWipe) infoWipe.cancel();
+
+    const layer = document.createElement('div');
+    layer.className = 'info-wipe';
+    layer.dataset.project = projects[fromIndex].slug;
+    layer.setAttribute('aria-hidden', 'true');
+
+    const chips = chipsWrap.cloneNode(true);
+    chips.removeAttribute('id');
+    const content = infoContent.cloneNode(true);
+    content.removeAttribute('id');
+    layer.appendChild(chips);
+    layer.appendChild(content);
+    infoSection.appendChild(layer);
+
     const ms = parseFloat(getComputedStyle(carousel).getPropertyValue('--wipe-ms')) || 560;
-    infoWipe = infoContent.animate(
+    const anim = layer.animate(
       [
-        { clipPath: dir === 'prev' ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)' },
-        { clipPath: 'inset(0 0 0 0)' }
+        { clipPath: 'inset(0 0 0 0)' },
+        { clipPath: dir === 'prev' ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }
       ],
-      { duration: ms, easing: 'cubic-bezier(0.76, 0, 0.24, 1)' }
+      { duration: ms, easing: 'cubic-bezier(0.76, 0, 0.24, 1)', fill: 'forwards' }
+    );
+    sectionWipe = { el: layer, anim };
+
+    // finished rejects when a newer navigation cancels the sweep.
+    anim.finished.then(
+      () => {
+        if (sectionWipe && sectionWipe.el === layer) {
+          layer.remove();
+          sectionWipe = null;
+        }
+      },
+      () => {}
     );
   }
 
@@ -110,10 +151,12 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
     // (prev from 0 passes -1, so the seam still comes from the left).
     const moved = target !== current;
     const dir = index > current ? 'next' : 'prev';
-    if (moved) carousel.dataset.dir = dir;
+    if (moved) {
+      startSectionWipe(dir, current);
+      carousel.dataset.dir = dir;
+    }
     current = target;
     render();
-    if (moved) wipeInfo(dir);
     const hash = '#' + projects[current].slug;
     if (window.location.hash !== hash) history.replaceState(null, '', hash);
   }
