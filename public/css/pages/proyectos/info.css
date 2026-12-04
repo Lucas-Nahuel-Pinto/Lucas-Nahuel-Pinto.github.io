@@ -10,7 +10,6 @@
   --info-bg: var(--bg);
   --info-ink: var(--text);
   --info-muted: var(--muted);
-  --info-accent: var(--accent);
   --info-card-bg: var(--panel);
   padding: 96px var(--info-gutter) 140px;
   background: var(--info-bg);
@@ -19,14 +18,13 @@
 
 /* One field colour per project, sampled from its hero artwork; Harness has
    no hero yet, so it borrows the artwork's orange family. All four are light
-   enough for dark copy, so the ink flips and the headings keep a darker tint
-   of the same hue (>= 4.5:1 for the 15px section labels). */
+   enough for dark copy, so the ink and the tagline flip to a darker tint of
+   the same hue (>= 4.5:1). */
 #proyectos-info[data-project="qa-flow-checker"],
 #proyectos-info .info-wipe[data-project="qa-flow-checker"] {
   --info-bg: #fcc714;
   --info-ink: #12130f;
   --info-muted: #3d3004;
-  --info-accent: #5a3a00;
   --info-card-bg: rgba(4, 6, 15, 0.9);
 }
 
@@ -35,7 +33,6 @@
   --info-bg: #40b22b;
   --info-ink: #0d130c;
   --info-muted: #0c270c;
-  --info-accent: #06330f;
   --info-card-bg: rgba(4, 6, 15, 0.9);
 }
 
@@ -44,7 +41,6 @@
   --info-bg: #f92312;
   --info-ink: #15090a;
   --info-muted: #2b0a0c;
-  --info-accent: #300005;
   --info-card-bg: rgba(4, 6, 15, 0.9);
 }
 
@@ -53,7 +49,6 @@
   --info-bg: #f97316;
   --info-ink: #1a1108;
   --info-muted: #3a2008;
-  --info-accent: #4a2000;
   --info-card-bg: rgba(4, 6, 15, 0.9);
 }
 
@@ -184,37 +179,20 @@
   outline-offset: 3px;
 }
 
-#proyectos-info h1 {
-  margin: 0 0 8px;
-  font-family: var(--font-heading);
-  font-size: clamp(34px, 5.5vw, 64px);
-  line-height: 1.1;
-  color: var(--info-accent);
-}
-
-/* Projects without a tagline: the heading needs the breathing room the
-   (absent) subtitle used to carry. h1 + .info-block only matches then. */
-#proyectos-info h1 + .info-block {
-  margin-top: 48px;
-}
-
+/* Lead sentence for the projects that carry one; the title above it is gone,
+   so it opens the section on its own. */
 #proyectos-info .info-tagline {
   margin: 0 0 48px;
   font-size: clamp(16px, 2vw, 20px);
   color: var(--info-muted);
 }
 
+/* Each block is a disclosure on the same dark glass as the tiles, so the copy
+   always sits on near-black regardless of which field colour is behind it.
+   No max-width: the card spans the section's content box, which is already
+   inset by the same gutter on both sides, so it reads as one full-width
+   panel instead of a column hugging the HUD rail. */
 .info-block {
-  max-width: 760px;
-  margin-bottom: 56px;
-}
-
-/* Each block is a disclosure on the same dark glass as the metric card, so
-   the copy always sits on near-black regardless of which field colour is
-   behind it. The heading keeps the section's label type (caps, tracking) but
-   flips to white; the trigger is the whole header row plus the chevron. */
-.info-block {
-  max-width: 760px;
   margin-bottom: 20px;
   padding: 0 28px;
   border: 1px solid rgba(120, 220, 255, 0.35);
@@ -234,7 +212,7 @@
 .info-block-heading {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 15px;
+  font-size: clamp(12px, 2.9vw, 15px);
   font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -342,17 +320,27 @@
 }
 
 @media (max-width: 560px) {
-  /* The HUD gutter protects the left rail only, so let the card run to the
-     right edge instead of squeezing the copy into a ~166px column; 18px is
-     the same inset the card keeps everywhere. */
+  /* Phone insets are tight, so the card keeps a lighter inner padding; the
+     outer gutter stays symmetric on both sides like everywhere else. The
+     heading drops a notch in size and tracking so a two-word label still fits
+     the narrow column in two lines instead of three. */
   .info-block {
-    padding: 0 18px;
-    margin-right: calc(18px - var(--info-gutter));
+    padding: 0 16px;
   }
 
-  /* Tiles follow the same right edge as the cards. */
-  .info-actions {
-    margin-right: calc(18px - var(--info-gutter));
+  .info-block-label {
+    gap: 10px;
+  }
+
+  /* The 24px gap before the chevron is generous on a 202px column; 12px buys
+     the label the room it needs, and the tighter tracking lets the heading
+     sit on two lines instead of three at phone width. */
+  .info-block-toggle {
+    gap: 12px;
+  }
+
+  .info-block-heading {
+    letter-spacing: 0.1em;
   }
 }
 
@@ -363,29 +351,6 @@
   }
 }
 
-.info-metric {
-  margin-top: 40px;
-  display: inline-flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 20px 28px;
-  border: 1px solid rgba(120, 220, 255, 0.35);
-  border-radius: 14px;
-  background: var(--info-card-bg);
-  backdrop-filter: blur(10px);
-}
-
-.info-metric .metric-value {
-  font-family: var(--font-heading);
-  font-size: clamp(28px, 4vw, 44px);
-  color: var(--accent, #facc15);
-}
-
-.info-metric .metric-label {
-  font-size: 14px;
-  color: var(--muted);
-}
-
 /* Demo + repository tiles under the copy. The demo shows a still of the hero
    clip and opens it in the dialog below; the repo tile is the GitHub mark.
    Both use the card's dark glass so they sit with the disclosures. */
@@ -393,7 +358,6 @@
   display: flex;
   flex-wrap: nowrap;
   gap: 16px;
-  max-width: 760px;
   margin-top: 40px;
 }
 

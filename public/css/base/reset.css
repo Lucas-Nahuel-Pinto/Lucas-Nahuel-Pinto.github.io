@@ -10,3 +10,17 @@ body {
   margin: 0;
   padding: 0;
 }
+
+/* Visually hidden, still announced: for page headings whose text the layout
+   already shows elsewhere (keeps one h1 without repeating it on screen). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

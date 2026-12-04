@@ -103,8 +103,7 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
     return {
       tagline: en ? project.en.tagline : project.tagline,
       idea: en ? project.en.idea : project.idea,
-      problems: en ? project.en.problems : project.problems,
-      metricLabel: en ? project.en.metricLabel : project.metric.label
+      problems: en ? project.en.problems : project.problems
     };
   }
 
@@ -181,14 +180,9 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
     const copy = localized(project);
     const tagline = copy.tagline ? '<p class="info-tagline">' + copy.tagline + '</p>' : '';
     infoContent.innerHTML =
-      '<h1>' + project.title + '</h1>' +
       tagline +
       blockMarkup(project, 'idea', t('ideaHeading'), copy.idea) +
       blockMarkup(project, 'problems', t('problemsHeading'), copy.problems) +
-      '<div class="info-metric">' +
-        '<span class="metric-value">' + project.metric.value + '</span>' +
-        '<span class="metric-label">' + copy.metricLabel + '</span>' +
-      '</div>' +
       actionsMarkup(project);
   }
 
