@@ -17,16 +17,17 @@ initThemeSwitch();
 initBoardListScroll();
 initBoardSlider();
 
-// ---------- Exit dive (intro -> About) ----------
+// ---------- Exit dive (intro -> About / Methodology) ----------
 // Scaling #page-zoom moves the WHOLE scene — background, navbar, chart and
 // board overlays — as one camera move toward the pie. The veil lives
 // outside the wrapper, so it fades in at normal scale over the dive's
-// tail and navigation lands fully covered. Any other exit (or reduced
-// motion) keeps the default plain veil.
+// tail and navigation lands fully covered. The pie's centre opens the
+// methodology page, so that exit dives too: you fall into the cylinder.
+// Any other exit (or reduced motion) keeps the default plain veil.
 const ZOOM_MS = 600;
 
 setPageExitAnimation((url, anchor) => {
-  if (!url.pathname.endsWith('/about.html')) return null;
+  if (!/\/(about|methodology)\.html$/.test(url.pathname)) return null;
   // Opted-out links (Lucas Pinto brand, Logros board) get the plain veil:
   // the dive belongs to the pie and the About links proper.
   if (anchor && anchor.hasAttribute('data-no-zoom')) return null;
