@@ -32,9 +32,9 @@ const MENU = [
   {
     id: 'p1',
     kind: 'segment',
-    label: 'Agents Manager',
-    href: 'proyectos.html#agents-manager',
-    color: 0xff3355, // neon red
+    label: 'Harness Tweaker',
+    href: 'proyectos.html#harness-tweaker',
+    color: 0x9b5cff, // neon violet
     css: '#ffffff',
     sr: 'sr-p1'
   },
@@ -59,9 +59,9 @@ const MENU = [
   {
     id: 'p4',
     kind: 'segment',
-    label: 'Harness Tweaker',
-    href: 'proyectos.html#harness-tweaker',
-    color: 0x9b5cff, // neon violet
+    label: 'Agents Manager',
+    href: 'proyectos.html#agents-manager',
+    color: 0xff3355, // neon red
     css: '#ffffff',
     sr: 'sr-p4'
   }

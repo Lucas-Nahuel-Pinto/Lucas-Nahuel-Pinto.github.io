@@ -41,6 +41,24 @@ export const PROJECTS = [
     }
   },
   {
+    slug: 'harness-tweaker',
+    title: 'Harness Tweaker',
+    accent: '#9b5cff',
+    icon: 'sliders',
+    idea:
+      'La idea: ajustar un arnés de agentes obligaba a editar archivos a mano y probar de nuevo, sin forma de comparar configuraciones ni volver atrás. Armé una herramienta que deja variar un arnés a la vez —modelo, skills, subagentes— con vista previa del cambio y reversión en un clic.',
+    problems:
+      'Cada ajuste al arnés era a ciegas: sin diff no se sabía qué cambió, y sin reversión un experimento malo costaba una tarde entera de retrabajo.',
+    // No hero video yet: the actions row shows the repository on its own.
+    repo: 'https://github.com/Lucas-Nahuel-Pinto/harness-tweaker',
+    en: {
+      idea:
+        'The idea: tweaking an agent harness meant editing files by hand and testing again, with no way to compare configurations or roll back. I built a tool that varies one harness at a time —model, skills, subagents— with a preview of the change and one-click revert.',
+      problems:
+        'Every harness tweak was blind: without a diff you could not tell what changed, and without a revert a bad experiment cost a whole afternoon of rework.'
+    }
+  },
+  {
     slug: 'agents-manager',
     title: 'Agents Manager',
     accent: '#ff3355',
@@ -57,24 +75,6 @@ export const PROJECTS = [
         'Managing an agent harness meant editing files by hand: MCPs nobody ever turned off, models inherited out of habit, and scripts only the author knew how to run. I built an online dashboard that reads the harness over an encrypted channel and administers every action with diff, confirmation and atomic writes.',
       problems:
         'MCPs went uncontrolled, models were inherited out of habit, and scripts were opaque: with no view of what was installed, operating the harness depended on its author.'
-    }
-  },
-  {
-    slug: 'harness-tweaker',
-    title: 'Harness Tweaker',
-    accent: '#9b5cff',
-    icon: 'sliders',
-    idea:
-      'La idea: ajustar un arnés de agentes obligaba a editar archivos a mano y probar de nuevo, sin forma de comparar configuraciones ni volver atrás. Armé una herramienta que deja variar un arnés a la vez —modelo, skills, subagentes— con vista previa del cambio y reversión en un clic.',
-    problems:
-      'Cada ajuste al arnés era a ciegas: sin diff no se sabía qué cambió, y sin reversión un experimento malo costaba una tarde entera de retrabajo.',
-    // No hero video yet: the actions row shows the repository on its own.
-    repo: 'https://github.com/Lucas-Nahuel-Pinto/harness-tweaker',
-    en: {
-      idea:
-        'The idea: tweaking an agent harness meant editing files by hand and testing again, with no way to compare configurations or roll back. I built a tool that varies one harness at a time —model, skills, subagents— with a preview of the change and one-click revert.',
-      problems:
-        'Every harness tweak was blind: without a diff you could not tell what changed, and without a revert a bad experiment cost a whole afternoon of rework.'
     }
   }
 ];
