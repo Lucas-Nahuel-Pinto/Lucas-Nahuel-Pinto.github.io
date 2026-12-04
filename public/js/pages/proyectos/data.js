@@ -25,7 +25,6 @@ export const PROJECTS = [
     slug: 'jira-trace-mapper',
     title: 'Jira Trace Mapper',
     accent: '#2bff88',
-    tagline: 'De 2-3 horas de auditoría manual a 30 segundos.',
     icon: 'kanban',
     idea:
       'La idea: auditar la trazabilidad entre historias, tests y releases a mano era un examen manual de horas que solo se hacía en la semana del release. Automatice esa auditoría con un dashboard de 5 vistas sobre un pipeline de una sola orden.',
@@ -35,7 +34,6 @@ export const PROJECTS = [
     poster: '/assets/media/img/demo-jira-trace-mapper.jpg',
     repo: 'https://github.com/Lucas-Nahuel-Pinto/jira-trace-mapper',
     en: {
-      tagline: 'From 2-3 hours of manual audit to 30 seconds.',
       idea:
         'The idea: auditing traceability between stories, tests and releases by hand was a hours-long manual exercise only done in release week. I automated that audit with a 5-view dashboard over a single-command pipeline.',
       problems:
@@ -46,7 +44,6 @@ export const PROJECTS = [
     slug: 'agents-manager',
     title: 'Agents Manager',
     accent: '#ff3355',
-    tagline: 'Cualquier arnés, desde el navegador.',
     icon: 'code',
     idea:
       'Gestionar un arnés de agentes significaba editar archivos a mano: MCPs que nadie apagaba, modelos heredados por costumbre y scripts que solo el autor sabía correr. Construi un dashboard online que lee el arnés por un canal cifrado y administra cada accion con diff, confirmacion y escritura atomica.',
@@ -56,7 +53,6 @@ export const PROJECTS = [
     demo: '/assets/media/video/harness-manager-hero.mp4',
     poster: '/assets/media/img/demo-agents-manager.jpg',
     en: {
-      tagline: 'Any harness, from the browser.',
       idea:
         'Managing an agent harness meant editing files by hand: MCPs nobody ever turned off, models inherited out of habit, and scripts only the author knew how to run. I built an online dashboard that reads the harness over an encrypted channel and administers every action with diff, confirmation and atomic writes.',
       problems:

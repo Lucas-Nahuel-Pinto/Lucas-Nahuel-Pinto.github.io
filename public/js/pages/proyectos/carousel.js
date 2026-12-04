@@ -95,13 +95,10 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
     return index === -1 ? 0 : index;
   }
 
-  /** Language-aware copy: titles are product names and stay put. The
-      tagline is optional — QA dropped its subtitle, so the detail section
-      renders without one when the field is missing. */
+  /** Language-aware copy: titles are product names and stay put. */
   function localized(project) {
     const en = getLang() === 'en' && project.en;
     return {
-      tagline: en ? project.en.tagline : project.tagline,
       idea: en ? project.en.idea : project.idea,
       problems: en ? project.en.problems : project.problems
     };
@@ -178,9 +175,7 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
 
   function renderInfo(project) {
     const copy = localized(project);
-    const tagline = copy.tagline ? '<p class="info-tagline">' + copy.tagline + '</p>' : '';
     infoContent.innerHTML =
-      tagline +
       blockMarkup(project, 'idea', t('ideaHeading'), copy.idea) +
       blockMarkup(project, 'problems', t('problemsHeading'), copy.problems) +
       actionsMarkup(project);

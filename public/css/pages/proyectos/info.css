@@ -9,7 +9,6 @@
   --info-gutter: max(24px, calc(var(--hud-size) + 24px));
   --info-bg: var(--bg);
   --info-ink: var(--text);
-  --info-muted: var(--muted);
   --info-card-bg: var(--panel);
   padding: 96px var(--info-gutter) 140px;
   background: var(--info-bg);
@@ -18,13 +17,11 @@
 
 /* One field colour per project, sampled from its hero artwork; Harness has
    no hero yet, so it borrows the artwork's orange family. All four are light
-   enough for dark copy, so the ink and the tagline flip to a darker tint of
-   the same hue (>= 4.5:1). */
+   enough for dark copy, so the ink stays near-black (>= 4.5:1). */
 #proyectos-info[data-project="qa-flow-checker"],
 #proyectos-info .info-wipe[data-project="qa-flow-checker"] {
   --info-bg: #fcc714;
   --info-ink: #12130f;
-  --info-muted: #3d3004;
   --info-card-bg: rgba(4, 6, 15, 0.9);
 }
 
@@ -32,7 +29,6 @@
 #proyectos-info .info-wipe[data-project="jira-trace-mapper"] {
   --info-bg: #40b22b;
   --info-ink: #0d130c;
-  --info-muted: #0c270c;
   --info-card-bg: rgba(4, 6, 15, 0.9);
 }
 
@@ -40,7 +36,6 @@
 #proyectos-info .info-wipe[data-project="agents-manager"] {
   --info-bg: #f92312;
   --info-ink: #15090a;
-  --info-muted: #2b0a0c;
   --info-card-bg: rgba(4, 6, 15, 0.9);
 }
 
@@ -48,7 +43,6 @@
 #proyectos-info .info-wipe[data-project="harness-tweaker"] {
   --info-bg: #f97316;
   --info-ink: #1a1108;
-  --info-muted: #3a2008;
   --info-card-bg: rgba(4, 6, 15, 0.9);
 }
 
@@ -177,14 +171,6 @@
 #proyectos-info[data-project] .info-arrow:focus-visible {
   outline: 2px solid #04060f;
   outline-offset: 3px;
-}
-
-/* Lead sentence for the projects that carry one; the title above it is gone,
-   so it opens the section on its own. */
-#proyectos-info .info-tagline {
-  margin: 0 0 48px;
-  font-size: clamp(16px, 2vw, 20px);
-  color: var(--info-muted);
 }
 
 /* Each block is a disclosure on the same dark glass as the tiles, so the copy
