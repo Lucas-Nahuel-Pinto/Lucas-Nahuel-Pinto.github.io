@@ -1,0 +1,42 @@
+/* Methodology page tokens. Shared fonts and focus colour come from
+   css/base/tokens.css. The blue is the centre disc of the intro's pie chart
+   (0x0059bf), so the page reads as the inside of that cylinder. */
+:root {
+  --tube-ink: #eaf6ff;
+  --tube-strong: #ffffff;
+  --tube-muted: rgba(206, 232, 255, 0.74);
+  --tube-cyan: #7ef0ff;
+  --tube-seam: rgba(126, 232, 255, 0.1);
+  --tube-deep: #04122e;
+  --tube-deeper: #01081c;
+  --tube-panel-w: clamp(300px, 48vw, 620px);
+  --tube-panel-h: clamp(400px, 62vh, 560px);
+  /* 360 / 5 wall panels. js/pages/method/tube.js overwrites both from the
+     live panel count and measured width, so adding a panel needs no CSS. */
+  --tube-step: 72deg;
+  --tube-radius: calc(var(--tube-panel-w) * 0.688);
+  --tube-panel-top: rgba(8, 36, 84, 0.82);
+  --tube-panel-bottom: rgba(2, 12, 34, 0.92);
+  --tube-panel-edge: rgba(126, 232, 255, 0.42);
+  --tube-dot: rgba(255, 255, 255, 0.35);
+  --tube-dot-active: #ffffff;
+  --tube-focus: #ffffff;
+}
+
+/* Light mode keeps the blue room, just lit from above: pale sky-blue walls,
+   white glass panels and navy copy. */
+[data-theme="light"] {
+  --tube-ink: #061a33;
+  --tube-strong: #04122e;
+  --tube-muted: rgba(6, 26, 51, 0.72);
+  --tube-cyan: #0b74c4;
+  --tube-seam: rgba(11, 116, 196, 0.12);
+  --tube-deep: #d9ecff;
+  --tube-deeper: #eef7ff;
+  --tube-panel-top: rgba(255, 255, 255, 0.9);
+  --tube-panel-bottom: rgba(226, 242, 255, 0.94);
+  --tube-panel-edge: rgba(11, 116, 196, 0.35);
+  --tube-dot: rgba(6, 26, 51, 0.28);
+  --tube-dot-active: #0b4c86;
+  --tube-focus: #0b4c86;
+}

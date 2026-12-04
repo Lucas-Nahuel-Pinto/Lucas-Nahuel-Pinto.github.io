@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lucas Pinto | Metodología</title>
+    <meta
+      name="description"
+      content="La metodología de QA de Lucas Pinto en 360°: discovery y research, estrategia de testing y automatización agéntica, cada etapa con su artefacto."
+    />
+    <!-- Theme: apply the stored preference before the first paint so the
+         wall never flashes the wrong palette (same head script as the other
+         pages; dark ships as the static data-theme). -->
+    <script>
+      try {
+        var storedTheme = localStorage.getItem('portfolio-theme');
+        if (storedTheme === 'light' || storedTheme === 'dark') {
+          document.documentElement.dataset.theme = storedTheme;
+        }
+      } catch (error) {
+        /* private mode / storage disabled: stay on the dark default */
+      }
+    </script>
+    <!-- Loading veil: inline critical CSS, no fetch, so the first paint is
+         always covered. The colour is the tube's deepest blue, so the veil
+         fades into the wall instead of flashing black. -->
+    <style>
+      html,
+      body {
+        background: #04122e;
+      }
+
+      /* Light mode is a pale blue tube: the veil has to fade into it, not
+         into the dark default. */
+      html[data-theme='light'],
+      html[data-theme='light'] body {
+        background: #dbeaff;
+      }
+
+      #page-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #04122e;
+        opacity: 1;
+        transition: opacity 0.45s ease, visibility 0s linear 0s;
+      }
+
+      #page-loader.is-done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+      }
+
+      html[data-theme='light'] #page-loader {
+        background: #dbeaff;
+      }
+
+      .loader-spinner {
+        width: 46px;
+        height: 46px;
+        border: 3px solid rgba(120, 240, 255, 0.16);
+        border-top-color: #7ef0ff;
+        border-radius: 50%;
+        box-shadow:
+          0 0 14px rgba(80, 215, 255, 0.55),
+          inset 0 0 10px rgba(80, 215, 255, 0.14);
+        animation: loader-spin 0.8s linear infinite;
+      }
+
+      @keyframes loader-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #page-loader,
+        #page-loader.is-done {
+          transition: none;
+        }
+
+        .loader-spinner {
+          animation: none;
+        }
+      }
+    </style>
+    <noscript><style>#page-loader { display: none; }</style></noscript>
+    <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/5ac3fe7c6abd2f62067f266d89671492?family=HelveticaNowDisplay-Medium" type="text/css" />
+    <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/1aa3377e489837a26d019bba501e779d?family=HelveticaNowDisplayW01-Rg" type="text/css" />
+    <link rel="stylesheet" href="/css/base/reset.css" />
+    <link rel="stylesheet" href="/css/base/tokens.css" />
+    <link rel="stylesheet" href="/css/base/hud.css" />
+    <link rel="stylesheet" href="/css/pages/method/tokens.css" />
+    <link rel="stylesheet" href="/css/pages/method/tube.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="application-name" content="Lucas-Pinto" />
+    <meta name="theme-color" content="#04122e" />
+  </head>
+  <body class="method">
+    <!-- Loading veil: paints on the first frame, hidden by js/lib/loader.js -->
+    <div id="page-loader" role="status" aria-label="Cargando" data-i18n-aria="loading">
+      <span class="loader-spinner" aria-hidden="true"></span>
+    </div>
+
+    <!-- Corner HUD (theme, language, back to intro): markup in js/lib/hud.js. -->
+    <div class="corner-hud" data-variant="back"></div>
+
+    <main>
+      <!-- The panels below are h2 under this page's only h1; the entry panel
+           carries the visible title, so the page heading stays off-screen. -->
+      <h1 class="sr-only" data-i18n="methodology">Metodología</h1>
+
+      <!-- The inside of the blue cylinder that sits at the centre of the
+           intro's pie chart. Panels are injected by js/pages/method/index.js
+           and placed on a ring by tube.js; everything else here is scenery. -->
+      <section id="tube" role="group" aria-label="Metodología en 360°" data-i18n-aria="tubeRegion">
+        <!-- Wall: the light falloff of a tube lit from its centre. -->
+        <div class="tube-wall" aria-hidden="true"></div>
+
+        <!-- Rims: the tube's mouth and floor, drawn as the two arcs a camera
+             inside a cylinder would see. Non-scaling strokes keep the
+             hairline one pixel at every width. -->
+        <svg class="tube-rim tube-rim--top" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="tube-rim__glow" d="M0 96 Q500 6 1000 96" />
+          <path class="tube-rim__line" d="M0 96 Q500 6 1000 96" />
+        </svg>
+        <svg class="tube-rim tube-rim--bottom" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="tube-rim__glow" d="M0 4 Q500 94 1000 4" />
+          <path class="tube-rim__line" d="M0 4 Q500 94 1000 4" />
+        </svg>
+
+        <div class="tube-ring" id="tube-ring"></div>
+
+        <button type="button" class="tube-arrow tube-arrow--prev" id="tube-prev" aria-label="Sección anterior" data-i18n-aria="prevSection">
+          <svg viewBox="0 0 10 18" fill="none" aria-hidden="true"><path d="M8.5 2 L1.5 9 L8.5 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <button type="button" class="tube-arrow tube-arrow--next" id="tube-next" aria-label="Sección siguiente" data-i18n-aria="nextSection">
+          <svg viewBox="0 0 10 18" fill="none" aria-hidden="true"><path d="M1.5 2 L8.5 9 L1.5 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+
+        <!-- Orientation: which wall segment you are facing. The live region
+             announces the same change for screen readers. -->
+        <div class="tube-dots" id="tube-dots" role="group" aria-label="Metodología en 360°" data-i18n-aria="tubeRegion"></div>
+        <p class="tube-counter" id="tube-counter" aria-hidden="true">01 / 05</p>
+        <p class="sr-only" id="tube-live" aria-live="polite"></p>
+      </section>
+
+      <noscript>
+        <p class="tube-noscript">
+          Esta vista 360° necesita JavaScript.
+          <a href="/about.html#metodologia">Leé la metodología en la página Sobre mí</a>.
+        </p>
+      </noscript>
+    </main>
+
+    <script type="module" src="/js/pages/method/index.js"></script>
+  </body>
+</html>

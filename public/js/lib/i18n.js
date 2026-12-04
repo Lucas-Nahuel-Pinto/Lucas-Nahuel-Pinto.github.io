@@ -54,7 +54,10 @@ const DICTIONARIES = {
     goToQa: 'Ir a QA Flow Checker',
     goToHarness: 'Ir a Agents Manager',
     goToTweaker: 'Ir a Harness Tweaker',
-    portfolioSections: 'Secciones del portfolio'
+    portfolioSections: 'Secciones del portfolio',
+    tubeRegion: 'Metodología en 360°',
+    methodHint: 'Arrastrá, usá la rueda o las flechas',
+    methodArtifact: 'Artefacto'
   },
   en: {
     language: 'Language',
@@ -98,7 +101,10 @@ const DICTIONARIES = {
     goToQa: 'Go to QA Flow Checker',
     goToHarness: 'Go to Agents Manager',
     goToTweaker: 'Go to Harness Tweaker',
-    portfolioSections: 'Portfolio sections'
+    portfolioSections: 'Portfolio sections',
+    tubeRegion: 'Methodology in 360°',
+    methodHint: 'Drag, scroll or use the arrow keys',
+    methodArtifact: 'Artifact'
   }
 };
 
