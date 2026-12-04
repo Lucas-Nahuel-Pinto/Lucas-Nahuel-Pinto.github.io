@@ -89,9 +89,9 @@
   background: #f92312;
 }
 
-/* Agents Manager: no hero video yet — flat orange field. */
+/* Agents Manager: no hero video yet — flat violet field. */
 .slide[data-slug="agents-manager"] .slide-media {
-  background: #f97316;
+  background: #9b5cff;
 }
 
 .slide-media video {

@@ -62,7 +62,7 @@ export const PROJECTS = [
   {
     slug: 'agents-manager',
     title: 'Agents Manager',
-    accent: '#f97316',
+    accent: '#9b5cff',
     icon: 'code',
     idea:
       'Gestionar un arnés de agentes significaba editar archivos a mano: MCPs que nadie apagaba, modelos heredados por costumbre y scripts que solo el autor sabía correr. Construi un dashboard online que lee el arnés por un canal cifrado y administra cada accion con diff, confirmacion y escritura atomica.',

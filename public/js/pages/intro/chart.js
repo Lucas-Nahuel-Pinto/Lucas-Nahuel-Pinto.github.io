@@ -61,7 +61,7 @@ const MENU = [
     kind: 'segment',
     label: 'Agents Manager',
     href: 'proyectos.html#agents-manager',
-    color: 0xf97316, // neon orange
+    color: 0x9b5cff, // neon violet
     css: '#ffffff',
     sr: 'sr-p4'
   }
