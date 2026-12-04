@@ -173,6 +173,16 @@
         <div class="info-chips" id="info-chips"></div>
         <div id="info-content"></div>
       </section>
+
+      <!-- Demo modal: filled from the clicked tile's data-video. Native
+           <dialog> so Escape, the focus trap and the focus return come free. -->
+      <dialog id="demo-modal" class="demo-modal" aria-labelledby="demo-modal-title">
+        <button type="button" class="demo-modal-close" id="demo-modal-close" aria-label="Cerrar" data-i18n-aria="closeDemo">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2 2 L14 14 M14 2 L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
+        <h2 id="demo-modal-title"></h2>
+        <video id="demo-modal-video" controls playsinline preload="none"></video>
+      </dialog>
     </main>
 
     <script type="module" src="/js/pages/proyectos/index.js"></script>

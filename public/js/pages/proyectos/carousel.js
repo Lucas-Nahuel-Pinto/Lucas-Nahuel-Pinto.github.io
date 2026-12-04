@@ -5,6 +5,17 @@
  */
 import { getLang, t } from '/js/lib/i18n.js';
 
+/** Stroke icons for the detail headings. currentColor keeps them on the
+    card's white label without an extra palette token. */
+const BLOCK_ICONS = {
+  idea: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.4.3.7.8.8 1.4l.1.7h5.2l.1-.7c.1-.6.4-1.1.8-1.4A6 6 0 0 0 12 3Z"/></svg>',
+  problems:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.9 19.8h18.2L12 4Z"/><path d="M12 10v4"/><path d="M12 17.1v.1"/></svg>'
+};
+
+const GITHUB_MARK =
+  '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>';
+
 export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) {
   const carousel = document.getElementById(carouselId);
   const slides = Array.prototype.slice.call(carousel.querySelectorAll('.slide'));
@@ -122,7 +133,10 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
             ' data-block="' + key + '"' +
             ' aria-expanded="' + (open ? 'true' : 'false') + '"' +
             ' aria-controls="' + id + '-panel">' +
-            '<span class="info-block-title">' + heading + '</span>' +
+            '<span class="info-block-label">' +
+              '<span class="info-block-icon">' + (BLOCK_ICONS[key] || '') + '</span>' +
+              '<span class="info-block-title">' + heading + '</span>' +
+            '</span>' +
           '</button>' +
         '</h3>' +
         '<div class="info-block-panel" id="' + id + '-panel"' +
@@ -132,6 +146,35 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
         '</div>' +
       '</div>'
     );
+  }
+
+  /** Demo tile + repository tile, side by side under the copy. Projects
+      without a demo (Harness has no hero yet) or without a public repo
+      (Agents) simply render the one they have. */
+  function actionsMarkup(project) {
+    if (!project.demo && !project.repo) return '';
+    const demo = project.demo
+      ? '<button type="button" class="info-demo"' +
+          ' data-video="' + project.demo + '"' +
+          ' data-title="' + project.title + '"' +
+          ' aria-label="' + t('watchDemo') + ': ' + project.title + '">' +
+          '<img src="' + project.poster + '" alt="" loading="lazy" />' +
+          '<span class="info-demo-play" aria-hidden="true">' +
+            '<svg viewBox="0 0 48 48" fill="none">' +
+              '<circle cx="24" cy="24" r="23" fill="#fff" />' +
+              '<path d="M20 15.5l13 8.5-13 8.5z" fill="#04060f" />' +
+            '</svg>' +
+          '</span>' +
+          '<span class="info-demo-label">' + t('watchDemo') + '</span>' +
+        '</button>'
+      : '';
+    const repo = project.repo
+      ? '<a class="info-repo" href="' + project.repo + '" target="_blank" rel="noopener noreferrer">' +
+          GITHUB_MARK +
+          '<span>' + t('viewRepo') + '</span>' +
+        '</a>'
+      : '';
+    return '<div class="info-actions">' + demo + repo + '</div>';
   }
 
   function renderInfo(project) {
@@ -145,7 +188,54 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
       '<div class="info-metric">' +
         '<span class="metric-value">' + project.metric.value + '</span>' +
         '<span class="metric-label">' + copy.metricLabel + '</span>' +
-      '</div>';
+      '</div>' +
+      actionsMarkup(project);
+  }
+
+  /** Demo modal: one <dialog> for the whole page, filled from the clicked
+      tile's data-video. Native showModal gives the focus trap, Escape and the
+      focus return for free; the close handler drops the source so a closed
+      modal stops downloading the video. */
+  function initDemoModal() {
+    const modal = document.getElementById('demo-modal');
+    const video = document.getElementById('demo-modal-video');
+    const title = document.getElementById('demo-modal-title');
+    const closeBtn = document.getElementById('demo-modal-close');
+    if (!modal || !video || !title) return;
+
+    function reset() {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+
+    function closeModal() {
+      if (typeof modal.close === 'function' && modal.open) {
+        modal.close();
+        return;
+      }
+      modal.removeAttribute('open');
+      reset();
+    }
+
+    infoContent.addEventListener('click', (event) => {
+      const tile = event.target.closest('.info-demo');
+      if (!tile) return;
+      title.textContent = tile.dataset.title || '';
+      video.src = tile.dataset.video;
+      video.load();
+      if (typeof modal.showModal === 'function') modal.showModal();
+      else modal.setAttribute('open', '');
+      const started = video.play();
+      if (started && started.catch) started.catch(() => {});
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    // A click on the backdrop lands on the dialog box itself.
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeModal();
+    });
+    modal.addEventListener('close', reset);
   }
 
   /** One listener on the container survives every render: renderInfo()
@@ -365,6 +455,7 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
   initScrollHint();
   initInfoArrows();
   initInfoBlocks();
+  initDemoModal();
   current = indexOfSlug(window.location.hash.replace('#', ''));
   render();
 
