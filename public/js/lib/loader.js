@@ -78,12 +78,19 @@ function whenVideoMetadata(video) {
   });
 }
 
+/** Videos with no source yet (the projects demo dialog fills one on demand)
+    have nothing to load; waiting on them only burns the veil's timeout. */
+function hasSource(video) {
+  return !!(video.getAttribute('src') || video.currentSrc || video.querySelector('source'));
+}
+
 function whenCriticalAssetsReady() {
+  const videos = Array.prototype.filter.call(document.querySelectorAll('video'), hasSource);
   return Promise.all([
     whenLoaded(),
     whenFontsReady(),
     whenBackgroundReady(),
-    ...Array.prototype.map.call(document.querySelectorAll('video'), whenVideoMetadata)
+    ...videos.map(whenVideoMetadata)
   ]);
 }
 
