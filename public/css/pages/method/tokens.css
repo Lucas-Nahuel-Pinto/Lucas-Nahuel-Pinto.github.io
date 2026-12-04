@@ -9,8 +9,8 @@
   --tube-seam: rgba(126, 232, 255, 0.1);
   --tube-deep: #04122e;
   --tube-deeper: #01081c;
-  --tube-panel-w: clamp(300px, 48vw, 620px);
-  --tube-panel-h: clamp(400px, 62vh, 560px);
+  --tube-panel-w: clamp(300px, 48vw, 660px);
+  --tube-panel-h: clamp(400px, 62vh, 580px);
   /* 360 / 5 wall panels. js/pages/method/tube.js overwrites both from the
      live panel count and measured width, so adding a panel needs no CSS. */
   --tube-step: 72deg;

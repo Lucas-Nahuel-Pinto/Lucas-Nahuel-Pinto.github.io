@@ -31,7 +31,9 @@ main {
   cursor: grab;
   /* Horizontal drag is ours; vertical stays with the browser. */
   touch-action: pan-y;
-  perspective: 1500px;
+  /* A long lens keeps the tube readable: the front wall projects at ~81% of
+     its layout size instead of ~78%, and the side walls stay in frame. */
+  perspective: 1900px;
   perspective-origin: 50% 46%;
   background:
     radial-gradient(
@@ -231,7 +233,7 @@ main {
   height: 100%;
   display: flex;
   flex-direction: column;
-  padding: clamp(22px, 2.2vw, 36px);
+  padding: clamp(24px, 2.3vw, 38px);
   border: 1px solid var(--tube-panel-edge);
   border-radius: 22px;
   background:
@@ -289,15 +291,15 @@ main {
   top: 18px;
   right: 20px;
   font-family: var(--font-heading);
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.2em;
   color: var(--tube-cyan);
   opacity: 0.85;
 }
 
 .tube-kicker {
-  margin: 0 0 10px;
-  font-size: clamp(10px, 0.85vw, 12px);
+  margin: 0 0 11px;
+  font-size: 14px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--tube-cyan);
@@ -309,17 +311,17 @@ main {
 }
 
 .tube-title {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   font-family: var(--font-heading);
-  font-size: clamp(23px, 2.4vw, 34px);
-  line-height: 1.08;
+  font-size: clamp(32px, 3vw, 46px);
+  line-height: 1.06;
   letter-spacing: -0.01em;
   color: var(--tube-strong);
 }
 
 .tube-lead {
-  margin: 0 0 18px;
-  font-size: clamp(13px, 1.05vw, 16px);
+  margin: 0 0 20px;
+  font-size: 20px;
   line-height: 1.5;
   color: var(--tube-muted);
 }
@@ -329,14 +331,14 @@ main {
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 
 .tube-list li {
   position: relative;
-  padding-left: 22px;
-  font-size: clamp(12.5px, 1vw, 15px);
-  line-height: 1.4;
+  padding-left: 24px;
+  font-size: 19px;
+  line-height: 1.45;
   color: var(--tube-ink);
 }
 
@@ -372,18 +374,18 @@ main {
 }
 
 .tube-artifact__label {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--tube-muted);
 }
 
 .tube-artifact__value {
-  padding: 4px 12px;
+  padding: 5px 14px;
   border: 1px solid var(--tube-panel-edge);
   border-radius: 999px;
   font-family: var(--font-heading);
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 0.06em;
   color: var(--tube-strong);
   background: rgba(0, 110, 255, 0.18);
@@ -467,7 +469,7 @@ main {
   align-items: center;
   gap: 10px;
   border-top: 1px solid rgba(126, 232, 255, 0.18);
-  font-size: 12px;
+  font-size: 13.5px;
   letter-spacing: 0.04em;
   color: var(--tube-muted);
 }
@@ -480,16 +482,16 @@ main {
   display: grid;
   place-items: center;
   flex: none;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border: 1px solid var(--tube-panel-edge);
   border-radius: 50%;
   color: var(--tube-cyan);
 }
 
 .tube-cue__glyph svg {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
 }
 
 /* ---------- Controls ---------- */
@@ -623,18 +625,18 @@ main {
 
 @media (max-width: 900px) {
   #tube {
-    perspective: 1200px;
+    perspective: 1500px;
   }
 }
 
 @media (max-width: 767px) {
   :root {
-    --tube-panel-w: min(86vw, 420px);
-    --tube-panel-h: clamp(380px, 64vh, 540px);
+    --tube-panel-w: min(86vw, 430px);
+    --tube-panel-h: clamp(400px, 64vh, 560px);
   }
 
   #tube {
-    perspective: 1050px;
+    perspective: 1300px;
     perspective-origin: 50% 44%;
   }
 
@@ -665,51 +667,53 @@ main {
   }
 
   .tube-panel__inner {
-    padding: 20px;
+    padding: 22px;
     border-radius: 18px;
   }
 
-  .tube-title {
-    font-size: clamp(21px, 5.6vw, 26px);
-  }
-
-  .tube-lead {
-    font-size: 13px;
-    line-height: 1.45;
-  }
-
-  .tube-list li {
-    font-size: 12.5px;
-    line-height: 1.35;
-  }
-
   .tube-list {
-    gap: 8px;
+    gap: 10px;
   }
 
   .tube-artifact,
   .tube-cue {
-    padding-top: 14px;
+    padding-top: 16px;
   }
 }
 
 @media (max-width: 560px) {
   :root {
-    --tube-panel-w: min(88vw, 380px);
-  }
-
-  .tube-kicker {
-    font-size: 9.5px;
-    letter-spacing: 0.2em;
-    margin-bottom: 8px;
+    --tube-panel-w: min(88vw, 390px);
   }
 
   .tube-title {
-    margin-bottom: 10px;
+    font-size: clamp(26px, 7vw, 31px);
+    margin-bottom: 12px;
   }
 
   .tube-lead {
-    margin-bottom: 14px;
+    font-size: 17px;
+    line-height: 1.45;
+    margin-bottom: 16px;
+  }
+
+  .tube-list li {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+  .tube-kicker {
+    font-size: 12.5px;
+    letter-spacing: 0.2em;
+    margin-bottom: 9px;
+  }
+}
+
+/* Short phones: the panel takes a bit more height so the larger type still
+   fits without scrolling inside a rotated card. */
+@media (max-width: 767px) and (max-height: 700px) and (min-height: 561px) {
+  :root {
+    --tube-panel-h: 80vh;
   }
 }
 
@@ -717,38 +721,38 @@ main {
    type instead of letting the copy overflow. */
 @media (max-height: 560px) and (orientation: landscape) {
   :root {
-    --tube-panel-w: min(62vw, 520px);
-    --tube-panel-h: 82vh;
+    --tube-panel-w: min(70vw, 560px);
+    --tube-panel-h: 88vh;
   }
 
   #tube {
-    perspective: 1100px;
+    perspective: 1400px;
     perspective-origin: 50% 50%;
   }
 
   .tube-title {
-    font-size: 20px;
+    font-size: 25px;
     margin-bottom: 8px;
   }
 
   .tube-lead {
-    font-size: 12px;
+    font-size: 15.5px;
     line-height: 1.35;
     margin-bottom: 10px;
   }
 
   .tube-list {
-    gap: 6px;
+    gap: 8px;
   }
 
   .tube-list li {
-    font-size: 11.5px;
+    font-size: 15px;
     line-height: 1.3;
   }
 
   .tube-artifact,
   .tube-cue {
-    padding-top: 10px;
+    padding-top: 12px;
   }
 }
 
