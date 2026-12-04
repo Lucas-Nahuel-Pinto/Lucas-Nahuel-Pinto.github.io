@@ -37,7 +37,7 @@ export function createTube({ panels }) {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let lang = getLang();
-  let turn = 0; // degrees travelled; the ring renders at -turn
+  let turn = 0; // degrees travelled; the ring renders at +turn
   let target = 0;
   let active = -1;
   let dragging = false;
@@ -181,15 +181,15 @@ export function createTube({ panels }) {
   }
 
   function render() {
-    ring.style.transform = 'rotateY(' + (-turn) + 'deg)';
-    root.style.setProperty('--wall-shift', (turn * 2.4).toFixed(1) + 'px');
+    ring.style.transform = 'rotateY(' + turn + 'deg)';
+    root.style.setProperty('--wall-shift', (-turn * 2.4).toFixed(1) + 'px');
     root.style.setProperty(
       '--sheen-x',
-      (50 + Math.sin((turn * Math.PI) / 180) * 22).toFixed(1) + '%'
+      (50 + Math.sin((-turn * Math.PI) / 180) * 22).toFixed(1) + '%'
     );
 
     panelEls.forEach((el, index) => {
-      const azimuth = ((index * step - turn) * Math.PI) / 180;
+      const azimuth = ((turn - index * step) * Math.PI) / 180;
       const facing = Math.cos(azimuth);
       // Walls at 72° are edge-on: dim them so the front one owns the eye.
       const lit = 0.2 + 0.8 * Math.pow(Math.max(0, facing), 1.2);
@@ -293,7 +293,8 @@ export function createTube({ panels }) {
 
   root.addEventListener('pointermove', (event) => {
     if (!dragging) return;
-    turn = startTurn + (event.clientX - startX) * DRAG_DEG_PER_PX;
+    // Content follows the finger: dragging right walks the tube back.
+    turn = startTurn - (event.clientX - startX) * DRAG_DEG_PER_PX;
     target = turn;
     syncActive(Math.round(turn / step));
     render();

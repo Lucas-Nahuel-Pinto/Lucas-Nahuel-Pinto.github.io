@@ -219,8 +219,10 @@ main {
   margin-top: calc(var(--tube-panel-h) / -2);
   /* Each wall faces the centre: the camera sits on the cylinder's axis, so
      translateZ(-R) parks the panel in front of it and rotateY walks it
-     around. */
-  transform: rotateY(calc(var(--panel-i) * var(--tube-step)))
+     around. The walls run counter-clockwise (negative angles), which puts
+     stage 01 to the right of the entry wall and makes the tube travel left
+     as you advance. */
+  transform: rotateY(calc(var(--panel-i) * var(--tube-step) * -1))
     translateZ(calc(var(--tube-radius) * -1));
   transform-origin: 50% 50%;
   backface-visibility: hidden;
