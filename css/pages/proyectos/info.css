@@ -1,0 +1,556 @@
+/* Project detail section below the carousel. The side gutter clears the
+   corner HUD at every breakpoint (--hud-size lives in base/hud.css), so no
+   copy ever scrolls under the wedge. The background follows the active
+   project: render() writes its slug to data-project and the palette below
+   takes over. No background transition: navigation is a clip-path wipe (see
+   .info-wipe), so the incoming field must already be final under the seam. */
+#proyectos-info {
+  position: relative;
+  --info-gutter: max(24px, calc(var(--hud-size) + 24px));
+  --info-bg: var(--bg);
+  --info-ink: var(--text);
+  --info-card-bg: var(--panel);
+  padding: 96px var(--info-gutter) 140px;
+  background: var(--info-bg);
+  color: var(--info-ink);
+}
+
+/* One field colour per project, sampled from its hero artwork; Harness has
+   no hero yet, so it borrows the artwork's orange family. All four are light
+   enough for dark copy, so the ink stays near-black (>= 4.5:1). */
+#proyectos-info[data-project="qa-flow-checker"],
+#proyectos-info .info-wipe[data-project="qa-flow-checker"] {
+  --info-bg: #fcc714;
+  --info-ink: #12130f;
+  --info-card-bg: rgba(4, 6, 15, 0.9);
+}
+
+#proyectos-info[data-project="jira-trace-mapper"],
+#proyectos-info .info-wipe[data-project="jira-trace-mapper"] {
+  --info-bg: #40b22b;
+  --info-ink: #0d130c;
+  --info-card-bg: rgba(4, 6, 15, 0.9);
+}
+
+#proyectos-info[data-project="agents-manager"],
+#proyectos-info .info-wipe[data-project="agents-manager"] {
+  --info-bg: #9b5cff;
+  --info-ink: #150a22;
+  --info-card-bg: rgba(4, 6, 15, 0.9);
+}
+
+#proyectos-info[data-project="harness-tweaker"],
+#proyectos-info .info-wipe[data-project="harness-tweaker"] {
+  --info-bg: #f92312;
+  --info-ink: #15090a;
+  --info-card-bg: rgba(4, 6, 15, 0.9);
+}
+
+/* Outgoing snapshot. startSectionWipe() clones the section's chips and copy
+   into this layer before render() swaps to the incoming project, then clips
+   the layer away. The incoming field is already painted underneath, so the
+   seam travels across the whole section — gutters, chips and copy — exactly
+   like the carousel slide above, instead of the new text appearing over a
+   recoloured background. */
+.info-wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: inherit;
+  overflow: hidden;
+  background: var(--info-bg, var(--bg));
+  color: var(--info-ink, var(--text));
+  pointer-events: none;
+  will-change: clip-path;
+}
+
+@media (max-width: 560px) {
+  /* The wedge is 78px here; a tighter gap keeps the text column usable. */
+  #proyectos-info {
+    --info-gutter: calc(var(--hud-size) + 16px);
+  }
+}
+
+/* Side arrows for the section: same glass buttons as the carousel, fixed to
+   the viewport so they stay reachable while the copy scrolls. They only show
+   while the section overlaps the middle of the screen (carousel.js toggles
+   .is-inview); the chips carry navigation on narrow screens. */
+.info-arrow {
+  position: fixed;
+  z-index: 6;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 220ms ease, visibility 0s linear 220ms,
+    background 0.2s ease, border-color 0.2s ease;
+}
+
+#proyectos-info.is-inview .info-arrow {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 220ms ease, visibility 0s linear 0s,
+    background 0.2s ease, border-color 0.2s ease;
+}
+
+@media (max-width: 767px) {
+  .info-arrow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .info-arrow {
+    transition: none;
+  }
+}
+
+#proyectos-info .info-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.chip {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  color: var(--text);
+  background: rgba(10, 40, 80, 0.55);
+  border: 1px solid rgba(120, 220, 255, 0.35);
+  border-radius: 999px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.chip:hover,
+.chip:focus-visible {
+  border-color: rgba(160, 235, 255, 0.8);
+  outline: none;
+}
+
+.chip.is-active {
+  background: rgba(20, 60, 110, 0.7);
+  border-color: rgba(160, 235, 255, 0.8);
+}
+
+/* On the coloured fields the dark glass turns muddy, so chips and arrows
+   switch to flat ink: white pills with dark copy and the selected chip
+   inverted. Focus keeps a ring the field colour cannot swallow. */
+#proyectos-info[data-project] .chip {
+  color: #12130f;
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(4, 6, 15, 0.22);
+}
+
+#proyectos-info[data-project] .chip:hover {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(4, 6, 15, 0.55);
+}
+
+#proyectos-info[data-project] .chip.is-active {
+  color: #fff;
+  background: #04060f;
+  border-color: #04060f;
+}
+
+#proyectos-info[data-project] .chip:focus-visible {
+  outline: 2px solid #04060f;
+  outline-offset: 2px;
+}
+
+#proyectos-info[data-project] .info-arrow {
+  background: rgba(4, 6, 15, 0.86);
+  border-color: rgba(4, 6, 15, 0.9);
+}
+
+#proyectos-info[data-project] .info-arrow:hover {
+  background: #04060f;
+  border-color: #fff;
+}
+
+#proyectos-info[data-project] .info-arrow:focus-visible {
+  outline: 2px solid #04060f;
+  outline-offset: 3px;
+}
+
+/* Each block is a disclosure on the same dark glass as the tiles, so the copy
+   always sits on near-black regardless of which field colour is behind it.
+   No max-width: the card spans the section's content box, which is already
+   inset by the same gutter on both sides, so it reads as one full-width
+   panel instead of a column hugging the HUD rail. */
+.info-block {
+  margin-bottom: 20px;
+  padding: 0 28px;
+  border: 1px solid rgba(120, 220, 255, 0.35);
+  border-radius: 14px;
+  background: var(--info-card-bg);
+  transition: border-color 200ms ease;
+}
+
+.info-block:hover {
+  border-color: rgba(160, 235, 255, 0.55);
+}
+
+.info-block:focus-within {
+  border-color: rgba(160, 235, 255, 0.8);
+}
+
+.info-block-heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(12px, 2.9vw, 15px);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* Icon + label travel together so the chevron stays pinned to the far edge. */
+.info-block-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.info-block-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.info-block-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.info-block-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  min-height: 60px;
+  padding: 18px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 200ms ease;
+}
+
+/* Divider only while open: a closed card is just its header row. */
+.info-block.is-open .info-block-toggle {
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Chevron drawn from two borders; top offsets the V optically. */
+.info-block-toggle::after {
+  content: '';
+  position: relative;
+  top: -3px;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 240ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.info-block.is-open .info-block-toggle::after {
+  transform: rotate(225deg);
+}
+
+.info-block-toggle:hover .info-block-title {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.info-block-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Height animation without measuring: the row goes 0fr -> 1fr and the inner
+   wrapper clips the copy, so nothing bleeds mid-transition. min-height: 0 is
+   what lets the 0fr row actually collapse (grid items default to auto). */
+.info-block-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.info-block.is-open .info-block-panel {
+  grid-template-rows: 1fr;
+}
+
+.info-block-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.info-block p {
+  margin: 0;
+  padding: 16px 0 24px;
+  font-size: clamp(16px, 1.6vw, 18px);
+  line-height: 1.65;
+  /* White on the dark glass: 19:1 on every field, since the card sits at
+     90% opacity over the project colour. */
+  color: #fff;
+}
+
+@media (max-width: 560px) {
+  /* Phone insets are tight, so the card keeps a lighter inner padding; the
+     outer gutter stays symmetric on both sides like everywhere else. The
+     heading drops a notch in size and tracking so a two-word label still fits
+     the narrow column in two lines instead of three. */
+  .info-block {
+    padding: 0 16px;
+  }
+
+  .info-block-label {
+    gap: 10px;
+  }
+
+  /* The 24px gap before the chevron is generous on a 202px column; 12px buys
+     the label the room it needs, and the tighter tracking lets the heading
+     sit on two lines instead of three at phone width. */
+  .info-block-toggle {
+    gap: 12px;
+  }
+
+  .info-block-heading {
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .info-block-panel,
+  .info-block-toggle::after {
+    transition: none;
+  }
+}
+
+/* Demo + repository tiles under the copy. The demo shows a still of the hero
+   clip and opens it in the dialog below; the repo tile is the GitHub mark.
+   Both use the card's dark glass so they sit with the disclosures. */
+.info-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.info-demo,
+.info-repo {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgba(120, 220, 255, 0.35);
+  border-radius: 14px;
+  background: var(--info-card-bg);
+  color: #fff;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+/* The demo takes whatever is left of the row; the repo keeps its 200px so
+   its label never has to be clipped. */
+.info-demo {
+  flex: 1 1 240px;
+  max-width: 356px;
+  aspect-ratio: 16 / 9;
+  cursor: pointer;
+}
+
+.info-demo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Scrim so the label survives any frame of the clip. */
+.info-demo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 6, 15, 0) 45%, rgba(4, 6, 15, 0.8) 100%);
+  pointer-events: none;
+}
+
+.info-demo-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+
+.info-demo-play svg {
+  width: 52px;
+  height: 52px;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35));
+  transition: transform 200ms ease;
+}
+
+.info-demo:hover .info-demo-play svg {
+  transform: scale(1.06);
+}
+
+.info-demo-label {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  z-index: 1;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.info-repo {
+  flex: 0 0 200px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.info-repo svg {
+  width: 52px;
+  height: 52px;
+}
+
+.info-repo span {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.info-demo:hover,
+.info-repo:hover {
+  border-color: rgba(160, 235, 255, 0.6);
+  background-color: rgba(8, 12, 24, 0.96);
+}
+
+.info-demo:focus-visible,
+.info-repo:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Demo dialog: native <dialog> in the top layer, same glass as the cards. */
+.demo-modal {
+  width: min(1040px, calc(100vw - 48px));
+  padding: 0 0 20px;
+  border: 1px solid rgba(120, 220, 255, 0.35);
+  border-radius: 16px;
+  background: rgba(4, 6, 15, 0.97);
+  color: #fff;
+}
+
+.demo-modal::backdrop {
+  background: rgba(2, 4, 10, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.demo-modal h2 {
+  margin: 0;
+  padding: 18px 64px 14px 22px;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.demo-modal video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #04060f;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.demo-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.demo-modal-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.demo-modal-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Tile layout once the row stops fitting the repo's 200px: the demo keeps its
+   16:9 still and the repo drops to a short horizontal bar. */
+@media (max-width: 760px) {
+  .info-actions {
+    flex-direction: column;
+  }
+
+  .info-demo {
+    flex: none;
+    width: 100%;
+    max-width: none;
+  }
+
+  .info-repo {
+    flex: none;
+    aspect-ratio: auto;
+    height: 88px;
+    flex-direction: row;
+    gap: 14px;
+  }
+
+  .info-repo svg {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* Modal at phone width: the 48px viewport inset is too generous and the
+   title needs room for the close button. Declared after the base modal
+   rules so it actually wins. */
+@media (max-width: 560px) {
+  .demo-modal {
+    width: calc(100vw - 24px);
+    /* The UA dialog max-width (100% - 6px - 2em) otherwise clamps this back
+       to ~352px and ignores the tighter inset. */
+    max-width: none;
+  }
+
+  .demo-modal h2 {
+    font-size: 13px;
+    padding: 16px 56px 12px 18px;
+  }
+}

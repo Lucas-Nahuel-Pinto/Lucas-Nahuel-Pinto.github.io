@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lucas Pinto | Proyectos</title>
+    <meta name="description" content="Proyectos del portfolio de Lucas Pinto: QA Flow Checker, Jira Trace Mapper, Harness Tweaker y Agents Manager." />
+    <!-- Theme: apply the stored preference before the first paint so the
+         page never flashes the default (dark) artwork. Dark ships as the
+         static data-theme="dark" on <html> — no JS needed for the default. -->
+    <script>
+      try {
+        var storedTheme = localStorage.getItem('portfolio-theme');
+        if (storedTheme === 'light' || storedTheme === 'dark') {
+          document.documentElement.dataset.theme = storedTheme;
+        }
+      } catch (error) {
+        /* private mode / storage disabled: stay on the dark default */
+      }
+    </script>
+    <!-- Loading veil: inline critical CSS — no fetch, so the very first
+         paint is always the opaque veil even if Firefox forces layout
+         before the other stylesheets load (bug 1404468). -->
+    <style>
+      /* Full-screen loading veil. js/lib/loader.js adds .is-done once the
+         critical resources are ready; the transition layer toggles the
+         same veil around same-origin navigations.
+         html/body background: any paint that happens between the first
+         bytes of <body> and the veil div being parsed comes out dark
+         instead of the default white canvas. */
+      html,
+      body {
+        background: #030a14;
+      }
+
+      #page-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #030a14;
+        opacity: 1;
+        transition: opacity 0.45s ease, visibility 0s linear 0s;
+      }
+
+      #page-loader.is-done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        /* Keep covering (and blocking) until the fade finishes. */
+        transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+      }
+
+      /* Indeterminate spinner: thin cyan ring with the site's glow recipe. */
+      .loader-spinner {
+        width: 46px;
+        height: 46px;
+        border: 3px solid rgba(120, 240, 255, 0.16);
+        border-top-color: #7ef0ff;
+        border-radius: 50%;
+        box-shadow:
+          0 0 14px rgba(80, 215, 255, 0.55),
+          inset 0 0 10px rgba(80, 215, 255, 0.14);
+        animation: loader-spin 0.8s linear infinite;
+      }
+
+      @keyframes loader-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #page-loader,
+        #page-loader.is-done {
+          transition: none;
+        }
+
+        .loader-spinner {
+          animation: none;
+        }
+      }
+    </style>
+    <noscript><style>#page-loader { display: none; }</style></noscript>
+    <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/5ac3fe7c6abd2f62067f266d89671492?family=HelveticaNowDisplay-Medium" type="text/css" />
+    <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/1aa3377e489837a26d019bba501e779d?family=HelveticaNowDisplayW01-Rg" type="text/css" />
+    <link rel="stylesheet" href="/css/base/reset.css" />
+    <link rel="stylesheet" href="/css/base/tokens.css" />
+    <link rel="stylesheet" href="/css/base/hud.css" />
+    <link rel="stylesheet" href="/css/pages/proyectos/tokens.css" />
+    <link rel="stylesheet" href="/css/pages/proyectos/carousel.css" />
+    <link rel="stylesheet" href="/css/pages/proyectos/info.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="application-name" content="Lucas-Pinto" />
+    <meta name="theme-color" content="#040e4f" />
+  </head>
+  <body>
+    <!-- Loading veil: paints on the first frame, hidden by js/lib/loader.js -->
+    <div id="page-loader" role="status" aria-label="Cargando" data-i18n-aria="loading">
+      <span class="loader-spinner" aria-hidden="true"></span>
+    </div>
+
+    <!-- Corner HUD (theme, language, core link): the markup lives in
+         js/lib/hud.js, the geometry and states in css/base/hud.css. -->
+    <div class="corner-hud" data-variant="back"></div>
+
+    <main>
+      <!-- The section headings below are h2/h3 under this page's only h1;
+           the slide titles already carry the project names visually, so the
+           page heading itself stays off-screen. -->
+      <h1 class="sr-only" data-i18n="projects">Proyectos</h1>
+
+      <section id="proyectos-carousel" aria-label="Proyectos" data-i18n-aria="projects">
+        <div class="slide is-active" data-slug="qa-flow-checker">
+          <div class="slide-media" aria-hidden="true">
+            <video id="slide-scrub-video" muted playsinline preload="auto">
+              <!-- Full-bleed hero: the yellow background is baked into the video. -->
+              <source src="/assets/media/video/qa-flow-checker-hero.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <h2 class="slide-title">QA Flow Checker</h2>
+        </div>
+        <div class="slide" data-slug="jira-trace-mapper">
+          <div class="slide-media" aria-hidden="true">
+            <video id="jtm-scrub-video" muted playsinline preload="auto">
+              <!-- Full-bleed hero: the green screen is baked into the video. -->
+              <source src="/assets/media/video/jira-trace-mapper-hero.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <h2 class="slide-title">Jira Trace Mapper</h2>
+        </div>
+        <div class="slide" data-slug="harness-tweaker">
+          <div class="slide-media" aria-hidden="true">
+            <video id="harness-scrub-video" muted playsinline preload="auto">
+              <!-- Full-bleed hero: the red background is baked into the video. -->
+              <source src="/assets/media/video/harness-manager-hero.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <h2 class="slide-title">Harness Tweaker</h2>
+        </div>
+        <div class="slide" data-slug="agents-manager">
+          <!-- No hero video yet: the orange field carries the slide. -->
+          <div class="slide-media" aria-hidden="true"></div>
+          <h2 class="slide-title">Agents Manager</h2>
+        </div>
+        <button class="car-arrow car-arrow--prev" id="car-prev" aria-label="Proyecto anterior" data-i18n-aria="prevProject">
+          <svg viewBox="0 0 10 18" fill="none" aria-hidden="true"><path d="M8.5 2 L1.5 9 L8.5 16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <button class="car-arrow car-arrow--next" id="car-next" aria-label="Proyecto siguiente" data-i18n-aria="nextProject">
+          <svg viewBox="0 0 10 18" fill="none" aria-hidden="true"><path d="M1.5 2 L8.5 9 L1.5 16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <div class="car-dots" id="car-dots" role="tablist" aria-label="Proyectos" data-i18n-aria="projects"></div>
+        <!-- Scroll hint: one wheel tick (or a tap on the chevron) drops the
+             whole page to the detail section below. Same holographic recipe
+             as about's wheel hints. -->
+        <button type="button" class="car-scroll" id="car-scroll" aria-label="Bajar a los detalles" data-i18n-aria="scrollToDetails">
+          <svg viewBox="0 0 18 10" fill="none" aria-hidden="true">
+            <path d="M1 1 L9 9 L17 1" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </section>
+
+      <section id="proyectos-info">
+        <!-- Side arrows for this section: the same holographic frame as the
+             carousel arrows and the scroll hint, fixed while the copy scrolls.
+             Hidden under 768px. -->
+        <button type="button" class="car-arrow car-arrow--prev info-arrow" id="info-prev" aria-label="Proyecto anterior" data-i18n-aria="prevProject">
+          <svg viewBox="0 0 10 18" fill="none" aria-hidden="true"><path d="M8.5 2 L1.5 9 L8.5 16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <button type="button" class="car-arrow car-arrow--next info-arrow" id="info-next" aria-label="Proyecto siguiente" data-i18n-aria="nextProject">
+          <svg viewBox="0 0 10 18" fill="none" aria-hidden="true"><path d="M1.5 2 L8.5 9 L1.5 16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <div class="info-chips" id="info-chips"></div>
+        <div id="info-content"></div>
+      </section>
+
+      <!-- Demo modal: filled from the clicked tile's data-video. Native
+           <dialog> so Escape, the focus trap and the focus return come free. -->
+      <dialog id="demo-modal" class="demo-modal" aria-labelledby="demo-modal-title">
+        <button type="button" class="demo-modal-close" id="demo-modal-close" aria-label="Cerrar" data-i18n-aria="closeDemo">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2 2 L14 14 M14 2 L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
+        <h2 id="demo-modal-title"></h2>
+        <video id="demo-modal-video" controls playsinline preload="none"></video>
+      </dialog>
+    </main>
+
+    <script type="module" src="/js/pages/proyectos/index.js"></script>
+  </body>
+</html>

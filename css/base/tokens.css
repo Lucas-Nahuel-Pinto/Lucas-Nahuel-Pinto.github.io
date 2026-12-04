@@ -1,0 +1,10 @@
+/* Shared design tokens consumed by every page. Page-specific values live in
+   css/pages/<page>/tokens.css and only add to or override this set. */
+:root {
+  --font-heading: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-body: 'HelveticaNowDisplayW01-Rg', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --text: #fff;
+  --muted: rgba(255, 255, 255, 0.72);
+  --accent: #facc15;
+  --focus: #facc15;
+}

@@ -1,0 +1,18 @@
+/* Projects page: tokens and defaults specific to the carousel. Shared tokens
+   (fonts, text, accent, focus) come from css/base/tokens.css. */
+:root {
+  --bg: #04060f;
+  --panel: rgba(10, 40, 80, 0.55);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+main {
+  display: block;
+}
