@@ -36,5 +36,5 @@ createVideoScrub({
 createVideoScrub({
   video: document.getElementById('harness-scrub-video'),
   sensitivity: 0.8,
-  isEnabled: () => carousel.activeSlug() === 'agents-manager'
+  isEnabled: () => carousel.activeSlug() === 'harness-tweaker'
 });

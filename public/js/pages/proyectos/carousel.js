@@ -145,7 +145,7 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
   }
 
   /** Demo tile + repository tile, side by side under the copy. Projects
-      without a demo (Harness has no hero yet) or without a public repo
+      without a demo (Agents Manager has no hero yet) or without a public repo
       (Agents) simply render the one they have. */
   function actionsMarkup(project) {
     if (!project.demo && !project.repo) return '';

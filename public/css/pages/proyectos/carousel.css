@@ -85,13 +85,13 @@
 }
 
 /* Harness hero: red field baked into the video (sampled #F92312). */
-.slide[data-slug="harness-manager"] .slide-media {
+.slide[data-slug="harness-tweaker"] .slide-media {
   background: #f92312;
 }
 
-/* Harness Tweaker: no hero video yet — flat violet field. */
-.slide[data-slug="harness-tweaker"] .slide-media {
-  background: #9b5cff;
+/* Agents Manager: no hero video yet — flat orange field. */
+.slide[data-slug="agents-manager"] .slide-media {
+  background: #f97316;
 }
 
 .slide-media video {

@@ -34,7 +34,7 @@ const MENU = [
     kind: 'segment',
     label: 'Harness Tweaker',
     href: 'proyectos.html#harness-tweaker',
-    color: 0x9b5cff, // neon violet
+    color: 0xff3355, // neon red
     css: '#ffffff',
     sr: 'sr-p1'
   },
@@ -61,7 +61,7 @@ const MENU = [
     kind: 'segment',
     label: 'Agents Manager',
     href: 'proyectos.html#agents-manager',
-    color: 0xff3355, // neon red
+    color: 0xf97316, // neon orange
     css: '#ffffff',
     sr: 'sr-p4'
   }

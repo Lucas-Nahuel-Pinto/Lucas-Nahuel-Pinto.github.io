@@ -43,13 +43,14 @@ export const PROJECTS = [
   {
     slug: 'harness-tweaker',
     title: 'Harness Tweaker',
-    accent: '#9b5cff',
+    accent: '#ff3355',
     icon: 'sliders',
     idea:
       'La idea: ajustar un arnés de agentes obligaba a editar archivos a mano y probar de nuevo, sin forma de comparar configuraciones ni volver atrás. Armé una herramienta que deja variar un arnés a la vez —modelo, skills, subagentes— con vista previa del cambio y reversión en un clic.',
     problems:
       'Cada ajuste al arnés era a ciegas: sin diff no se sabía qué cambió, y sin reversión un experimento malo costaba una tarde entera de retrabajo.',
-    // No hero video yet: the actions row shows the repository on its own.
+    demo: '/assets/media/video/harness-manager-hero.mp4',
+    poster: '/assets/media/img/demo-agents-manager.jpg',
     repo: 'https://github.com/Lucas-Nahuel-Pinto/harness-tweaker',
     en: {
       idea:
@@ -61,15 +62,14 @@ export const PROJECTS = [
   {
     slug: 'agents-manager',
     title: 'Agents Manager',
-    accent: '#ff3355',
+    accent: '#f97316',
     icon: 'code',
     idea:
       'Gestionar un arnés de agentes significaba editar archivos a mano: MCPs que nadie apagaba, modelos heredados por costumbre y scripts que solo el autor sabía correr. Construi un dashboard online que lee el arnés por un canal cifrado y administra cada accion con diff, confirmacion y escritura atomica.',
     problems:
       'Los MCPs quedaban sin control, los modelos se heredaban por costumbre y los scripts eran opacos: sin panorama de lo instalado, la operacion del arnés dependia del autor.',
-    // No public repository yet: the actions row shows the demo on its own.
-    demo: '/assets/media/video/harness-manager-hero.mp4',
-    poster: '/assets/media/img/demo-agents-manager.jpg',
+    // No hero video and no public repository yet: the orange field carries the
+    // slide and the actions row stays empty.
     en: {
       idea:
         'Managing an agent harness meant editing files by hand: MCPs nobody ever turned off, models inherited out of habit, and scripts only the author knew how to run. I built an online dashboard that reads the harness over an encrypted channel and administers every action with diff, confirmation and atomic writes.',

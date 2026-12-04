@@ -34,15 +34,15 @@
 
 #proyectos-info[data-project="agents-manager"],
 #proyectos-info .info-wipe[data-project="agents-manager"] {
-  --info-bg: #f92312;
-  --info-ink: #15090a;
+  --info-bg: #f97316;
+  --info-ink: #1a1108;
   --info-card-bg: rgba(4, 6, 15, 0.9);
 }
 
 #proyectos-info[data-project="harness-tweaker"],
 #proyectos-info .info-wipe[data-project="harness-tweaker"] {
-  --info-bg: #f97316;
-  --info-ink: #1a1108;
+  --info-bg: #f92312;
+  --info-ink: #15090a;
   --info-card-bg: rgba(4, 6, 15, 0.9);
 }
 
