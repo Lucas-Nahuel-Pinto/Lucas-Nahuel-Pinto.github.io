@@ -22,19 +22,16 @@
       }
     </script>
     <!-- Loading veil: inline critical CSS, no fetch, so the first paint is
-         always covered. The colour is the tube's deepest blue, so the veil
-         fades into the wall instead of flashing black. -->
+         always covered. The colour is the tube's deepest blue in BOTH
+         themes: a pale veil reads as a white flash the instant a page
+         transition hands over, before the pale tube is up. Light mode is a
+         lit room, not a lit curtain — the veil still fades out into it. -->
     <style>
+      /* Dark first paint too, so there is no pale frame between <body> and
+         the veil being parsed. */
       html,
       body {
         background: #04122e;
-      }
-
-      /* Light mode is a pale blue tube: the veil has to fade into it, not
-         into the dark default. */
-      html[data-theme='light'],
-      html[data-theme='light'] body {
-        background: #dbeaff;
       }
 
       #page-loader {
@@ -54,10 +51,6 @@
         visibility: hidden;
         pointer-events: none;
         transition: opacity 0.45s ease, visibility 0s linear 0.45s;
-      }
-
-      html[data-theme='light'] #page-loader {
-        background: #dbeaff;
       }
 
       .loader-spinner {
