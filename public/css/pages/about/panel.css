@@ -19,7 +19,10 @@
   justify-content: flex-start;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 48px clamp(28px, 5vw, 72px) 32px;
+  /* Left inset is larger than the right one: the copy starts off the door's
+     left frame instead of hugging it, which is where the artwork's edge is
+     busiest. */
+  padding: 48px clamp(28px, 5vw, 72px) 32px calc(clamp(28px, 5vw, 72px) + 28px);
   /* HUD artwork fills the entire panel — cover spans width and height in
      both states (35% collapsed / JS width expanded) — pinned to its LEFT
      edge: the collapsed panel shows the door's left half, and since the
@@ -103,28 +106,25 @@ html.is-deeplink #face-veil {
     align-self: flex-start;
   }
 
-  /* The reading pane fills the leftover body height only when the copy needs
-     it: flex-basis auto hugs short copy (so the pane is not a tall empty
-     box over the door) and shrinks into a scroll area once the text is
-     taller than what is on screen. min-height: 0 is what allows that. */
+  /* The reading pane keeps the base-rule height in every section and in both
+     states, which is what pins the toggle to one spot: a short section leaves
+     air inside the glass and a long one scrolls inside it, but the glass never
+     changes size, so "Leer más" never moves. */
   #option-panel.is-open #option-panel-text {
     flex: 0 1 auto;
     min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
     /* The pane's right edge already carries the glass padding; this is the
        gap the scrollbar sits in, not a second inset. */
     padding-right: 12px;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(120, 220, 255, 0.45) transparent;
   }
 }
 
 #option-panel-close {
   position: absolute;
-  /* Same line as the title in both states, always pinned to the right
-     edge of the glass (aligned with the content's right padding). */
-  top: 48px;
+  /* Same line as the title in both states: the title's line box is two times
+     its font size, so the button's centre lands on the line's centre. Pinned
+     to the right edge of the content (aligned with its right padding). */
+  top: calc(48px + clamp(30px, 4vw, 44px) - 19px);
   right: clamp(28px, 5vw, 72px);
   left: auto;
   display: flex;
@@ -153,7 +153,9 @@ html.is-deeplink #face-veil {
 
 #option-panel-body {
   max-width: 45ch;
-  margin-block: auto;
+  /* Top-aligned in every state and viewport: the close button and the toggle
+     hold fixed positions only if the block above them never drifts. */
+  margin-block: 0;
   opacity: 1;
   transition: opacity 120ms ease, max-width 520ms cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -189,7 +191,18 @@ html.is-deeplink #face-veil {
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
     0 18px 44px rgba(0, 8, 26, 0.34);
   margin: 0;
+  /* The height below is the glass box the reader sees, not the copy area, so
+     the toggle keeps one position: border and padding live inside it. */
+  box-sizing: border-box;
   padding: clamp(16px, 2.4vw, 24px);
+  /* One reading box for every section: the toggle below it then always sits
+     at the same height, instead of jumping as the copy gets longer. Short
+     copy leaves air inside the glass, long copy scrolls inside it. */
+  height: clamp(240px, 42vh, 400px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 220, 255, 0.45) transparent;
   font-size: clamp(16px, 1.4vw, 18px);
   line-height: 1.65;
   color: var(--panel-glass-ink);
@@ -418,14 +431,16 @@ html.is-deeplink #face-veil {
 }
 
 @media (max-width: 767px) {
-  /* Nearly full screen: only a thin strip of video stays visible. */
+  /* Nearly full screen: only a thin strip of video stays visible. The extra
+     left inset keeps the copy off the door's frame here too. */
   #option-panel {
     width: calc(100% - 16px);
-    padding: 96px 24px 40px;
+    padding: 96px 24px 40px calc(24px + 20px);
   }
 
   #option-panel-close {
-    top: 84px;
+    /* Same line as the title: 96px of top padding + one font size. */
+    top: calc(96px + clamp(30px, 4vw, 44px) - 19px);
     left: auto;
     right: 20px;
   }
