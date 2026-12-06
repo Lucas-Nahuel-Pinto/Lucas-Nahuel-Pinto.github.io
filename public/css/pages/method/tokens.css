@@ -23,20 +23,22 @@
   --tube-focus: #ffffff;
 }
 
-/* Light mode keeps the blue room, just lit from above: pale sky-blue walls,
-   white glass panels and navy copy. */
-[data-theme="light"] {
+/* Light mode: the room does NOT light up. The methodology page is the inside
+   of the blue cylinder that sits at the centre of the intro's pie — that is
+   the place, and repainting it pale erased the room. Only the wall panels
+   (the cards) flip: white glass with navy copy. The tokens are scoped to the
+   card so the tube, its rims, the arrows and the dots keep the dark theme,
+   and everything a card contains (title, lead, list, artifact) inherits the
+   navy ink from the card surface. */
+[data-theme="light"] .tube-panel__inner {
   --tube-ink: #061a33;
   --tube-strong: #04122e;
   --tube-muted: rgba(6, 26, 51, 0.72);
   --tube-cyan: #0b74c4;
-  --tube-seam: rgba(11, 116, 196, 0.12);
-  --tube-deep: #d9ecff;
-  --tube-deeper: #eef7ff;
-  --tube-panel-top: rgba(255, 255, 255, 0.9);
-  --tube-panel-bottom: rgba(226, 242, 255, 0.94);
+  --tube-panel-top: rgba(255, 255, 255, 0.92);
+  --tube-panel-bottom: rgba(226, 242, 255, 0.96);
   --tube-panel-edge: rgba(11, 116, 196, 0.35);
-  --tube-dot: rgba(6, 26, 51, 0.28);
-  --tube-dot-active: #0b4c86;
-  --tube-focus: #0b4c86;
+  /* Base colour too: unclassed copy inside a card would otherwise inherit
+     the room's white ink and vanish on the white panel. */
+  color: var(--tube-ink);
 }
