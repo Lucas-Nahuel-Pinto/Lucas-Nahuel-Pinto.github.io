@@ -545,11 +545,18 @@ export function createOptionPanel() {
     window.open(CONTACT_LINKEDIN, '_blank', 'noopener,noreferrer');
   });
 
-  // Click outside closes it; the wheel and its hints manage it themselves.
+  // Click outside closes it; the wheel and its hints manage it themselves,
+  // and the HUD is a control surface, not the page: switching theme or
+  // language must not tear down the panel the reader is using.
   document.addEventListener('click', (event) => {
     if (!isOpen) return;
     if (panel.contains(event.target)) return;
-    if (event.target.closest && event.target.closest('.wheel-item, .wheel-hint, #wheel')) return;
+    if (
+      event.target.closest &&
+      event.target.closest('.wheel-item, .wheel-hint, #wheel, .corner-hud')
+    ) {
+      return;
+    }
     close();
   });
 
