@@ -79,8 +79,10 @@
   background: #fcc714;
 }
 
-/* Jira hero: green screen baked into the video (sampled #40B22B). */
-.slide[data-slug="jira-traceability"] .slide-media {
+/* Jira hero: green screen baked into the video (sampled #40B22B). The slug
+   must match data.js — a typo here leaves the QA yellow showing behind the
+   green clip until the first frame decodes. */
+.slide[data-slug="jira-trace-mapper"] .slide-media {
   background: #40b22b;
 }
 

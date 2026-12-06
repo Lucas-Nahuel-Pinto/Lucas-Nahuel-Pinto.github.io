@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lucas Pinto | Proyectos</title>
     <meta name="description" content="Proyectos del portfolio de Lucas Pinto: QA Flow Checker, Jira Trace Mapper, Harness Tweaker y Agents Manager." />
+    <!-- Link previews: WhatsApp, LinkedIn, Slack and X read these, not the
+         visible page (same block as about.html). -->
+    <meta property="og:title" content="Lucas Pinto | Proyectos" />
+    <meta property="og:description" content="Proyectos del portfolio de Lucas Pinto: QA Flow Checker, Jira Trace Mapper, Harness Tweaker y Agents Manager." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
     <!-- Theme: apply the stored preference before the first paint so the
          page never flashes the default (dark) artwork. Dark ships as the
          static data-theme="dark" on <html> — no JS needed for the default. -->
@@ -30,9 +36,14 @@
          instead of the default white canvas. */
       html,
       body {
-        background: #030a14;
+        background: #04060f;
       }
 
+      /* The veil stays dark in BOTH themes. On this page the canvas is the
+         project field (yellow, green, red, violet), not a pale page, so a
+         light veil would wash the field out for the whole 450ms fade and
+         read as a white flash. Dark in, field out: the reveal is a wipe of
+         light, never a blowout. */
       #page-loader {
         position: fixed;
         inset: 0;
@@ -40,7 +51,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: #030a14;
+        background: #04060f;
         opacity: 1;
         transition: opacity 0.45s ease, visibility 0s linear 0s;
       }
@@ -98,7 +109,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="application-name" content="Lucas-Pinto" />
-    <meta name="theme-color" content="#040e4f" />
+    <meta name="theme-color" content="#04060f" />
   </head>
   <body>
     <!-- Loading veil: paints on the first frame, hidden by js/lib/loader.js -->
