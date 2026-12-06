@@ -21,8 +21,13 @@
   overscroll-behavior: contain;
   /* Left inset is larger than the right one: the copy starts off the door's
      left frame instead of hugging it, which is where the artwork's edge is
-     busiest. */
-  padding: 48px clamp(28px, 5vw, 72px) 32px calc(clamp(28px, 5vw, 72px) + 28px);
+     busiest. The top inset clears the door's horizontal rail so the title
+     never sits on the line. */
+  padding: 68px clamp(28px, 5vw, 72px) 32px calc(clamp(28px, 5vw, 72px) + 28px);
+  /* One type size drives the whole vertical rhythm below: the title, and the
+     gap that keeps the glass equally far from the title and from the toggle. */
+  --panel-title-size: clamp(30px, 4vw, 44px);
+  --panel-rhythm: 24px;
   /* HUD artwork fills the entire panel — cover spans width and height in
      both states (35% collapsed / JS width expanded) — pinned to its LEFT
      edge: the collapsed panel shows the door's left half, and since the
@@ -122,9 +127,10 @@ html.is-deeplink #face-veil {
 #option-panel-close {
   position: absolute;
   /* Top-right corner of the door, centred on the artwork's top rail — not on
-     the title. Pinned to the content's right edge (same right padding). */
+     the title — and close to the panel's own edge, the way a window control
+     sits on the frame. */
   top: 20px;
-  right: clamp(28px, 5vw, 72px);
+  right: 20px;
   left: auto;
   display: flex;
   align-items: center;
@@ -160,9 +166,12 @@ html.is-deeplink #face-veil {
 }
 
 #option-panel-title {
-  margin: 0 0 18px;
+  /* The rhythm below is shared with the toggle: the glass sits at the same
+     visual distance from the title (margin + the line box's leading under the
+     glyphs) as it does from the button. */
+  margin: 0 0 var(--panel-rhythm);
   font-family: var(--font-heading);
-  font-size: clamp(30px, 4vw, 44px);
+  font-size: var(--panel-title-size);
   line-height: 2;
   color: #facc15; /* overwritten per option from JS */
 }
@@ -368,11 +377,12 @@ html.is-deeplink #face-veil {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  /* The toggle floats in the open band under the glass instead of hugging
-     the copy: equal auto margins centre it in whatever height is left, so it
-     lands in the same spot in every section and both states. */
-  margin-top: auto;
-  margin-bottom: auto;
+  /* The toggle sits at the same visual distance from the glass as the title
+     does: the title's margin plus the leading that the line box leaves under
+     its glyphs (0.636em at line-height 2). Fixed, not auto — auto margins made
+     the gap grow with the viewport, so the rhythm broke on tall screens. */
+  margin-top: calc(var(--panel-rhythm) + 0.636 * var(--panel-title-size));
+  margin-bottom: 0;
   padding: 12px 22px;
   font-family: var(--font-heading);
   font-size: clamp(15px, 1.3vw, 17px);
