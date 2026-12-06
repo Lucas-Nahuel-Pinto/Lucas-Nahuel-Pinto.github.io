@@ -3,25 +3,6 @@
     (titles are product names and stay identical in both languages). */
 export const PROJECTS = [
   {
-    slug: 'qa-flow-checker',
-    title: 'QA Flow Checker',
-    accent: '#facc15',
-    icon: 'clipboard',
-    idea:
-      'La idea nació cuando el flujo de QA empezó a crecer más rápido que la forma de documentarlo: cada fase del sprint improvisaba su rutina. Convertí eso en cinco checklists navegables, autocontenidos, que convierten cada fase en preguntas concretas que cualquier QA puede seguir sin contexto previo.',
-    problems:
-      'El refinamiento dependía de la memoria de quien estaba de guardia; el testing variaba según la carga del día; la regression terminaba siendo un smoke a última hora. Sin punto único de verdad, la calidad dependía de quién hacía el trabajo, no del proceso.',
-    demo: '/assets/media/video/qa-flow-checker-hero.mp4',
-    poster: '/assets/media/img/demo-qa-flow-checker.jpg',
-    repo: 'https://github.com/Lucas-Nahuel-Pinto/qa-flow-checker',
-    en: {
-      idea:
-        'The idea was born when the QA flow started growing faster than the way it was documented: every sprint phase improvised its own routine. I turned that into five navigable, self-contained checklists that turn each phase into concrete questions any QA can follow without prior context.',
-      problems:
-        'Refinement depended on the memory of whoever was on duty; testing varied with the day’s load; regression ended up being a rushed smoke test at the last hour. Without a single source of truth, quality depended on who did the work, not on the process.'
-    }
-  },
-  {
     slug: 'jira-trace-mapper',
     title: 'Jira Trace Mapper',
     accent: '#2bff88',
@@ -38,6 +19,25 @@ export const PROJECTS = [
         'The idea: auditing traceability between stories, tests and releases by hand was a hours-long manual exercise only done in release week. I automated that audit with a 5-view dashboard over a single-command pipeline.',
       problems:
         'Gaps between Story, ATP, ATR and TC only surfaced in release week; the manual audit took 2-3 hours per sprint.'
+    }
+  },
+  {
+    slug: 'qa-flow-checker',
+    title: 'QA Flow Checker',
+    accent: '#facc15',
+    icon: 'clipboard',
+    idea:
+      'La idea nació cuando el flujo de QA empezó a crecer más rápido que la forma de documentarlo: cada fase del sprint improvisaba su rutina. Convertí eso en cinco checklists navegables, autocontenidos, que convierten cada fase en preguntas concretas que cualquier QA puede seguir sin contexto previo.',
+    problems:
+      'El refinamiento dependía de la memoria de quien estaba de guardia; el testing variaba según la carga del día; la regression terminaba siendo un smoke a última hora. Sin punto único de verdad, la calidad dependía de quién hacía el trabajo, no del proceso.',
+    demo: '/assets/media/video/qa-flow-checker-hero.mp4',
+    poster: '/assets/media/img/demo-qa-flow-checker.jpg',
+    repo: 'https://github.com/Lucas-Nahuel-Pinto/qa-flow-checker',
+    en: {
+      idea:
+        'The idea was born when the QA flow started growing faster than the way it was documented: every sprint phase improvised its own routine. I turned that into five navigable, self-contained checklists that turn each phase into concrete questions any QA can follow without prior context.',
+      problems:
+        'Refinement depended on the memory of whoever was on duty; testing varied with the day’s load; regression ended up being a rushed smoke test at the last hour. Without a single source of truth, quality depended on who did the work, not on the process.'
     }
   },
   {
