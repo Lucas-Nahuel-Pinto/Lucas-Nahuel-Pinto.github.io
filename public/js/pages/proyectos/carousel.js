@@ -108,22 +108,19 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
   }
 
   /** Detail blocks are disclosures: the heading is a button that expands the
-      copy. The open state is remembered per project, so flipping ES/EN (which
-      re-renders the section) or arriving back from a wipe does not close what
-      the reader just opened. A project starts collapsed the first time. */
+      copy. Only one can be open at a time — opening a block closes the other,
+      the way an accordion does. The open block is remembered per project, so
+      flipping ES/EN (which re-renders the section) or arriving back from a
+      wipe does not close what the reader just opened. A project starts
+      collapsed the first time. */
   const openBlocks = new Map();
 
-  function openSetFor(slug) {
-    let set = openBlocks.get(slug);
-    if (!set) {
-      set = new Set();
-      openBlocks.set(slug, set);
-    }
-    return set;
+  function openBlockFor(slug) {
+    return openBlocks.get(slug) || null;
   }
 
   function blockMarkup(project, key, heading, body) {
-    const open = openSetFor(project.slug).has(key);
+    const open = openBlockFor(project.slug) === key;
     const id = 'info-block-' + project.slug + '-' + key;
     return (
       '<div class="info-block' + (open ? ' is-open' : '') + '">' +
@@ -238,13 +235,26 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
       if (!button) return;
       const block = button.closest('.info-block');
       const panel = document.getElementById(button.getAttribute('aria-controls'));
+      const slug = infoSection.dataset.project;
       const open = button.getAttribute('aria-expanded') !== 'true';
-      button.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+      // Accordion: at most one panel is open, so close any sibling first.
+      // This keeps the DOM and the remembered state in the same shape no
+      // matter which block the reader clicked.
+      infoContent.querySelectorAll('.info-block.is-open').forEach((el) => {
+        if (el === block) return;
+        const toggle = el.querySelector('.info-block-toggle');
+        const otherPanel = el.querySelector('.info-block-panel');
+        el.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        if (otherPanel) otherPanel.setAttribute('inert', '');
+      });
+
       block.classList.toggle('is-open', open);
+      button.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (panel) panel.toggleAttribute('inert', !open);
-      const set = openSetFor(infoSection.dataset.project);
-      if (open) set.add(button.dataset.block);
-      else set.delete(button.dataset.block);
+      if (open) openBlocks.set(slug, button.dataset.block);
+      else openBlocks.delete(slug);
     });
   }
 
