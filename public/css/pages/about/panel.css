@@ -103,15 +103,18 @@ html.is-deeplink #face-veil {
     align-self: flex-start;
   }
 
-  /* The reading area takes the leftover body height and scrolls on its
-     own so the title and the toggle stay on screen — tall copy (the full
-     Experiencia list on a 720px viewport) never pushes them off. */
+  /* The reading pane fills the leftover body height only when the copy needs
+     it: flex-basis auto hugs short copy (so the pane is not a tall empty
+     box over the door) and shrinks into a scroll area once the text is
+     taller than what is on screen. min-height: 0 is what allows that. */
   #option-panel.is-open #option-panel-text {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding-right: 8px;
+    /* The pane's right edge already carries the glass padding; this is the
+       gap the scrollbar sits in, not a second inset. */
+    padding-right: 12px;
     scrollbar-width: thin;
     scrollbar-color: rgba(120, 220, 255, 0.45) transparent;
   }
@@ -163,11 +166,39 @@ html.is-deeplink #face-veil {
   color: #facc15; /* overwritten per option from JS */
 }
 
+/* The copy sits on its own pane of glass, not on the panel itself: the
+   sliding-door artwork has to stay visible around it in BOTH themes, so the
+   theme only repaints this pane (tokens re-pointed under
+   [data-theme="light"] at the end of the file). */
 #option-panel-text {
+  --panel-glass-sheen: linear-gradient(
+    158deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.03) 38%,
+    rgba(255, 255, 255, 0) 64%
+  );
+  --panel-glass-fill: linear-gradient(
+    180deg,
+    rgba(4, 16, 38, 0.62) 0%,
+    rgba(2, 8, 22, 0.74) 100%
+  );
+  --panel-glass-edge: rgba(120, 220, 255, 0.26);
+  --panel-glass-ink: rgba(255, 255, 255, 0.92);
+  --panel-glass-strong: #ffffff;
+  --panel-glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 18px 44px rgba(0, 8, 26, 0.34);
   margin: 0;
+  padding: clamp(16px, 2.4vw, 24px);
   font-size: clamp(16px, 1.4vw, 18px);
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--panel-glass-ink);
+  border-radius: 18px;
+  border: 1px solid var(--panel-glass-edge);
+  background: var(--panel-glass-sheen), var(--panel-glass-fill);
+  box-shadow: var(--panel-glass-shadow);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
 }
 
 /* Structured full copy (Experiencia): each role is a bold heading with its
@@ -191,7 +222,7 @@ html.is-deeplink #face-veil {
 #option-panel-text .copy-list > li > strong {
   display: block;
   margin-bottom: 10px;
-  color: #fff;
+  color: var(--panel-glass-strong);
   font-weight: 700;
 }
 
@@ -408,6 +439,68 @@ html.is-deeplink #face-veil {
   #option-panel.is-expanded {
     width: calc(100% - 16px);
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Light mode: the reading pane only.
+
+   The panel is a sliding laboratory door — its artwork and dark tint are the
+   whole point, so the panel itself stays byte-identical in both themes. What
+   changes is the pane the copy sits on: the dark glass becomes white glass
+   and the ink goes navy, the way the rest of the light theme paints its
+   surfaces. Everything outside that pane (title, close button, expander)
+   keeps sitting on the door and keeps its dark-theme styling.
+   --------------------------------------------------------------------------- */
+[data-theme="light"] #option-panel-text {
+  --panel-glass-sheen: linear-gradient(
+    158deg,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0.24) 38%,
+    rgba(255, 255, 255, 0) 66%
+  );
+  --panel-glass-fill: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(231, 244, 255, 0.95) 100%
+  );
+  --panel-glass-edge: rgba(6, 26, 51, 0.16);
+  --panel-glass-ink: #061a33;
+  --panel-glass-strong: #04122e;
+  --panel-glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 18px 44px rgba(6, 26, 51, 0.22);
+  scrollbar-color: rgba(6, 26, 51, 0.35) transparent;
+}
+
+/* Nested cards: solid white on the white pane, with the navy hairline the
+   light theme uses everywhere else — glass on glass would erase the edge. */
+[data-theme="light"] #option-panel-text .copy-card-face {
+  background: #ffffff;
+  border-color: rgba(6, 26, 51, 0.18);
+  box-shadow: 0 6px 18px rgba(6, 26, 51, 0.08);
+}
+
+/* Solid, not glass: the back face must not let the front drawing bleed
+   through where backface-visibility is not honoured (same reason as dark). */
+[data-theme="light"] #option-panel-text .copy-card-back {
+  background: #e8f3ff;
+}
+
+[data-theme="light"] #option-panel-text .copy-card:hover .copy-card-face {
+  border-color: rgba(11, 116, 196, 0.65);
+}
+
+[data-theme="light"] #option-panel-text .copy-card:focus-visible {
+  outline-color: #0b4c86;
+}
+
+[data-theme="light"] #option-panel-text .copy-card-icon {
+  color: #0b74c4;
+  filter: drop-shadow(0 0 6px rgba(11, 116, 196, 0.25));
+}
+
+[data-theme="light"] #option-panel-text .copy-card-label {
+  color: #061a33;
 }
 
 @media (prefers-reduced-motion: reduce) {
