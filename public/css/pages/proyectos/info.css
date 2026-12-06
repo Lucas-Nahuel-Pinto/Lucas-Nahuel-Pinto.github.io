@@ -554,3 +554,85 @@
     padding: 16px 56px 12px 18px;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Light mode.
+
+   The project fields are the artwork: yellow, green, red and violet keep
+   their colour in both themes, the way the intro's pie keeps its sectors.
+   What flips is the chrome the reader touches — cards, chips and tiles go
+   white glass with navy ink, the same "lit from above" recipe as the
+   methodology tube. Arrows and dots sit on the field, not on a surface, so
+   they keep their dark field-contrast treatment exactly as in dark mode.
+   --------------------------------------------------------------------------- */
+[data-theme="light"] #proyectos-info {
+  --info-card-bg: rgba(255, 255, 255, 0.88);
+  --info-ink: #061a33;
+}
+
+[data-theme="light"] #proyectos-info .info-block {
+  border-color: rgba(6, 26, 51, 0.3);
+}
+
+[data-theme="light"] #proyectos-info .info-block:hover,
+[data-theme="light"] #proyectos-info .info-block:focus-within {
+  border-color: rgba(6, 26, 51, 0.55);
+}
+
+[data-theme="light"] #proyectos-info .info-block-heading,
+[data-theme="light"] #proyectos-info .info-block p {
+  color: #061a33;
+}
+
+[data-theme="light"] #proyectos-info .info-block.is-open .info-block-toggle {
+  border-bottom-color: rgba(6, 26, 51, 0.18);
+}
+
+[data-theme="light"] #proyectos-info .info-block-toggle:focus-visible {
+  outline-color: #061a33;
+}
+
+/* Chips: the field already supplies the colour, so the pill only has to
+   separate itself from it. Selected stays inverted (navy fill, white copy). */
+[data-theme="light"] #proyectos-info[data-project] .chip {
+  color: #061a33;
+  background: rgba(255, 255, 255, 0.62);
+  border-color: rgba(6, 26, 51, 0.26);
+}
+
+[data-theme="light"] #proyectos-info[data-project] .chip:hover {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(6, 26, 51, 0.5);
+}
+
+[data-theme="light"] #proyectos-info[data-project] .chip.is-active {
+  color: #fff;
+  background: #061a33;
+  border-color: #061a33;
+}
+
+[data-theme="light"] #proyectos-info[data-project] .chip:focus-visible {
+  outline-color: #061a33;
+}
+
+/* Tiles share the card glass. The demo label stays white: it sits on the
+   poster's own dark scrim, not on the card surface. */
+[data-theme="light"] #proyectos-info .info-demo,
+[data-theme="light"] #proyectos-info .info-repo {
+  border-color: rgba(6, 26, 51, 0.22);
+}
+
+[data-theme="light"] #proyectos-info .info-demo:hover,
+[data-theme="light"] #proyectos-info .info-repo:hover {
+  background-color: rgba(255, 255, 255, 0.98);
+  border-color: rgba(6, 26, 51, 0.55);
+}
+
+[data-theme="light"] #proyectos-info .info-repo {
+  color: #061a33;
+}
+
+[data-theme="light"] #proyectos-info .info-demo:focus-visible,
+[data-theme="light"] #proyectos-info .info-repo:focus-visible {
+  outline-color: #061a33;
+}
