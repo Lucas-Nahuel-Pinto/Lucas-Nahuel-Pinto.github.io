@@ -167,6 +167,10 @@
           <svg viewBox="0 0 10 18" fill="none" aria-hidden="true"><path d="M1.5 2 L8.5 9 L1.5 16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </button>
         <div class="car-dots" id="car-dots" role="tablist" aria-label="Proyectos" data-i18n-aria="projects"></div>
+        <!-- Position counter: mirrors methodology's 01 / 05 in the corner
+             opposite the scroll hint. Decorative — the dots and the chips
+             carry the state, so it stays out of the accessibility tree. -->
+        <p class="car-counter" id="car-counter" aria-hidden="true">01 / 04</p>
         <!-- Scroll hint: one wheel tick (or a tap on the chevron) drops the
              whole page to the detail section below. Same holographic recipe
              as about's wheel hints. -->

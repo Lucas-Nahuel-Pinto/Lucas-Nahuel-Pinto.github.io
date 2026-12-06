@@ -115,16 +115,46 @@
   background: #04060f;
 }
 
-/* Arrows: translucent navy turns muddy on the bright fields — go solid ink. */
+/* Arrows on the bright fields: the base blue gradient goes muddy over a
+   saturated yellow, so the fill drops to the page's dark glass while the
+   cyan hairline and the glow stay. Same control family as the HUD. */
 #proyectos-carousel:has(.slide.is-active .slide-media) .car-arrow {
-  background: #04060f;
-  border-color: rgba(4, 6, 15, 0.6);
+  background: var(--glass-sheen), var(--glass-fill);
+  border-color: var(--glass-edge);
 }
 
 #proyectos-carousel:has(.slide.is-active .slide-media) .car-arrow:hover,
 #proyectos-carousel:has(.slide.is-active .slide-media) .car-arrow:focus-visible {
-  background: rgba(4, 6, 15, 0.82);
-  border-color: rgba(4, 6, 15, 0.9);
+  border-color: var(--glass-edge-bright);
+}
+
+/* Position counter: same slot, type and tracking as methodology's 01 / 05,
+   in the corner opposite the scroll hint. Decorative — the dots and the
+   chips carry the accessible state. Solid ink, not alpha: a translucent
+   label drops under 4.5:1 on the red field. */
+.car-counter {
+  position: absolute;
+  left: clamp(16px, 3vw, 48px);
+  bottom: 26px;
+  z-index: 6;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+#proyectos-carousel:has(.slide.is-active .slide-media) .car-counter {
+  color: #04060f;
+}
+
+/* Narrow screens: the dots and the scroll hint own the bottom bar, same as
+   methodology, where the counter is hidden for the same reason. */
+@media (max-width: 767px) {
+  .car-counter {
+    display: none;
+  }
 }
 
 .slide-inner {

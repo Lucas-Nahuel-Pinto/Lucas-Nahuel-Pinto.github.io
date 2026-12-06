@@ -2,7 +2,42 @@
    (fonts, text, accent, focus) come from css/base/tokens.css. */
 :root {
   --bg: #04060f;
-  --panel: rgba(10, 40, 80, 0.55);
+
+  /* Holographic glass: one recipe for every chrome surface that sits on a
+     project field — arrows, chips, detail cards, demo/repo tiles. Same
+     language as the HUD ring and the methodology panels. Surfaces override
+     these inside #proyectos-info for light mode; the arrows keep the root
+     values because they sit on the field, not on a surface.
+
+     Alpha is tuned against the RESULT, not the recipe: the HUD's .72 fill
+     sits on near-black, but here a .72 plate lets a quarter of a saturated
+     field through and turns olive on yellow and maroon on red. At .88 the
+     composite lands on the same dark navy the glass reads as everywhere
+     else, and the specular sheen, cyan hairline and glow still say glass. */
+  --glass-sheen: linear-gradient(
+    158deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.04) 32%,
+    rgba(255, 255, 255, 0) 58%
+  );
+  --glass-fill: linear-gradient(
+    180deg,
+    rgba(8, 36, 84, 0.88) 0%,
+    rgba(2, 10, 28, 0.95) 100%
+  );
+  --glass-solid: rgba(8, 36, 84, 0.88);
+  --glass-solid-hover: rgba(10, 44, 96, 0.92);
+  --glass-edge: rgba(126, 232, 255, 0.42);
+  --glass-edge-bright: rgba(160, 240, 255, 0.85);
+  --glass-shadow:
+    inset 0 0 0 1px rgba(126, 232, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 18px 44px rgba(0, 8, 26, 0.38);
+  --glass-shadow-hover:
+    inset 0 0 0 1px rgba(126, 232, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 18px 44px rgba(0, 8, 26, 0.44),
+    0 0 26px rgba(0, 140, 255, 0.18);
 }
 
 body {

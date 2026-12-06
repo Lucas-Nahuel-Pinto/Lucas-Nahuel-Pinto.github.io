@@ -9,7 +9,10 @@
   --info-gutter: max(24px, calc(var(--hud-size) + 24px));
   --info-bg: var(--bg);
   --info-ink: var(--text);
-  --info-card-bg: var(--panel);
+  /* One surface for every card-like element: the shared holographic glass.
+     Light mode repaints only this one token, so the cards, tiles and demo
+     all flip together. */
+  --info-card-bg: var(--glass-solid);
   padding: 96px var(--info-gutter) 140px;
   background: var(--info-bg);
   color: var(--info-ink);
@@ -22,28 +25,24 @@
 #proyectos-info .info-wipe[data-project="qa-flow-checker"] {
   --info-bg: #fcc714;
   --info-ink: #12130f;
-  --info-card-bg: rgba(4, 6, 15, 0.9);
 }
 
 #proyectos-info[data-project="jira-trace-mapper"],
 #proyectos-info .info-wipe[data-project="jira-trace-mapper"] {
   --info-bg: #40b22b;
   --info-ink: #0d130c;
-  --info-card-bg: rgba(4, 6, 15, 0.9);
 }
 
 #proyectos-info[data-project="agents-manager"],
 #proyectos-info .info-wipe[data-project="agents-manager"] {
   --info-bg: #9b5cff;
   --info-ink: #150a22;
-  --info-card-bg: rgba(4, 6, 15, 0.9);
 }
 
 #proyectos-info[data-project="harness-tweaker"],
 #proyectos-info .info-wipe[data-project="harness-tweaker"] {
   --info-bg: #f92312;
   --info-ink: #15090a;
-  --info-card-bg: rgba(4, 6, 15, 0.9);
 }
 
 /* Outgoing snapshot. startSectionWipe() clones the section's chips and copy
@@ -133,24 +132,37 @@
   border-color: rgba(160, 235, 255, 0.8);
 }
 
-/* On the coloured fields the dark glass turns muddy, so chips and arrows
-   switch to flat ink: white pills with dark copy and the selected chip
-   inverted. Focus keeps a ring the field colour cannot swallow. */
+/* Chips and arrows ride the same glass as the cards: the plate darkens so
+   the cyan hairline and the glow read over a saturated field, and the
+   selected chip lights up in the HUD's blue. Focus keeps a dark ring, which
+   is what survives on every field colour. */
 #proyectos-info[data-project] .chip {
-  color: #12130f;
-  background: rgba(255, 255, 255, 0.55);
-  border-color: rgba(4, 6, 15, 0.22);
+  color: #eaf9ff;
+  background-color: var(--glass-solid);
+  background-image: var(--glass-sheen);
+  border-color: var(--glass-edge);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 8px 22px rgba(0, 8, 26, 0.22);
 }
 
 #proyectos-info[data-project] .chip:hover {
-  background: rgba(255, 255, 255, 0.78);
-  border-color: rgba(4, 6, 15, 0.55);
+  background-color: var(--glass-solid-hover);
+  border-color: var(--glass-edge-bright);
 }
 
 #proyectos-info[data-project] .chip.is-active {
   color: #fff;
-  background: #04060f;
-  border-color: #04060f;
+  background-color: #005abe;
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  border-color: rgba(160, 240, 255, 0.9);
+  box-shadow:
+    0 0 16px rgba(0, 170, 255, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 #proyectos-info[data-project] .chip:focus-visible {
@@ -158,14 +170,21 @@
   outline-offset: 2px;
 }
 
+/* The section arrows ride the same glass as the carousel arrows: over a
+   saturated field the base blue gradient goes muddy, so the fill drops to
+   dark glass while the cyan hairline and the glow stay. */
 #proyectos-info[data-project] .info-arrow {
-  background: rgba(4, 6, 15, 0.86);
-  border-color: rgba(4, 6, 15, 0.9);
+  background: var(--glass-sheen), var(--glass-fill);
+  border-color: var(--glass-edge);
+  color: #eaf9ff;
+  box-shadow: var(--glass-shadow);
 }
 
-#proyectos-info[data-project] .info-arrow:hover {
-  background: #04060f;
-  border-color: #fff;
+#proyectos-info[data-project] .info-arrow:hover,
+#proyectos-info[data-project] .info-arrow:focus-visible {
+  border-color: var(--glass-edge-bright);
+  box-shadow: var(--glass-shadow-hover);
+  filter: none;
 }
 
 #proyectos-info[data-project] .info-arrow:focus-visible {
@@ -181,18 +200,21 @@
 .info-block {
   margin-bottom: 20px;
   padding: 0 28px;
-  border: 1px solid rgba(120, 220, 255, 0.35);
+  border: 1px solid var(--glass-edge);
   border-radius: 14px;
-  background: var(--info-card-bg);
-  transition: border-color 200ms ease;
+  background-color: var(--info-card-bg);
+  background-image: var(--glass-sheen);
+  box-shadow: var(--glass-shadow);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
 }
 
 .info-block:hover {
-  border-color: rgba(160, 235, 255, 0.55);
+  border-color: var(--glass-edge-bright);
+  box-shadow: var(--glass-shadow-hover);
 }
 
 .info-block:focus-within {
-  border-color: rgba(160, 235, 255, 0.8);
+  border-color: var(--glass-edge-bright);
 }
 
 .info-block-heading {
@@ -352,11 +374,14 @@
   position: relative;
   overflow: hidden;
   padding: 0;
-  border: 1px solid rgba(120, 220, 255, 0.35);
+  border: 1px solid var(--glass-edge);
   border-radius: 14px;
-  background: var(--info-card-bg);
+  background-color: var(--info-card-bg);
+  background-image: var(--glass-sheen);
   color: #fff;
-  transition: border-color 200ms ease, background-color 200ms ease;
+  box-shadow: var(--glass-shadow);
+  transition: border-color 200ms ease, box-shadow 200ms ease,
+    background-color 200ms ease;
 }
 
 /* The demo takes whatever is left of the row; the repo keeps its 200px so
@@ -439,8 +464,9 @@
 
 .info-demo:hover,
 .info-repo:hover {
-  border-color: rgba(160, 235, 255, 0.6);
-  background-color: rgba(8, 12, 24, 0.96);
+  border-color: var(--glass-edge-bright);
+  background-color: var(--glass-solid-hover);
+  box-shadow: var(--glass-shadow-hover);
 }
 
 .info-demo:focus-visible,
@@ -570,6 +596,27 @@
   --info-ink: #061a33;
 }
 
+/* White glass needs its own shadow: the dark recipe drops a navy shadow
+   heavy enough to read as a hole under a lit card. */
+[data-theme="light"] #proyectos-info .info-block,
+[data-theme="light"] #proyectos-info .info-demo,
+[data-theme="light"] #proyectos-info .info-repo {
+  box-shadow:
+    inset 0 0 0 1px rgba(6, 26, 51, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 18px 40px rgba(6, 26, 51, 0.16);
+}
+
+[data-theme="light"] #proyectos-info .info-block:hover,
+[data-theme="light"] #proyectos-info .info-block:focus-within,
+[data-theme="light"] #proyectos-info .info-demo:hover,
+[data-theme="light"] #proyectos-info .info-repo:hover {
+  box-shadow:
+    inset 0 0 0 1px rgba(6, 26, 51, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 18px 44px rgba(6, 26, 51, 0.24);
+}
+
 [data-theme="light"] #proyectos-info .info-block {
   border-color: rgba(6, 26, 51, 0.3);
 }
@@ -598,6 +645,7 @@
   color: #061a33;
   background: rgba(255, 255, 255, 0.62);
   border-color: rgba(6, 26, 51, 0.26);
+  box-shadow: 0 8px 22px rgba(6, 26, 51, 0.12);
 }
 
 [data-theme="light"] #proyectos-info[data-project] .chip:hover {
