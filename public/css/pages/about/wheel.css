@@ -2,7 +2,14 @@
    three visible slots; farther items stay hidden at ±3. Only the center
    one is selectable. */
 #wheel {
-  --wheel-slot: clamp(42px, 9vw, 62px);
+  /* One type size drives the chips AND the pitch between them. The chip box
+     is 1.82em + 4px tall (line-height 1, 0.82em of padding, two 2px
+     borders), so a slot measured in vw (62px max) matched the box exactly
+     once the label font hit its 32px cap: on a 1920px screen the chips
+     touched and their glows merged. Deriving the slot from the box plus a
+     0.58em gap keeps the same breathing room at every width. */
+  font-size: clamp(19px, 2vw, 32px);
+  --wheel-slot: calc(2.4em + 4px);
   height: calc(var(--wheel-slot) * 3);
   outline: none;
   user-select: none;
@@ -15,7 +22,9 @@
   top: 50%;
   display: block;
   font-family: var(--font-heading);
-  font-size: clamp(19px, 2vw, 32px);
+  /* Inherited from #wheel: the same number sizes the chip and the slot
+     pitch, so the two can never drift apart. */
+  font-size: inherit;
   line-height: 1;
   color: #fff;
   text-align: center;

@@ -281,28 +281,36 @@ export function createOptionPanel() {
   // panel's left edge stops before the wheel's visible bounds (GAP_PANEL) —
   // the two never touch. Measured from the wheel's REST position (applied
   // pan subtracted) so re-measuring while already panned (resize) stays
-  // correct; the union includes every slot so stepping the wheel while
-  // expanded cannot make a wider chip collide.
+  // correct, and from the WIDEST label at full scale so stepping the wheel
+  // while expanded cannot walk a longer chip off the left edge or under the
+  // panel.
   function measurePan() {
     const hud = document.querySelector('.corner-hud');
     const wrap = document.querySelector('.wheel-wrap');
     if (!hud || !wrap) return;
 
+    const rootStyle = document.documentElement.style;
+    const applied = parseFloat(rootStyle.getPropertyValue('--wheel-pan')) || 0;
+
+    // Every item is centred on the same axis, but only the selected one is
+    // drawn at full size (--sc). Dividing each rect by its own slot scale
+    // recovers the chip's real width, so the union below is "the widest
+    // label the wheel can select", not just the ones parked at slot 0 now.
     const parts = wrap.querySelectorAll('.wheel-hint, .wheel-item');
-    let min = Infinity;
-    let max = -Infinity;
+    let widest = 0;
     parts.forEach((el) => {
       const rect = el.getBoundingClientRect();
       if (!rect.width) return;
-      min = Math.min(min, rect.left);
-      max = Math.max(max, rect.right);
+      const scale =
+        parseFloat(getComputedStyle(el).getPropertyValue('--sc')) || 1;
+      widest = Math.max(widest, rect.width / scale);
     });
-    if (!isFinite(min)) return;
+    if (!widest) return;
 
-    const rootStyle = document.documentElement.style;
-    const applied = parseFloat(rootStyle.getPropertyValue('--wheel-pan')) || 0;
-    const restLeft = min - applied;
-    const restWidth = max - min;
+    const wrapRect = wrap.getBoundingClientRect();
+    const restCenter = wrapRect.left + wrapRect.width / 2 - applied;
+    const restLeft = restCenter - widest / 2;
+    const restWidth = widest;
 
     const WHEEL_LEFT = 24;
     const GAP_PANEL = 40;

@@ -103,6 +103,14 @@ html.is-deeplink #face-veil {
     min-height: 0;
     display: flex;
     flex-direction: column;
+    /* The door artwork's bottom beam starts at ~88% of the panel height (the
+       background is height-driven `cover`, so that fraction is the same at
+       every size). This reserve keeps every centred element above it: the
+       auto margins below can only share the room left over after it, so the
+       toggle lands clear of the beam instead of on top of it — and on a short
+       viewport, where there is no slack at all, the block simply starts at
+       the top. */
+    padding-bottom: 12vh;
   }
 
   /* The body is a flex column so the reading area can grow — the toggle
@@ -111,10 +119,25 @@ html.is-deeplink #face-veil {
     align-self: flex-start;
   }
 
+  /* VERTICAL BALANCE. The body spans the panel's whole inner height, and on a
+     1080p screen at 100% scale the fixed block left ~360px of dead panel
+     below the toggle — the content read as "stuck to the top". The block
+     (title + glass + toggle, or title + contact links) is now centred by an
+     auto margin above and below it. Unlike justify-content: center, auto
+     margins collapse to zero when there is no free space, so a short
+     viewport scrolls from the title instead of clipping it above the fold. */
+  #option-panel.is-open #option-panel-title {
+    margin-top: auto;
+  }
+
+  #option-panel.is-open #option-panel-expand,
+  #option-panel.is-open #option-panel-actions {
+    margin-bottom: auto;
+  }
+
   /* The reading pane keeps the base-rule height in every section and in both
-     states, which is what pins the toggle to one spot: a short section leaves
-     air inside the glass and a long one scrolls inside it, but the glass never
-     changes size, so "Leer más" never moves. */
+     states, which is what keeps title and glass together as one block; the
+     block itself is centred by the auto margins (title above, toggle below). */
   #option-panel.is-open #option-panel-text {
     flex: 0 1 auto;
     min-height: 0;
