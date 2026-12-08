@@ -14,6 +14,14 @@
      all flip together. */
   --info-card-bg: var(--glass-solid);
   padding: 96px var(--info-gutter) 140px;
+  /* At least one viewport tall, mirroring the carousel: on wide, short
+     viewports (100% scale on a 1080p monitor) the copy is shorter than the
+     screen, and without this the page can never scroll far enough to put the
+     section flush at the top — a strip of the carousel would stay visible
+     above it. With the floor in place max scroll equals this section's
+     offset, so the snap lands with the details filling the screen. */
+  min-height: 100vh;
+  min-height: 100dvh;
   background: var(--info-bg);
   color: var(--info-ink);
 }
@@ -105,8 +113,22 @@
 #proyectos-info .info-chips {
   display: flex;
   flex-wrap: wrap;
+  /* Distribute the fixed-size chips across the section's full content box:
+     the first chip lands flush with the left edge of the cards below and the
+     last one with the right edge, with equal gaps in between. Numeric size of
+     the chips never changes — only their horizontal position. */
+  justify-content: space-between;
   gap: 12px;
   margin-bottom: 40px;
+}
+
+/* A wrapped row cannot span "symmetrically": spreading the leftover space
+   per line would leave the last, shorter line stranded. On narrow screens the
+   chips keep the plain left-to-right cluster. */
+@media (max-width: 767px) {
+  #proyectos-info .info-chips {
+    justify-content: flex-start;
+  }
 }
 
 .chip {
@@ -361,7 +383,10 @@
 
 /* Demo + repository tiles under the copy. The demo shows a still of the hero
    clip and opens it in the dialog below; the repo tile is the GitHub mark.
-   Both use the card's dark glass so they sit with the disclosures. */
+   Both use the card's dark glass so they sit with the disclosures. The row
+   splits the section's content box in two equal halves with the 16px gap
+   between them, and both cards share the 16:9 frame so the pair reads as one
+   row instead of a small tile floating next to a square. */
 .info-actions {
   display: flex;
   flex-wrap: nowrap;
@@ -384,12 +409,16 @@
     background-color 200ms ease;
 }
 
-/* The demo takes whatever is left of the row; the repo keeps its 200px so
-   its label never has to be clipped. */
+/* Equal halves: flex-basis 0 hands each tile the same share of the row, so
+   the pair spans the cards' content box exactly (two halves + the gap) and
+   never grows past it. */
 .info-demo {
-  flex: 1 1 240px;
-  max-width: 356px;
-  aspect-ratio: 16 / 9;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+  /* Half the previous row height: a 16:9 still was 314px tall at 1440px;
+     32:9 keeps the width and cuts the height in half. */
+  aspect-ratio: 32 / 9;
   cursor: pointer;
 }
 
@@ -440,8 +469,10 @@
 }
 
 .info-repo {
-  flex: 0 0 200px;
-  aspect-ratio: 1 / 1;
+  flex: 1 1 0;
+  min-width: 0;
+  /* Same 32:9 frame as the demo so the pair stays one row of equal height. */
+  aspect-ratio: 32 / 9;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -548,6 +579,9 @@
     flex: none;
     width: 100%;
     max-width: none;
+    /* Outside the two-tile row the still keeps the 16:9 frame: at phone
+       width a 32:9 strip would leave no room for the play button. */
+    aspect-ratio: 16 / 9;
   }
 
   .info-repo {
