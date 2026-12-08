@@ -8,6 +8,8 @@ import { getLang, t } from '/js/lib/i18n.js';
 /** Stroke icons for the detail headings. currentColor keeps them on the
     card's white label without an extra palette token. */
 const BLOCK_ICONS = {
+  feature:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.4"/><path d="M12 18.6V21"/><path d="M3 12h2.4"/><path d="M18.6 12H21"/></svg>',
   idea: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.4.3.7.8.8 1.4l.1.7h5.2l.1-.7c.1-.6.4-1.1.8-1.4A6 6 0 0 0 12 3Z"/></svg>',
   problems:
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.9 19.8h18.2L12 4Z"/><path d="M12 10v4"/><path d="M12 17.1v.1"/></svg>'
@@ -102,6 +104,7 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
   function localized(project) {
     const en = getLang() === 'en' && project.en;
     return {
+      feature: en ? project.en.feature : project.feature,
       idea: en ? project.en.idea : project.idea,
       problems: en ? project.en.problems : project.problems
     };
@@ -176,8 +179,9 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
   function renderInfo(project) {
     const copy = localized(project);
     infoContent.innerHTML =
-      blockMarkup(project, 'idea', t('ideaHeading'), copy.idea) +
+      blockMarkup(project, 'feature', t('featureHeading'), copy.feature) +
       blockMarkup(project, 'problems', t('problemsHeading'), copy.problems) +
+      blockMarkup(project, 'idea', t('ideaHeading'), copy.idea) +
       actionsMarkup(project);
   }
 
