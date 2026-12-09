@@ -598,9 +598,9 @@ html.is-deeplink #face-veil {
    Badge grids (Logros + Experiencia) and the badge dialog.
 
    Both sections render medallion badges in a grid; clicking a badge opens
-   one shared dialog. Achievements: six badges, title hidden at rest and
-   revealed on hover/focus by the medal sliding up like a hatch. Experience:
-   the same plaques grouped under employer tabs, title always visible.
+   one shared dialog. Every badge hides its title at rest and reveals it
+   on hover/focus by the medal sliding up like a hatch. Achievements page
+   three at a time with side arrows; Experience groups them under tabs.
    --------------------------------------------------------------------------- */
 /* The grids need the pane's full width, not a reading measure. */
 #option-panel.is-expanded #option-panel-text.is-badges {
@@ -616,6 +616,45 @@ html.is-deeplink #face-veil {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Logros pager: three cards on screen inside a clipped stage; the track
+   holds all six in one row at double width and the arrows translate it by
+   one page, so paging reads as one continuous strip sliding sideways.
+   Track width = 2 stage widths + one column gap (6 cards + 5 gaps =
+   2 × (3 cards + 2 gaps) + 1 gap); the page-2 offset is half the track
+   plus half a gap. */
+#option-panel-text .badge-pager {
+  --badge-gap-x: clamp(8px, 1.2vw, 16px);
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1vw, 16px);
+  height: 100%;
+}
+
+#option-panel-text .badge-pager-stage {
+  flex: 1 1 auto;
+  min-width: 0;
+  align-self: stretch;
+  overflow: hidden;
+}
+
+#option-panel-text .badge-pager-track {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: var(--badge-gap-x);
+  width: calc(200% + var(--badge-gap-x));
+  transform: translateX(0);
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+
+#option-panel-text .badge-pager-track[data-page="1"] {
+  transform: translateX(calc(-50% - var(--badge-gap-x) / 2));
+}
+
+#option-panel-text .badge-pager-arrow {
+  flex: 0 0 auto;
 }
 
 #option-panel-text .copy-badge-grid > .copy-card {
@@ -675,7 +714,7 @@ html.is-deeplink #face-veil {
   position: relative;
   display: grid;
   place-items: center;
-  width: clamp(52px, 9vh, 110px);
+  width: min(clamp(96px, 24vh, 190px), 62%);
   aspect-ratio: 1;
   border-radius: 50%;
   border: 2px solid rgba(150, 235, 255, 0.72);
@@ -725,13 +764,14 @@ html.is-deeplink #face-veil {
     inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
-/* Achievement hatch: the slide layer covers the plaque at rest (medal
-   centred, no title). On hover/focus the medal sweeps up and out — the
-   front's overflow clips it — while the dark panel slides up from below
-   on the same timing. The title layer never moves: it stays fixed in the
-   centre and is uncovered bottom-to-top by a clip-path that tracks the
-   panel's top edge exactly (same duration and easing), so the white text
-   is only ever visible over the dark panel rising behind it. */
+/* Achievement hatch (shared by every badge): the slide layer covers the
+   plaque at rest (medal centred, no title). On hover/focus the medal
+   sweeps up and out — the front's overflow clips it — while the dark
+   panel slides up from below on the same timing. The title layer never
+   moves: it stays fixed in the centre and is uncovered bottom-to-top by
+   a clip-path that tracks the panel's top edge exactly (same duration
+   and easing), so the white text is only ever visible over the dark
+   panel rising behind it. */
 #option-panel-text .badge-slide {
   position: absolute;
   inset: 0;
@@ -948,7 +988,7 @@ html.is-deeplink #face-veil {
   }
 
   #option-panel-text .copy-badge-medal {
-    width: clamp(44px, 9vh, 76px);
+    width: clamp(56px, 13vh, 92px);
   }
 
   #option-panel-text .copy-badge-title {
@@ -1473,7 +1513,8 @@ html.is-deeplink #face-veil {
 @media (prefers-reduced-motion: reduce) {
   #option-panel-text .badge-slide,
   #option-panel-text .badge-reveal,
-  #option-panel-text .badge-reveal-title {
+  #option-panel-text .badge-reveal-title,
+  #option-panel-text .badge-pager-track {
     transition: none;
   }
 }

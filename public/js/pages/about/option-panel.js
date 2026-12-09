@@ -704,7 +704,7 @@ export function createOptionPanel() {
   // content lives in the badge dialog; the badge itself stays a compact
   // emblem. Everything is built with DOM APIs — never HTML parsing — so the
   // panel keeps its no-innerHTML rule.
-  const LOGRO_ICON_COLOR = '#ffcc00';
+  const BADGE_ICON_COLOR = '#ffcc00';
   const badgeItems = new WeakMap();
 
   function renderCopy(content) {
@@ -817,16 +817,58 @@ export function createOptionPanel() {
     closeBadgeModal();
   }
 
-  // Achievements: all six badges on screen at once, three per row. Each badge
-  // is a button that opens the badge dialog.
+  // Achievements: three badges on screen at a time inside a sliding track —
+  // the side arrows translate the whole row, so paging feels like one
+  // continuous strip instead of swapping pages. Each badge is a button
+  // that opens the badge dialog.
   function buildBadgeGrid(items) {
+    const pager = document.createElement('div');
+    pager.className = 'badge-pager';
+
+    const stage = document.createElement('div');
+    stage.className = 'badge-pager-stage';
+
     const grid = document.createElement('ul');
-    grid.className = 'copy-badge-grid';
+    grid.className = 'copy-badge-grid badge-pager-track';
     grid.setAttribute('aria-label', t('achievements'));
     items.forEach((item, index) =>
       grid.appendChild(buildBadgeCard(item, index, items))
     );
-    return grid;
+
+    const prev = buildBadgeArrow('prev');
+    const next = buildBadgeArrow('next');
+    prev.classList.add('badge-pager-arrow');
+    next.classList.add('badge-pager-arrow');
+
+    const perPage = 3;
+    const pages = Math.ceil(items.length / perPage);
+    let page = 0;
+
+    function paint() {
+      grid.dataset.page = String(page);
+      [...grid.children].forEach((card, index) => {
+        const inPage = Math.floor(index / perPage) === page;
+        card.tabIndex = inPage ? 0 : -1;
+        if (inPage) card.removeAttribute('aria-hidden');
+        else card.setAttribute('aria-hidden', 'true');
+      });
+      prev.setAttribute('aria-disabled', String(page === 0));
+      next.setAttribute('aria-disabled', String(page === pages - 1));
+    }
+
+    prev.addEventListener('click', () => {
+      page = Math.max(0, page - 1);
+      paint();
+    });
+    next.addEventListener('click', () => {
+      page = Math.min(pages - 1, page + 1);
+      paint();
+    });
+
+    stage.appendChild(grid);
+    pager.append(prev, stage, next);
+    paint();
+    return pager;
   }
 
   // Badge: a round HUD emblem. Clicking it opens the dialog — the badge
@@ -835,7 +877,7 @@ export function createOptionPanel() {
   // the dialog to show one text column instead of the achievement's
   // action/impact pair.
   //
-  // Achievements hide the title at rest: the medal slides up on hover/focus
+  // Every badge hides its title at rest: the medal slides up on hover/focus
   // like a hatch while a dark panel slides up from below, uncovering the
   // title fixed in the centre.
   function buildBadgeCard(item, index, items, job) {
@@ -851,39 +893,28 @@ export function createOptionPanel() {
     scene.className = 'copy-card-scene';
 
     const front = document.createElement('div');
-    front.className =
-      'copy-card-face copy-card-front copy-badge-front' +
-      (job ? '' : ' copy-badge-front--slide');
+    front.className = 'copy-card-face copy-card-front copy-badge-front';
     const medal = document.createElement('span');
     medal.className = 'copy-badge-medal';
-    medal.appendChild(
-      buildCardIcon(item.icon, job ? undefined : LOGRO_ICON_COLOR)
-    );
+    medal.appendChild(buildCardIcon(item.icon, BADGE_ICON_COLOR));
 
-    if (job) {
-      const title = document.createElement('span');
-      title.className = 'copy-badge-title';
-      title.textContent = item.title;
-      front.append(medal, title);
-    } else {
-      // Slide layer (the medal) sweeps up and out on hover/focus. Under it,
-      // the dark reveal panel slides up from below while the title stays
-      // fixed in the centre, uncovered bottom-to-top by the rising panel.
-      const slide = document.createElement('div');
-      slide.className = 'badge-slide';
-      slide.appendChild(medal);
-      const reveal = document.createElement('div');
-      reveal.className = 'badge-reveal';
-      reveal.setAttribute('aria-hidden', 'true');
-      const revealTitleLayer = document.createElement('div');
-      revealTitleLayer.className = 'badge-reveal-title';
-      revealTitleLayer.setAttribute('aria-hidden', 'true');
-      const revealTitle = document.createElement('span');
-      revealTitle.className = 'copy-badge-title';
-      revealTitle.textContent = item.title;
-      revealTitleLayer.appendChild(revealTitle);
-      front.append(slide, reveal, revealTitleLayer);
-    }
+    // Slide layer (the medal) sweeps up and out on hover/focus. Under it,
+    // the dark reveal panel slides up from below while the title stays
+    // fixed in the centre, uncovered bottom-to-top by the rising panel.
+    const slide = document.createElement('div');
+    slide.className = 'badge-slide';
+    slide.appendChild(medal);
+    const reveal = document.createElement('div');
+    reveal.className = 'badge-reveal';
+    reveal.setAttribute('aria-hidden', 'true');
+    const revealTitleLayer = document.createElement('div');
+    revealTitleLayer.className = 'badge-reveal-title';
+    revealTitleLayer.setAttribute('aria-hidden', 'true');
+    const revealTitle = document.createElement('span');
+    revealTitle.className = 'copy-badge-title';
+    revealTitle.textContent = item.title;
+    revealTitleLayer.appendChild(revealTitle);
+    front.append(slide, reveal, revealTitleLayer);
 
     scene.appendChild(front);
     card.appendChild(scene);
@@ -1052,9 +1083,7 @@ export function createOptionPanel() {
         t('badgeCounter') + ' ' + (index + 1) + ' / ' + items.length;
     }
     badgeModalTitle.textContent = item.title;
-    badgeModalMedal.replaceChildren(
-      buildCardIcon(item.icon, isExperience ? undefined : LOGRO_ICON_COLOR)
-    );
+    badgeModalMedal.replaceChildren(buildCardIcon(item.icon, BADGE_ICON_COLOR));
     if (isExperience) {
       badgeModalGrid.replaceChildren(
         buildModalFigure(item.icon),
