@@ -160,8 +160,44 @@ const PANEL_COPY = {
       color: '#facc15',
       text:
         'El stack que uso a diario: Playwright y Selenium para automatización, Postman y consola para APIs, Git con CI para integrar cambios, y Jira para seguir el trabajo de cerca. Evalúo herramientas nuevas con ojo crítico y descarto las que no suman valor real al equipo.',
-      textFull:
-        'El stack que uso a diario: Playwright y Selenium para automatización, Postman y consola para APIs, Git con CI para integrar cambios, y Jira para seguir el trabajo de cerca. Evalúo herramientas nuevas con ojo crítico y descarto las que no suman valor real al equipo. Prefiero pocas herramientas dominadas a muchas a medias: Playwright sostiene la suite de regresión, Postman permite explorar una API antes de escribir un solo test, el CI con ramas cortas avisa en minutos si algo se rompió, y Jira hace visible el estado del trabajo sin preguntar. Cuando aparece una herramienta nueva que promete, la pruebo en un caso real antes de adoptarla.'
+      textFull: {
+        type: 'skills',
+        groups: [
+          {
+            tab: 'IA agéntica',
+            items: [
+              { title: 'Context Engineering', icon: 'context' },
+              { title: 'Harness Engineering', icon: 'harness' },
+              { title: 'Orquestación de agentes de IA', icon: 'orchestration' }
+            ]
+          },
+          {
+            tab: 'QA funcional',
+            items: [
+              { title: 'Integración', icon: 'integration' },
+              { title: 'E2E', icon: 'e2e' },
+              { title: 'Gestión y reportes', icon: 'report' },
+              { title: 'CI', icon: 'cycle' }
+            ]
+          },
+          {
+            tab: 'Técnicas y Estrategias',
+            items: [
+              { title: 'Estrategias de ejecución', icon: 'strategy' },
+              { title: 'Técnicas de diseño de pruebas', icon: 'design' }
+            ]
+          },
+          {
+            tab: 'Enfoques y Metodologías',
+            items: [
+              { title: 'Shift-Left / Right', icon: 'shift' },
+              { title: 'BDD', icon: 'bdd' },
+              { title: 'Risk Based', icon: 'risk' },
+              { title: 'Scrum', icon: 'scrum' }
+            ]
+          }
+        ]
+      }
     },
     '#proyectos': {
       title: 'Proyectos',
@@ -332,8 +368,44 @@ const PANEL_COPY = {
       color: '#facc15',
       text:
         'The stack I use daily: Playwright and Selenium for automation, Postman and the console for APIs, Git with CI to integrate changes, and Jira to track work closely. I evaluate new tools with a critical eye and discard the ones that do not bring real value to the team.',
-      textFull:
-        'The stack I use daily: Playwright and Selenium for automation, Postman and the console for APIs, Git with CI to integrate changes, and Jira to track work closely. I evaluate new tools with a critical eye and discard the ones that do not bring real value to the team. I prefer a few tools I master over many I only half-know: Playwright backs the regression suite, Postman lets me explore an API before writing a single test, short-lived branches with CI flag breakage in minutes, and Jira makes the state of work visible without asking. When a promising new tool shows up, I try it on a real case before adopting it.'
+      textFull: {
+        type: 'skills',
+        groups: [
+          {
+            tab: 'Agentic AI',
+            items: [
+              { title: 'Context Engineering', icon: 'context' },
+              { title: 'Harness Engineering', icon: 'harness' },
+              { title: 'AI agent orchestration', icon: 'orchestration' }
+            ]
+          },
+          {
+            tab: 'Functional QA',
+            items: [
+              { title: 'Integration', icon: 'integration' },
+              { title: 'E2E', icon: 'e2e' },
+              { title: 'Management & reporting', icon: 'report' },
+              { title: 'CI', icon: 'cycle' }
+            ]
+          },
+          {
+            tab: 'Techniques & Strategies',
+            items: [
+              { title: 'Execution strategies', icon: 'strategy' },
+              { title: 'Test design techniques', icon: 'design' }
+            ]
+          },
+          {
+            tab: 'Approaches & Methodologies',
+            items: [
+              { title: 'Shift-Left / Right', icon: 'shift' },
+              { title: 'BDD', icon: 'bdd' },
+              { title: 'Risk Based', icon: 'risk' },
+              { title: 'Scrum', icon: 'scrum' }
+            ]
+          }
+        ]
+      }
     },
     '#proyectos': {
       title: 'Projects',
@@ -458,6 +530,72 @@ const CARD_ICONS = {
     ['circle', { cx: '18', cy: '14', r: '3.5' }],
     ['circle', { cx: '31', cy: '24', r: '3.5' }],
     ['circle', { cx: '23', cy: '34', r: '3.5' }]
+  ],
+  // Skills (Habilidades): one emblem per card.
+  context: [
+    ['path', { d: 'M15 7H7v8M33 7h8v8M15 33v8H7M33 41h8v-8' }],
+    ['circle', { cx: '24', cy: '24', r: '6' }],
+    ['circle', { cx: '24', cy: '24', r: '1.8' }]
+  ],
+  orchestration: [
+    ['rect', { x: '5', y: '18', width: '11', height: '12', rx: '2' }],
+    ['rect', { x: '19', y: '18', width: '11', height: '12', rx: '2' }],
+    ['rect', { x: '33', y: '18', width: '11', height: '12', rx: '2' }],
+    ['path', { d: 'M16 24h3M30 24h3' }],
+    ['path', { d: 'M17.5 22.5 19 24l-1.5 1.5M28.5 22.5 30 24l-1.5 1.5' }]
+  ],
+  integration: [
+    ['rect', { x: '5', y: '14', width: '15', height: '20', rx: '2' }],
+    ['rect', { x: '28', y: '14', width: '15', height: '20', rx: '2' }],
+    ['path', { d: 'M20 24h8' }],
+    ['path', { d: 'M10 21h5M33 27h5' }]
+  ],
+  e2e: [
+    ['rect', { x: '6', y: '8', width: '36', height: '32', rx: '3' }],
+    ['path', { d: 'M6 16h36' }],
+    ['path', { d: 'M11 28h6l3-6 4 10 3-6h4' }],
+    ['circle', { cx: '11', cy: '12', r: '1.4' }],
+    ['circle', { cx: '17', cy: '12', r: '1.4' }]
+  ],
+  report: [
+    ['path', { d: 'M10 6v34h30' }],
+    ['path', { d: 'M16 34v-8M24 34V18M32 34V24' }],
+    ['path', { d: 'M14 14l8-4 6 3 8-5' }]
+  ],
+  strategy: [
+    ['circle', { cx: '24', cy: '24', r: '15' }],
+    ['circle', { cx: '24', cy: '24', r: '8' }],
+    ['circle', { cx: '24', cy: '24', r: '1.8' }]
+  ],
+  design: [
+    ['path', { d: 'M21 6h6' }],
+    ['path', { d: 'M22 6v12L12 36a3 3 0 0 0 3 4h18a3 3 0 0 0 3-4L26 18V6' }],
+    ['path', { d: 'M17 30h14' }],
+    ['circle', { cx: '21', cy: '34', r: '1.4' }],
+    ['circle', { cx: '27', cy: '33', r: '1.1' }]
+  ],
+  shift: [
+    ['path', { d: 'M38 17H14' }],
+    ['path', { d: 'M19 11l-6 6 6 6' }],
+    ['path', { d: 'M10 31h24' }],
+    ['path', { d: 'M29 25l6 6-6 6' }]
+  ],
+  bdd: [
+    ['rect', { x: '8', y: '9', width: '32', height: '21', rx: '5' }],
+    ['path', { d: 'M17 30l-3 8 11-8' }],
+    ['path', { d: 'M15 17h18M15 23h12' }]
+  ],
+  risk: [
+    ['path', { d: 'M24 8L42 38H6z' }],
+    ['path', { d: 'M24 20v8' }],
+    ['circle', { cx: '24', cy: '33', r: '1.8' }]
+  ],
+  scrum: [
+    ['rect', { x: '8', y: '8', width: '32', height: '32', rx: '3' }],
+    ['path', { d: 'M18.6 8v32M29.3 8v32' }],
+    ['rect', { x: '11.5', y: '13', width: '4', height: '6', rx: '1' }],
+    ['rect', { x: '22', y: '13', width: '4', height: '6', rx: '1' }],
+    ['rect', { x: '32.8', y: '13', width: '4', height: '6', rx: '1' }]
   ]
 };
 
@@ -621,6 +759,101 @@ const BADGE_FIGURES = {
     ['path', { d: 'M94 25l11 9-11 9', class: 'fig-line' }],
     ['circle', { cx: '100', cy: '100', r: '27', class: 'fig-soft' }],
     ['path', { d: 'M88 100l8 9 16-18', class: 'fig-accent' }]
+  ],
+  // Skills (Habilidades): one drawing per card, for the dialog.
+  context: [
+    ['circle', { cx: '100', cy: '100', r: '78', class: 'fig-halo' }],
+    ['path', { d: 'M62 48H36v26M138 48h26v26M62 152H36v-26M138 152h26v-26', class: 'fig-line' }],
+    ['circle', { cx: '100', cy: '100', r: '30', class: 'fig-line' }],
+    ['circle', { cx: '100', cy: '100', r: '17', class: 'fig-soft' }],
+    ['circle', { cx: '100', cy: '100', r: '5', class: 'fig-accent-dot' }]
+  ],
+  orchestration: [
+    ['circle', { cx: '100', cy: '100', r: '78', class: 'fig-halo' }],
+    ['rect', { x: '28', y: '74', width: '44', height: '52', rx: '9', class: 'fig-line' }],
+    ['rect', { x: '78', y: '74', width: '44', height: '52', rx: '9', class: 'fig-line' }],
+    ['rect', { x: '128', y: '74', width: '44', height: '52', rx: '9', class: 'fig-accent' }],
+    ['path', { d: 'M50 88h20M50 100h20M50 112h13', class: 'fig-soft' }],
+    ['path', { d: 'M100 88h20M100 100h20M100 112h13', class: 'fig-soft' }],
+    ['path', { d: 'M150 88h12M150 100h12', class: 'fig-soft' }],
+    ['path', { d: 'M68 100h10M118 100h10', class: 'fig-accent' }],
+    ['path', { d: 'M74 94l4 6-4 6M124 94l4 6-4 6', class: 'fig-accent' }]
+  ],
+  integration: [
+    ['circle', { cx: '100', cy: '100', r: '78', class: 'fig-halo' }],
+    ['rect', { x: '36', y: '58', width: '56', height: '84', rx: '10', class: 'fig-line' }],
+    ['rect', { x: '108', y: '58', width: '56', height: '84', rx: '10', class: 'fig-line' }],
+    ['path', { d: 'M52 82h24M52 100h24M52 118h16', class: 'fig-soft' }],
+    ['path', { d: 'M124 82h24M124 100h24M124 118h16', class: 'fig-soft' }],
+    ['path', { d: 'M92 92h16M104 88l4 4-4 4', class: 'fig-accent' }],
+    ['circle', { cx: '100', cy: '118', r: '6', class: 'fig-accent' }]
+  ],
+  e2e: [
+    ['rect', { x: '32', y: '42', width: '136', height: '116', rx: '12', class: 'fig-line' }],
+    ['path', { d: 'M32 70h136', class: 'fig-soft' }],
+    ['circle', { cx: '48', cy: '56', r: '3.5', class: 'fig-dot' }],
+    ['circle', { cx: '62', cy: '56', r: '3.5', class: 'fig-soft' }],
+    ['circle', { cx: '76', cy: '56', r: '3.5', class: 'fig-soft' }],
+    ['path', { d: 'M52 118h18l10-18 12 34 10-20h20', class: 'fig-line' }],
+    ['circle', { cx: '52', cy: '118', r: '5', class: 'fig-dot' }],
+    ['path', { d: 'M152 108l6 7 12-14', class: 'fig-accent' }]
+  ],
+  report: [
+    ['circle', { cx: '100', cy: '100', r: '78', class: 'fig-halo' }],
+    ['path', { d: 'M48 44v112h108', class: 'fig-line' }],
+    ['rect', { x: '66', y: '112', width: '16', height: '44', rx: '3', class: 'fig-fill' }],
+    ['rect', { x: '94', y: '92', width: '16', height: '64', rx: '3', class: 'fig-fill' }],
+    ['rect', { x: '122', y: '72', width: '16', height: '84', rx: '3', class: 'fig-accent' }],
+    ['path', { d: 'M62 66l22-10 18 8 24-14', class: 'fig-line' }],
+    ['path', { d: 'M118 52h10v10', class: 'fig-accent' }]
+  ],
+  strategy: [
+    ['circle', { cx: '96', cy: '104', r: '62', class: 'fig-line' }],
+    ['circle', { cx: '96', cy: '104', r: '40', class: 'fig-soft' }],
+    ['circle', { cx: '96', cy: '104', r: '19', class: 'fig-line' }],
+    ['circle', { cx: '96', cy: '104', r: '5', class: 'fig-accent-dot' }],
+    ['path', { d: 'M96 104L150 50', class: 'fig-accent' }],
+    ['path', { d: 'M136 46l14 4-4 14', class: 'fig-accent' }],
+    ['circle', { cx: '96', cy: '104', r: '76', class: 'fig-halo' }]
+  ],
+  design: [
+    ['circle', { cx: '100', cy: '100', r: '78', class: 'fig-halo' }],
+    ['path', { d: 'M84 34h32', class: 'fig-line' }],
+    ['path', { d: 'M90 34v44L54 144a10 10 0 0 0 9 15h74a10 10 0 0 0 9-15L110 78V34', class: 'fig-line' }],
+    ['path', { d: 'M68 118h64', class: 'fig-soft' }],
+    ['circle', { cx: '88', cy: '136', r: '5', class: 'fig-accent-dot' }],
+    ['circle', { cx: '108', cy: '130', r: '3.5', class: 'fig-accent-dot' }],
+    ['circle', { cx: '98', cy: '146', r: '3', class: 'fig-dot' }]
+  ],
+  shift: [
+    ['circle', { cx: '100', cy: '100', r: '78', class: 'fig-halo' }],
+    ['path', { d: 'M160 76H56', class: 'fig-line' }],
+    ['path', { d: 'M76 56L52 76l24 20', class: 'fig-line' }],
+    ['path', { d: 'M40 124h104', class: 'fig-accent' }],
+    ['path', { d: 'M124 104l24 20-24 20', class: 'fig-accent' }]
+  ],
+  bdd: [
+    ['circle', { cx: '100', cy: '100', r: '78', class: 'fig-halo' }],
+    ['rect', { x: '36', y: '52', width: '128', height: '84', rx: '22', class: 'fig-line' }],
+    ['path', { d: 'M66 136l-10 28 36-28', class: 'fig-line' }],
+    ['path', { d: 'M60 82h80M60 102h56', class: 'fig-soft' }],
+    ['path', { d: 'M138 102l6 7 12-14', class: 'fig-accent' }]
+  ],
+  risk: [
+    ['circle', { cx: '100', cy: '100', r: '78', class: 'fig-halo' }],
+    ['path', { d: 'M100 48L156 146H44z', class: 'fig-line' }],
+    ['path', { d: 'M100 90v28', class: 'fig-accent' }],
+    ['circle', { cx: '100', cy: '132', r: '4.5', class: 'fig-accent-dot' }]
+  ],
+  scrum: [
+    ['rect', { x: '36', y: '40', width: '128', height: '120', rx: '12', class: 'fig-line' }],
+    ['path', { d: 'M79 40v120M121 40v120', class: 'fig-soft' }],
+    ['rect', { x: '47', y: '56', width: '21', height: '26', rx: '4', class: 'fig-fill' }],
+    ['rect', { x: '47', y: '92', width: '21', height: '26', rx: '4', class: 'fig-soft' }],
+    ['rect', { x: '90', y: '56', width: '21', height: '26', rx: '4', class: 'fig-soft' }],
+    ['rect', { x: '132', y: '56', width: '21', height: '26', rx: '4', class: 'fig-accent' }],
+    ['path', { d: 'M137 66l3 3 6-6', class: 'fig-accent' }],
+    ['path', { d: 'M48 52h110', class: 'fig-soft' }]
   ]
 };
 
@@ -747,9 +980,10 @@ export function createOptionPanel() {
     const isExperience = type === 'experience';
     const isSingleBadge = type === 'badge';
     const isLinks = type === 'links';
+    const isSkills = type === 'skills';
     text.classList.toggle(
       'is-badges',
-      isBadges || isExperience || isSingleBadge || isLinks
+      isBadges || isExperience || isSingleBadge || isLinks || isSkills
     );
     text.classList.toggle('is-experience', isExperience);
     text.classList.remove('is-structured');
@@ -762,9 +996,11 @@ export function createOptionPanel() {
       ? buildSingleBadge(content.item)
       : isLinks
         ? buildLinkGrid(content.items)
-        : isExperience
-          ? buildExperience(content.jobs)
-          : buildBadgeGrid(content.items);
+        : isSkills
+          ? buildSkills(content.groups)
+          : isExperience
+            ? buildExperience(content.jobs)
+            : buildBadgeGrid(content.items);
     text.scrollTop = 0;
     text.replaceChildren(root);
   }
@@ -854,6 +1090,160 @@ export function createOptionPanel() {
       ...job.items.map((item, i) => buildBadgeCard(item, i, job.items, job))
     );
     // A badge from the previous job is gone with its grid.
+    closeBadgeModal();
+  }
+
+  // Skills (Habilidades): the experience tabbed layout, grouped by area and
+  // with no meta line. Items carry only a title and an icon — the dialog
+  // shows the drawing and the title, no paragraph.
+  let skillsGroups = [];
+  let skillsTabs = [];
+  let skillsGrid = null;
+  let skillsIndex = 0;
+  let skillsPrev = null;
+  let skillsNext = null;
+  let skillsStep = 0;
+
+  function buildSkills(groups) {
+    skillsGroups = groups;
+    skillsIndex = Math.min(skillsIndex, groups.length - 1);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'exp-panel';
+
+    const tablist = document.createElement('div');
+    tablist.className = 'exp-tabs';
+    tablist.setAttribute('role', 'tablist');
+    tablist.setAttribute('aria-label', t('tools'));
+
+    skillsTabs = groups.map((group, index) => {
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.className = 'exp-tab';
+      tab.id = 'skills-tab-' + index;
+      tab.setAttribute('role', 'tab');
+      tab.textContent = group.tab;
+      tab.addEventListener('click', () => selectSkillsGroup(index, false));
+      tab.addEventListener('keydown', (event) => {
+        const last = skillsTabs.length - 1;
+        let next = null;
+        if (event.key === 'ArrowRight') next = index === last ? 0 : index + 1;
+        else if (event.key === 'ArrowLeft') next = index === 0 ? last : index - 1;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = last;
+        if (next === null) return;
+        event.preventDefault();
+        selectSkillsGroup(next, true);
+      });
+      tablist.appendChild(tab);
+      return tab;
+    });
+
+    // Groups with more than 3 cards get the sliding-window pager (side
+    // arrows shift the row one card at a time, always 3 on screen); groups
+    // of 3 or fewer hide the arrows and show everything.
+    const prev = buildBadgeArrow('prev');
+    const next = buildBadgeArrow('next');
+    prev.classList.add('badge-pager-arrow');
+    next.classList.add('badge-pager-arrow');
+    prev.setAttribute('data-i18n-aria', 'prevCard');
+    prev.setAttribute('aria-label', t('prevCard'));
+    next.setAttribute('data-i18n-aria', 'nextCard');
+    next.setAttribute('aria-label', t('nextCard'));
+    skillsPrev = prev;
+    skillsNext = next;
+    prev.addEventListener('click', () => {
+      skillsStep = Math.max(0, skillsStep - 1);
+      applySkillsPager();
+    });
+    next.addEventListener('click', () => {
+      skillsStep += 1;
+      applySkillsPager();
+    });
+
+    const stage = document.createElement('div');
+    stage.className = 'badge-pager-stage';
+
+    const grid = document.createElement('ul');
+    grid.className = 'copy-badge-grid exp-grid';
+    grid.id = 'skills-panel';
+    grid.setAttribute('role', 'tabpanel');
+    grid.setAttribute('tabindex', '0');
+    stage.appendChild(grid);
+
+    const pager = document.createElement('div');
+    pager.className = 'badge-pager skills-pager';
+    pager.append(prev, stage, next);
+
+    wrap.append(tablist, pager);
+    skillsGrid = grid;
+    paintSkillsGroup(skillsIndex);
+    return wrap;
+  }
+
+  function applySkillsPager() {
+    if (!skillsGrid) return;
+    const count = skillsGrid.children.length;
+    const hasPager = count > 3;
+    const maxStep = Math.max(0, count - 3);
+    skillsStep = Math.min(maxStep, Math.max(0, skillsStep));
+    if (skillsPrev) skillsPrev.hidden = !hasPager;
+    if (skillsNext) skillsNext.hidden = !hasPager;
+    if (skillsPrev) {
+      skillsPrev.setAttribute('aria-disabled', String(skillsStep === 0));
+    }
+    if (skillsNext) {
+      skillsNext.setAttribute(
+        'aria-disabled',
+        String(skillsStep === maxStep)
+      );
+    }
+    // One card + gap per step, as a share of the track width.
+    skillsGrid.style.transform = hasPager
+      ? `translateX(calc(${(-100 * skillsStep) / count}% - ${skillsStep / count} * var(--badge-gap-x)))`
+      : '';
+    [...skillsGrid.children].forEach((card, index) => {
+      const inWindow =
+        !hasPager || (index >= skillsStep && index < skillsStep + 3);
+      card.tabIndex = inWindow ? 0 : -1;
+      if (inWindow) card.removeAttribute('aria-hidden');
+      else card.setAttribute('aria-hidden', 'true');
+    });
+  }
+
+  function selectSkillsGroup(index, moveFocus) {
+    if (index === skillsIndex) {
+      if (moveFocus && skillsTabs[index]) skillsTabs[index].focus();
+      return;
+    }
+    paintSkillsGroup(index);
+    if (moveFocus && skillsTabs[index]) skillsTabs[index].focus();
+  }
+
+  function paintSkillsGroup(index) {
+    const group = skillsGroups[index];
+    if (!group) return;
+    skillsIndex = index;
+    skillsTabs.forEach((tab, i) => {
+      const active = i === index;
+      tab.setAttribute('aria-selected', String(active));
+      tab.setAttribute('aria-controls', 'skills-panel');
+      tab.tabIndex = active ? 0 : -1;
+    });
+    skillsGrid.setAttribute('aria-labelledby', 'skills-tab-' + index);
+    const job = { tab: group.tab, skills: true };
+    // Rebuilding the cards must not animate the track from the previous
+    // group's offset: snap first, then restore the transition.
+    skillsGrid.style.transition = 'none';
+    skillsStep = 0;
+    skillsGrid.classList.toggle('skills-track', group.items.length > 3);
+    skillsGrid.style.setProperty('--pager-cols', String(group.items.length));
+    skillsGrid.replaceChildren(
+      ...group.items.map((item, i) => buildBadgeCard(item, i, group.items, job))
+    );
+    applySkillsPager();
+    void skillsGrid.offsetWidth;
+    skillsGrid.style.transition = '';
     closeBadgeModal();
   }
 
@@ -1180,9 +1570,13 @@ export function createOptionPanel() {
     const { items, index, job } = entry;
     const item = items[index];
     badgeModalState = entry;
-    const isExperience = Boolean(job);
+    const isSkills = Boolean(job && job.skills);
+    const isExperience = Boolean(job) && !isSkills;
     badgeModalCard.classList.toggle('is-experience', isExperience);
-    if (isExperience) {
+    badgeModalCard.classList.toggle('is-skills', isSkills);
+    if (isSkills) {
+      badgeModalKicker.textContent = job.tab;
+    } else if (isExperience) {
       badgeModalKicker.textContent = job.tab + ' · ' + job.meta;
     } else {
       badgeModalKicker.textContent =
@@ -1190,7 +1584,9 @@ export function createOptionPanel() {
     }
     badgeModalTitle.textContent = item.title;
     badgeModalMedal.replaceChildren(buildCardIcon(item.icon, BADGE_ICON_COLOR));
-    if (isExperience) {
+    if (isSkills) {
+      badgeModalGrid.replaceChildren(buildModalFigure(item.icon));
+    } else if (isExperience) {
       badgeModalGrid.replaceChildren(
         buildModalFigure(item.icon),
         buildModalColumn('text', '', [item.text])

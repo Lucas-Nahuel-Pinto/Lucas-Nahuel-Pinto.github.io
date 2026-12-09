@@ -667,6 +667,32 @@ html.is-deeplink #face-veil {
   text-decoration: none;
 }
 
+/* Skills pager: same sliding stage as Logros, but the window shifts one
+   card at a time. The track is (cols/3) stage widths plus the gap share,
+   so exactly 3 cards are visible at any offset. */
+#option-panel-text .skills-pager {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+}
+
+#option-panel-text .skills-track {
+  grid-template-columns: repeat(var(--pager-cols), minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: var(--badge-gap-x);
+  width: calc(
+    (var(--pager-cols) / 3) * 100% +
+    var(--badge-gap-x) * (var(--pager-cols) - 3) / 3
+  );
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+
+/* Author display:grid would otherwise override the hidden attribute. */
+#option-panel-text .badge-pager-arrow[hidden] {
+  display: none;
+}
+
 /* Single badge (Metodología): one plaque centred in the pane, same size
    as a pager card. */
 #option-panel-text .badge-single {
@@ -1290,6 +1316,17 @@ html.is-deeplink #face-veil {
   padding-left: 0;
 }
 
+/* Skills variant: drawing only, centred at a larger measure. */
+.badge-modal-card.is-skills .badge-modal-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.badge-modal-card.is-skills .badge-modal-figure {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
 /* The drawing reads as a plate, not as an image: a halo behind it and a
    hairline frame tie it to the badge the reader clicked. */
 .badge-modal-figure {
@@ -1538,7 +1575,8 @@ html.is-deeplink #face-veil {
   #option-panel-text .badge-slide,
   #option-panel-text .badge-reveal,
   #option-panel-text .badge-reveal-title,
-  #option-panel-text .badge-pager-track {
+  #option-panel-text .badge-pager-track,
+  #option-panel-text .skills-track {
     transition: none;
   }
 }
