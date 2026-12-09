@@ -71,8 +71,10 @@ const PANEL_COPY = {
       color: '#facc15',
       text:
         'Mi proceso de QA con agentes de IA en tres etapas: discovery y research para entender el producto, diseño de la estrategia de testing, y automatización agéntica con un arnés de OpenCode. Cada etapa termina en un artefacto que la siguiente consume —brief, spec, tests, release— sin perder el criterio humano en las decisiones.',
-      textFull:
-        'Mi proceso de QA con agentes de IA en tres etapas: discovery y research para entender el producto, diseño de la estrategia de testing, y automatización agéntica con un arnés de OpenCode. Cada etapa termina en un artefacto que la siguiente consume —brief, spec, tests, release— sin perder el criterio humano en las decisiones. En discovery convierto entrevistas e ideas en jobs to be done, segmentos y un journey con puntos de fricción; en diseño, ese material alimenta la arquitectura de información, los flujos y la dirección visual; en automatización, un agente principal de QA coordina subagentes especializados por etapa, con skills propias para research, wireframes, review y handoff. El mismo arnés sostiene mis tres proyectos personales, así que lo que aprendo en uno vuelve a los otros.'
+      textFull: {
+        type: 'badge',
+        item: { title: 'Mi Metodología', icon: 'method', href: '/methodology.html' }
+      }
     },
     '#resueltos': {
       title: 'Logros',
@@ -234,8 +236,10 @@ const PANEL_COPY = {
       color: '#facc15',
       text:
         'My QA process with AI agents runs in three stages: discovery and research to understand the product, test-strategy design, and agentic automation with an OpenCode harness. Every stage ends in an artifact the next one consumes —brief, spec, tests, release— without losing human judgment on the decisions.',
-      textFull:
-        'My QA process with AI agents runs in three stages: discovery and research to understand the product, test-strategy design, and agentic automation with an OpenCode harness. Every stage ends in an artifact the next one consumes —brief, spec, tests, release— without losing human judgment on the decisions. In discovery I turn interviews and ideas into jobs to be done, segments and a journey with named friction points; in design that material feeds the information architecture, flows and visual direction; in automation a main QA agent coordinates specialized subagents per stage, each with its own skills for research, wireframes, review and handoff. The same harness backs my three personal projects, so what I learn in one flows back into the others.'
+      textFull: {
+        type: 'badge',
+        item: { title: 'My Methodology', icon: 'method', href: '/methodology.html' }
+      }
     },
     '#resueltos': {
       title: 'Achievements',
@@ -427,6 +431,13 @@ const CARD_ICONS = {
     ['path', { d: 'M36 19v4H24' }],
     ['path', { d: 'M24 23v6' }],
     ['path', { d: 'M22 35l2 2 4-4' }]
+  ],
+  method: [
+    ['rect', { x: '18', y: '4', width: '12', height: '7', rx: '2' }],
+    ['rect', { x: '11', y: '8', width: '26', height: '34', rx: '3' }],
+    ['path', { d: 'M17 20l2.5 2.5L24 18' }],
+    ['path', { d: 'M17 29l2.5 2.5L24 27' }],
+    ['path', { d: 'M27 20h5M27 29h5M18 36h12' }]
   ]
 };
 
@@ -714,7 +725,11 @@ export function createOptionPanel() {
     const type = content && content.type;
     const isBadges = type === 'badges';
     const isExperience = type === 'experience';
-    text.classList.toggle('is-badges', isBadges || isExperience);
+    const isSingleBadge = type === 'badge';
+    text.classList.toggle(
+      'is-badges',
+      isBadges || isExperience || isSingleBadge
+    );
     text.classList.toggle('is-experience', isExperience);
     text.classList.remove('is-structured');
     if (typeof content === 'string') {
@@ -722,9 +737,11 @@ export function createOptionPanel() {
       text.scrollTop = 0;
       return;
     }
-    const root = isExperience
-      ? buildExperience(content.jobs)
-      : buildBadgeGrid(content.items);
+    const root = isSingleBadge
+      ? buildSingleBadge(content.item)
+      : isExperience
+        ? buildExperience(content.jobs)
+        : buildBadgeGrid(content.items);
     text.scrollTop = 0;
     text.replaceChildren(root);
   }
@@ -815,6 +832,51 @@ export function createOptionPanel() {
     );
     // A badge from the previous job is gone with its grid.
     closeBadgeModal();
+  }
+
+  // Single badge (Metodología): one Logros-style plaque centred in the pane.
+  // It is a real link, so click/Enter navigate to the methodology page
+  // instead of opening the dialog.
+  function buildSingleBadge(item) {
+    const wrap = document.createElement('div');
+    wrap.className = 'badge-single';
+
+    const card = document.createElement('a');
+    card.className = 'copy-card copy-card--badge badge-single-card';
+    card.href = item.href;
+    card.setAttribute('aria-label', item.title);
+
+    const scene = document.createElement('div');
+    scene.className = 'copy-card-scene';
+
+    const front = document.createElement('div');
+    front.className = 'copy-card-face copy-card-front copy-badge-front';
+
+    const medal = document.createElement('span');
+    medal.className = 'copy-badge-medal';
+    medal.appendChild(buildCardIcon(item.icon, BADGE_ICON_COLOR));
+
+    const slide = document.createElement('div');
+    slide.className = 'badge-slide';
+    slide.appendChild(medal);
+
+    const reveal = document.createElement('div');
+    reveal.className = 'badge-reveal';
+    reveal.setAttribute('aria-hidden', 'true');
+
+    const revealTitleLayer = document.createElement('div');
+    revealTitleLayer.className = 'badge-reveal-title';
+    revealTitleLayer.setAttribute('aria-hidden', 'true');
+    const revealTitle = document.createElement('span');
+    revealTitle.className = 'copy-badge-title';
+    revealTitle.textContent = item.title;
+    revealTitleLayer.appendChild(revealTitle);
+
+    front.append(slide, reveal, revealTitleLayer);
+    scene.appendChild(front);
+    card.appendChild(scene);
+    wrap.appendChild(card);
+    return wrap;
   }
 
   // Achievements: three badges on screen at a time inside a sliding track —
@@ -1157,11 +1219,15 @@ export function createOptionPanel() {
     const wasSelecting = selectingInCard;
     selectingInCard = false;
     if (!card || wasSelecting) return;
+    // A badge that is a real link (Metodología) navigates on its own.
+    if (card.tagName === 'A') return;
     openBadgeModal(badgeItems.get(card));
   });
   text.addEventListener('keydown', (event) => {
     const card = event.target.closest && event.target.closest('.copy-card--badge');
     if (!card) return;
+    // Links keep their native Enter activation (see click handler above).
+    if (card.tagName === 'A') return;
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       openBadgeModal(badgeItems.get(card));
