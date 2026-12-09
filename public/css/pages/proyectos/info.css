@@ -13,7 +13,7 @@
      Light mode repaints only this one token, so the cards, tiles and demo
      all flip together. */
   --info-card-bg: var(--glass-solid);
-  padding: 96px var(--info-gutter) 140px;
+  padding: 8px var(--info-gutter) 40px;
   /* At least one viewport tall, mirroring the carousel: on wide, short
      viewports (100% scale on a 1080p monitor) the copy is shorter than the
      screen, and without this the page can never scroll far enough to put the
@@ -24,6 +24,20 @@
   min-height: 100dvh;
   background: var(--info-bg);
   color: var(--info-ink);
+}
+
+/* One glass pane over the whole detail content — chips on top, questions
+   and side column below — rounded on every corner. The pane sits inside
+   the section padding, so a margin of the project field frames it. */
+.info-glass {
+  --glass-pad-x: clamp(16px, 2.5vw, 28px);
+  padding: 24px var(--glass-pad-x) 28px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 24px;
+  background: var(--glass-sheen), var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(14px) saturate(1.25);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
 }
 
 /* One field colour per project, sampled from its hero artwork; Harness has
@@ -190,6 +204,67 @@
 #proyectos-info[data-project] .chip:focus-visible {
   outline: 2px solid #04060f;
   outline-offset: 2px;
+}
+
+/* Segmented header: on wide screens the chips become equal-width segments
+   flush with the glass pane's top edge and side borders — the active one
+   fills its segment in blue, the rest stay transparent over the pane with
+   hairline dividers. Phones keep the free-floating pills. */
+@media (min-width: 768px) {
+  #proyectos-info .info-chips {
+    flex-wrap: nowrap;
+    gap: 0;
+    margin: -24px calc(-1 * var(--glass-pad-x)) 40px;
+  }
+
+  #proyectos-info[data-project] .chip {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 72px;
+    padding: 22px 12px;
+    border: 0;
+    border-right: 1px solid rgba(126, 232, 255, 0.18);
+    border-radius: 0;
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+  }
+
+  #proyectos-info[data-project] .chip:last-child {
+    border-right: 0;
+  }
+
+  #proyectos-info[data-project] .chip:first-child {
+    border-top-left-radius: 23px;
+  }
+
+  #proyectos-info[data-project] .chip:last-child {
+    border-top-right-radius: 23px;
+  }
+
+  #proyectos-info[data-project] .chip:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+  }
+
+  #proyectos-info[data-project] .chip.is-active {
+    background-color: #005abe;
+    background-image: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.2) 0%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+
+  #proyectos-info[data-project] .chip:focus-visible {
+    outline-offset: -3px;
+  }
+
+  [data-theme="light"] #proyectos-info[data-project] .chip {
+    border-right-color: rgba(6, 26, 51, 0.14);
+  }
 }
 
 /* The section arrows ride the same glass as the carousel arrows: over a
@@ -397,7 +472,7 @@
    The side column sticks while the open block's copy scrolls past it.
    Projects without demo/repo never get .has-side, so their questions keep
    the full content width. */
-#info-content.has-side {
+#proyectos-info .has-side {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 24px;
@@ -437,7 +512,7 @@
 }
 
 @media (max-width: 767px) {
-  #info-content.has-side {
+  #proyectos-info .has-side {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -680,6 +755,16 @@
 [data-theme="light"] #proyectos-info {
   --info-card-bg: rgba(255, 255, 255, 0.88);
   --info-ink: #061a33;
+}
+
+/* The pane goes white glass with the cards in light mode. */
+[data-theme="light"] #proyectos-info .info-glass {
+  border-color: rgba(6, 26, 51, 0.18);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(222, 238, 255, 0.62));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 18px 44px rgba(6, 26, 51, 0.16);
 }
 
 /* White glass needs its own shadow: the dark recipe drops a navy shadow

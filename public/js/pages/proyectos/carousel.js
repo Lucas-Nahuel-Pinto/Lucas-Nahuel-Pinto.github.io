@@ -61,16 +61,17 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
     layer.dataset.project = projects[fromIndex].slug;
     layer.setAttribute('aria-hidden', 'true');
 
-    const chips = chipsWrap.cloneNode(true);
-    chips.removeAttribute('id');
-    const content = infoContent.cloneNode(true);
-    content.removeAttribute('id');
-    // The snapshot is aria-hidden and inert, but its ids and aria-controls
-    // would still collide with the live disclosure targets while it exists.
-    content.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
-    content.querySelectorAll('[aria-controls]').forEach((el) => el.removeAttribute('aria-controls'));
-    layer.appendChild(chips);
-    layer.appendChild(content);
+    const glass = infoSection.querySelector('.info-glass');
+    const glassClone = glass ? glass.cloneNode(true) : null;
+    if (glassClone) {
+      // The snapshot is aria-hidden and inert, but its ids and aria-controls
+      // would still collide with the live disclosure targets while it exists.
+      glassClone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+      glassClone
+        .querySelectorAll('[aria-controls]')
+        .forEach((el) => el.removeAttribute('aria-controls'));
+      layer.appendChild(glassClone);
+    }
     infoSection.appendChild(layer);
 
     const ms = parseFloat(getComputedStyle(carousel).getPropertyValue('--wipe-ms')) || 560;
