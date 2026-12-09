@@ -147,7 +147,7 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
     );
   }
 
-  /** Demo tile + repository tile, side by side under the copy. Projects
+  /** Demo tile + repository tile, stacked in the side column. Projects
       without a demo (Agents Manager has no hero yet) or without a public repo
       (Agents) simply render the one they have. */
   function actionsMarkup(project) {
@@ -178,11 +178,15 @@ export function createCarousel({ projects, carouselId = 'proyectos-carousel' }) 
 
   function renderInfo(project) {
     const copy = localized(project);
+    const hasSide = Boolean(project.demo || project.repo);
+    infoContent.classList.toggle('has-side', hasSide);
     infoContent.innerHTML =
-      blockMarkup(project, 'feature', t('featureHeading'), copy.feature) +
-      blockMarkup(project, 'problems', t('problemsHeading'), copy.problems) +
-      blockMarkup(project, 'idea', t('ideaHeading'), copy.idea) +
-      actionsMarkup(project);
+      '<div class="info-questions">' +
+        blockMarkup(project, 'feature', t('featureHeading'), copy.feature) +
+        blockMarkup(project, 'problems', t('problemsHeading'), copy.problems) +
+        blockMarkup(project, 'idea', t('ideaHeading'), copy.idea) +
+      '</div>' +
+      (hasSide ? '<div class="info-side">' + actionsMarkup(project) + '</div>' : '');
   }
 
   /** Demo modal: one <dialog> for the whole page, filled from the clicked

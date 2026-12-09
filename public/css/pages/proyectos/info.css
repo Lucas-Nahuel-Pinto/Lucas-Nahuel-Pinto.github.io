@@ -381,17 +381,69 @@
   }
 }
 
-/* Demo + repository tiles under the copy. The demo shows a still of the hero
-   clip and opens it in the dialog below; the repo tile is the GitHub mark.
-   Both use the card's dark glass so they sit with the disclosures. The row
-   splits the section's content box in two equal halves with the 16px gap
-   between them, and both cards share the 16:9 frame so the pair reads as one
-   row instead of a small tile floating next to a square. */
+/* Demo + repository tiles. The demo shows a still of the hero clip and
+   opens it in the dialog below; the repo tile is the GitHub mark. Both use
+   the card's dark glass so they sit with the disclosures. In the detail
+   layout they stack in the side column (see .info-side below); the row
+   defaults here keep the shared 32:9 frame for either arrangement. */
 .info-actions {
   display: flex;
   flex-wrap: nowrap;
   gap: 16px;
   margin-top: 40px;
+}
+
+/* Detail layout: questions take the left half, demo + repo the right half.
+   The side column sticks while the open block's copy scrolls past it.
+   Projects without demo/repo never get .has-side, so their questions keep
+   the full content width. */
+#info-content.has-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.info-questions {
+  min-width: 0;
+}
+
+.info-side {
+  position: sticky;
+  top: 24px;
+  min-width: 0;
+}
+
+.info-side .info-actions {
+  flex-direction: column;
+  margin-top: 0;
+}
+
+.info-side .info-demo {
+  flex: none;
+  aspect-ratio: 16 / 9;
+}
+
+.info-side .info-repo {
+  flex: none;
+  aspect-ratio: auto;
+  flex-direction: row;
+  padding: 16px 20px;
+}
+
+.info-side .info-repo svg {
+  width: 40px;
+  height: 40px;
+}
+
+@media (max-width: 767px) {
+  #info-content.has-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .info-side {
+    position: static;
+  }
 }
 
 .info-demo,
