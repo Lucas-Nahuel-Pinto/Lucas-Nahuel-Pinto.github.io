@@ -657,6 +657,16 @@ html.is-deeplink #face-veil {
   flex: 0 0 auto;
 }
 
+/* Link badges (Proyectos): all four cards in one row. */
+#option-panel-text .badge-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+}
+
+#option-panel-text .badge-grid-4 > a.copy-card {
+  text-decoration: none;
+}
+
 /* Single badge (Metodología): one plaque centred in the pane, same size
    as a pager card. */
 #option-panel-text .badge-single {

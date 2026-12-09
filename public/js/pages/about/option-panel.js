@@ -168,8 +168,15 @@ const PANEL_COPY = {
       color: '#facc15',
       text:
         'Trabajos personales y experimentos donde pruebo ideas de punta a punta: automatización de flujos completos, integraciones con APIs y pequeñas aplicaciones resueltas con recursos propios. Un espacio para explorar sin límites y llevar lo aprendido en el día a día a proyectos propios.',
-      textFull:
-        'Trabajos personales y experimentos donde pruebo ideas de punta a punta: automatización de flujos completos, integraciones con APIs y pequeñas aplicaciones resueltas con recursos propios. Un espacio para explorar sin límites y llevar lo aprendido en el día a día a proyectos propios. Ahí conviven un gestor de QA con agente principal y subagentes —el mismo tipo de arnés que uso en el trabajo—, experimentos de automatización con Playwright sobre sitios reales y herramientas chicas resueltas en una tarde cuando cansa repetir una tarea a mano.'
+      textFull: {
+        type: 'links',
+        items: [
+          { title: 'Jira Trace Mapper', icon: 'jira', href: '/proyectos.html#jira-trace-mapper' },
+          { title: 'QA Flow Checker', icon: 'workflow', href: '/proyectos.html#qa-flow-checker' },
+          { title: 'Harness Tweaker', icon: 'tweaker', href: '/proyectos.html#harness-tweaker' },
+          { title: 'Agents Manager', icon: 'harness', href: '/proyectos.html#agents-manager' }
+        ]
+      }
     }
   },
   en: {
@@ -333,8 +340,15 @@ const PANEL_COPY = {
       color: '#facc15',
       text:
         'Personal work and experiments where I test ideas end to end: full-flow automation, API integrations, and small applications built with my own resources. A space to explore without limits and turn everyday learning into projects of my own.',
-      textFull:
-        'Personal work and experiments where I test ideas end to end: full-flow automation, API integrations, and small applications built with my own resources. A space to explore without limits and turn everyday learning into projects of my own. It holds a QA manager with a main agent and subagents —the same kind of harness I use at work—, Playwright automation experiments on real websites, and small tools built in an afternoon when repeating a task by hand gets old.'
+      textFull: {
+        type: 'links',
+        items: [
+          { title: 'Jira Trace Mapper', icon: 'jira', href: '/proyectos.html#jira-trace-mapper' },
+          { title: 'QA Flow Checker', icon: 'workflow', href: '/proyectos.html#qa-flow-checker' },
+          { title: 'Harness Tweaker', icon: 'tweaker', href: '/proyectos.html#harness-tweaker' },
+          { title: 'Agents Manager', icon: 'harness', href: '/proyectos.html#agents-manager' }
+        ]
+      }
     }
   }
 };
@@ -438,6 +452,12 @@ const CARD_ICONS = {
     ['path', { d: 'M17 20l2.5 2.5L24 18' }],
     ['path', { d: 'M17 29l2.5 2.5L24 27' }],
     ['path', { d: 'M27 20h5M27 29h5M18 36h12' }]
+  ],
+  tweaker: [
+    ['path', { d: 'M8 14h32M8 24h32M8 34h32' }],
+    ['circle', { cx: '18', cy: '14', r: '3.5' }],
+    ['circle', { cx: '31', cy: '24', r: '3.5' }],
+    ['circle', { cx: '23', cy: '34', r: '3.5' }]
   ]
 };
 
@@ -726,9 +746,10 @@ export function createOptionPanel() {
     const isBadges = type === 'badges';
     const isExperience = type === 'experience';
     const isSingleBadge = type === 'badge';
+    const isLinks = type === 'links';
     text.classList.toggle(
       'is-badges',
-      isBadges || isExperience || isSingleBadge
+      isBadges || isExperience || isSingleBadge || isLinks
     );
     text.classList.toggle('is-experience', isExperience);
     text.classList.remove('is-structured');
@@ -739,9 +760,11 @@ export function createOptionPanel() {
     }
     const root = isSingleBadge
       ? buildSingleBadge(content.item)
-      : isExperience
-        ? buildExperience(content.jobs)
-        : buildBadgeGrid(content.items);
+      : isLinks
+        ? buildLinkGrid(content.items)
+        : isExperience
+          ? buildExperience(content.jobs)
+          : buildBadgeGrid(content.items);
     text.scrollTop = 0;
     text.replaceChildren(root);
   }
@@ -832,6 +855,20 @@ export function createOptionPanel() {
     );
     // A badge from the previous job is gone with its grid.
     closeBadgeModal();
+  }
+
+  // Link badges (Proyectos): every card on screen at once in a single row
+  // of four, each one a link to its section on proyectos.html (the slug
+  // after # selects the slide there).
+  function buildLinkGrid(items) {
+    const grid = document.createElement('div');
+    grid.className = 'copy-badge-grid badge-grid-4';
+    grid.setAttribute('role', 'group');
+    grid.setAttribute('aria-label', t('projects'));
+    items.forEach((item, index) =>
+      grid.appendChild(buildBadgeCard(item, index, items))
+    );
+    return grid;
   }
 
   // Single badge (Metodología): one Logros-style plaque centred in the pane.
@@ -943,13 +980,20 @@ export function createOptionPanel() {
   // like a hatch while a dark panel slides up from below, uncovering the
   // title fixed in the centre.
   function buildBadgeCard(item, index, items, job) {
-    const card = document.createElement('li');
+    // A badge with an href (Proyectos) is a real link to that page's
+    // section; the rest are buttons that open the dialog.
+    const isLink = Boolean(item.href);
+    const card = document.createElement(isLink ? 'a' : 'li');
     card.className = 'copy-card copy-card--badge';
-    card.setAttribute('role', 'button');
-    card.setAttribute('tabindex', '0');
-    card.setAttribute('aria-haspopup', 'dialog');
+    if (isLink) {
+      card.href = item.href;
+    } else {
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-haspopup', 'dialog');
+      badgeItems.set(card, { items, index, job });
+    }
     card.setAttribute('aria-label', item.title);
-    badgeItems.set(card, { items, index, job });
 
     const scene = document.createElement('div');
     scene.className = 'copy-card-scene';
