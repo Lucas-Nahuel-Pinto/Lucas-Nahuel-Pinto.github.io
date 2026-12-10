@@ -1411,9 +1411,9 @@ export function createOptionPanel() {
     revealTitle.textContent = item.title;
     revealTitleLayer.appendChild(revealTitle);
 
-    if (isLink) {
-      // Proyectos: vertical double door — top and bottom leaves part
-      // upward/downward, uncovering the fixed title in the centre.
+    if (isLink || (job && !job.skills)) {
+      // Proyectos and Experiencia: vertical double door — top and bottom
+      // leaves part upward/downward, uncovering the fixed title.
       front.classList.add('copy-badge-front--door-v');
       revealTitleLayer.classList.add('badge-reveal-title--door-v');
       const doorTop = document.createElement('div');

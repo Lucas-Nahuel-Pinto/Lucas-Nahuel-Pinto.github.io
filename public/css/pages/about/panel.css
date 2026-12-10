@@ -927,7 +927,7 @@ html.is-deeplink #face-veil {
   box-shadow: none;
 }
 
-#option-panel-text .copy-card--linkbadge .badge-reveal-title--door-v {
+#option-panel-text .copy-badge-front--door-v .badge-reveal-title--door-v {
   clip-path: inset(50% 0 50% 0);
   opacity: 1;
   transform: none;
@@ -972,18 +972,18 @@ html.is-deeplink #face-veil {
   transform: translate(-50%, -50%);
 }
 
-#option-panel-text .copy-card--linkbadge:hover .badge-door--top,
-#option-panel-text .copy-card--linkbadge:focus-visible .badge-door--top {
+#option-panel-text .copy-card--badge:hover .badge-door--top,
+#option-panel-text .copy-card--badge:focus-visible .badge-door--top {
   transform: translateY(-100%);
 }
 
-#option-panel-text .copy-card--linkbadge:hover .badge-door--bottom,
-#option-panel-text .copy-card--linkbadge:focus-visible .badge-door--bottom {
+#option-panel-text .copy-card--badge:hover .badge-door--bottom,
+#option-panel-text .copy-card--badge:focus-visible .badge-door--bottom {
   transform: translateY(100%);
 }
 
-#option-panel-text .copy-card--linkbadge:hover .badge-reveal-title--door-v,
-#option-panel-text .copy-card--linkbadge:focus-visible .badge-reveal-title--door-v {
+#option-panel-text .copy-card--badge:hover .badge-reveal-title--door-v,
+#option-panel-text .copy-card--badge:focus-visible .badge-reveal-title--door-v {
   clip-path: inset(0 0 0 0);
 }
 
