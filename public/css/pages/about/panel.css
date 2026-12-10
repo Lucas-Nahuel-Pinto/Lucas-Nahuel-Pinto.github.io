@@ -876,6 +876,86 @@ html.is-deeplink #face-veil {
   clip-path: inset(0 0 0 0);
 }
 
+/* Link badges (Proyectos panel): no hatch — the medal stays put and a
+   centred title label fades in over the card instead. */
+#option-panel-text .copy-card--linkbadge .badge-reveal {
+  display: none;
+}
+
+#option-panel-text .copy-card--linkbadge:hover .badge-slide,
+#option-panel-text .copy-card--linkbadge:focus-visible .badge-slide {
+  transform: none;
+}
+
+#option-panel-text .copy-card--linkbadge .badge-reveal-title {
+  clip-path: none;
+  opacity: 0;
+  transform: translateY(6px) scale(0.97);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+#option-panel-text .copy-card--linkbadge .badge-reveal-title .copy-badge-title {
+  padding: 10px 20px;
+  max-width: 92%;
+  background: rgba(2, 8, 20, 0.92);
+  border: 1px solid rgba(150, 235, 255, 0.45);
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(2, 8, 20, 0.45);
+}
+
+#option-panel-text .copy-card--linkbadge:hover .badge-reveal-title,
+#option-panel-text .copy-card--linkbadge:focus-visible .badge-reveal-title {
+  opacity: 1;
+  transform: none;
+}
+
+/* Skills badges invert the hatch: the medal sweeps down and out, the dark
+   panel slides down from above, and the fixed title is uncovered
+   top-to-bottom by a clip-path tracking the panel's bottom edge (same
+   duration and easing, mirrored inset). */
+#option-panel-text #skills-panel .badge-reveal {
+  transform: translateY(-100%);
+}
+
+#option-panel-text #skills-panel .badge-reveal-title {
+  clip-path: inset(0 0 100% 0);
+}
+
+#option-panel-text #skills-panel .copy-card--badge:hover .badge-slide,
+#option-panel-text #skills-panel .copy-card--badge:focus-visible .badge-slide {
+  transform: translateY(100%);
+}
+
+#option-panel-text #skills-panel .copy-card--badge:hover .badge-reveal,
+#option-panel-text #skills-panel .copy-card--badge:focus-visible .badge-reveal {
+  transform: translateY(0);
+}
+
+#option-panel-text #skills-panel .copy-card--badge:hover .badge-reveal-title,
+#option-panel-text #skills-panel .copy-card--badge:focus-visible .badge-reveal-title {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Metodología single card: hover only illuminates — no sweep, no panel,
+   no title. The link's aria-label still carries the name. */
+#option-panel-text .badge-single-card .badge-reveal,
+#option-panel-text .badge-single-card .badge-reveal-title {
+  display: none;
+}
+
+#option-panel-text .badge-single-card:hover .badge-slide,
+#option-panel-text .badge-single-card:focus-visible .badge-slide {
+  transform: none;
+}
+
+#option-panel-text .badge-single-card:hover .copy-badge-front,
+#option-panel-text .badge-single-card:focus-visible .copy-badge-front {
+  border-color: rgba(180, 245, 255, 0.95);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 26px rgba(120, 230, 255, 0.35);
+}
+
 /* Light theme: the emblem becomes a lit badge on white glass. */
 [data-theme="light"] #option-panel-text .copy-badge-medal {
   border-color: rgba(11, 116, 196, 0.6);

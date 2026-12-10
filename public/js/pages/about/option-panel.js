@@ -1374,7 +1374,8 @@ export function createOptionPanel() {
     // section; the rest are buttons that open the dialog.
     const isLink = Boolean(item.href);
     const card = document.createElement(isLink ? 'a' : 'li');
-    card.className = 'copy-card copy-card--badge';
+    card.className =
+      'copy-card copy-card--badge' + (isLink ? ' copy-card--linkbadge' : '');
     if (isLink) {
       card.href = item.href;
     } else {
