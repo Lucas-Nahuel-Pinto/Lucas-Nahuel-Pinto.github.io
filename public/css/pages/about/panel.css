@@ -876,8 +876,9 @@ html.is-deeplink #face-veil {
   clip-path: inset(0 0 0 0);
 }
 
-/* Link badges (Proyectos panel): no hatch — the medal stays put and a
-   centred title label fades in over the card instead. */
+/* Link badges (Proyectos panel): no upward hatch — the medal stays put and
+   a centred title label fades in over the card. The vertical-door variant
+   further below replaces the label with top/bottom leaves. */
 #option-panel-text .copy-card--linkbadge .badge-reveal {
   display: none;
 }
@@ -907,6 +908,87 @@ html.is-deeplink #face-veil {
 #option-panel-text .copy-card--linkbadge:focus-visible .badge-reveal-title {
   opacity: 1;
   transform: none;
+}
+
+/* Proyectos link badges override the centred label above with a vertical
+   double door: top/bottom leaves part upward/downward, uncovering the
+   fixed title centre-out in the vertical axis (mirrored clip-path on the
+   same timing as the leaves). */
+#option-panel-text .copy-badge-front--door-v .badge-reveal {
+  display: block;
+  transform: none;
+}
+
+#option-panel-text .copy-badge-front--door-v .badge-reveal-title .copy-badge-title {
+  padding: 0;
+  max-width: none;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+#option-panel-text .copy-card--linkbadge .badge-reveal-title--door-v {
+  clip-path: inset(50% 0 50% 0);
+  opacity: 1;
+  transform: none;
+  transition: clip-path 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+#option-panel-text .badge-door-v {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(12, 44, 84, 0.42), rgba(8, 30, 64, 0.28));
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+  pointer-events: none;
+}
+
+#option-panel-text .badge-door--top {
+  top: 0;
+  border-bottom: 1px solid rgba(150, 235, 255, 0.4);
+  border-radius: 15px 15px 0 0;
+}
+
+#option-panel-text .badge-door--bottom {
+  bottom: 0;
+  border-radius: 0 0 15px 15px;
+}
+
+#option-panel-text .badge-door-v .copy-badge-medal {
+  position: absolute;
+  left: 50%;
+}
+
+#option-panel-text .badge-door--top .copy-badge-medal {
+  top: 100%;
+  transform: translate(-50%, -50%);
+}
+
+#option-panel-text .badge-door--bottom .copy-badge-medal {
+  top: 0;
+  transform: translate(-50%, -50%);
+}
+
+#option-panel-text .copy-card--linkbadge:hover .badge-door--top,
+#option-panel-text .copy-card--linkbadge:focus-visible .badge-door--top {
+  transform: translateY(-100%);
+}
+
+#option-panel-text .copy-card--linkbadge:hover .badge-door--bottom,
+#option-panel-text .copy-card--linkbadge:focus-visible .badge-door--bottom {
+  transform: translateY(100%);
+}
+
+#option-panel-text .copy-card--linkbadge:hover .badge-reveal-title--door-v,
+#option-panel-text .copy-card--linkbadge:focus-visible .badge-reveal-title--door-v {
+  clip-path: inset(0 0 0 0);
+}
+
+[data-theme="light"] #option-panel-text .badge-door-v {
+  background: linear-gradient(180deg, rgba(6, 26, 51, 0.08), rgba(6, 26, 51, 0.04));
 }
 
 /* Skills badges invert the hatch: the medal sweeps down and out, the dark
@@ -1728,7 +1810,8 @@ html.is-deeplink #face-veil {
   #option-panel-text .badge-reveal-title,
   #option-panel-text .badge-pager-track,
   #option-panel-text .skills-track,
-  #option-panel-text .badge-door {
+  #option-panel-text .badge-door,
+  #option-panel-text .badge-door-v {
     transition: none;
   }
 }
