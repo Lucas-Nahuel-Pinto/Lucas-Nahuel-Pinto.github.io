@@ -17,7 +17,7 @@ const PANEL_COPY = {
       title: 'Experiencia',
       color: '#facc15',
       text:
-        'Cinco años en QA, del manual a la automatización agéntica. En una consultora para una aseguradora de salud probé una plataforma de pacientes: autorizaciones de tratamientos, elegibilidad a descuentos, verificación de seguros, reclamos y facturación. Hoy en Upex construyo desde cero un Test Management System con IA, automatizado con un arnés de OpenCode.',
+        'Cinco años en QA, del manual a la automatización agéntica. En una consultora para una aseguradora de salud probé una plataforma de pacientes: autorizaciones de tratamientos.',
       textFull: {
         type: 'experience',
         jobs: [
@@ -70,7 +70,7 @@ const PANEL_COPY = {
       title: 'Metodología',
       color: '#facc15',
       text:
-        'Mi proceso de QA con agentes de IA en tres etapas: discovery y research para entender el producto, diseño de la estrategia de testing, y automatización agéntica con un arnés de OpenCode. Cada etapa termina en un artefacto que la siguiente consume —brief, spec, tests, release— sin perder el criterio humano en las decisiones.',
+        'Mi proceso de QA con agentes de IA en tres etapas: discovery y research para entender el producto, diseño de la estrategia de testing,',
       textFull: {
         type: 'badge',
         item: { title: 'Mi Metodología', icon: 'method', href: '/methodology.html' }
@@ -80,7 +80,7 @@ const PANEL_COPY = {
       title: 'Logros',
       color: '#facc15',
       text:
-        'Resultados que se miden con datos: regresiones que bajaron de horas a minutos, bugs críticos cazados antes de llegar al usuario y cobertura estable que sostiene el ritmo de entregas. Cada logro nace de un problema real, se resuelve con criterio y se valida con métricas, no con impresiones.',
+        'Resultados que se miden con datos: regresiones que bajaron de horas a minutos, bugs críticos cazados antes de llegar al usuario y cobertura estable que sostiene el ritmo de entregas.',
       textFull: {
         type: 'badges',
         items: [
@@ -159,7 +159,7 @@ const PANEL_COPY = {
       title: 'Habilidades',
       color: '#facc15',
       text:
-        'El stack que uso a diario: Playwright y Selenium para automatización, Postman y consola para APIs, Git con CI para integrar cambios, y Jira para seguir el trabajo de cerca. Evalúo herramientas nuevas con ojo crítico y descarto las que no suman valor real al equipo.',
+        'El stack que uso a diario: Playwright y Selenium para automatización, Postman y consola para APIs, Git con CI para integrar cambios, y Jira para seguir el trabajo de cerca.',
       textFull: {
         type: 'skills',
         groups: [
@@ -203,7 +203,7 @@ const PANEL_COPY = {
       title: 'Proyectos',
       color: '#facc15',
       text:
-        'Trabajos personales y experimentos donde pruebo ideas de punta a punta: automatización de flujos completos, integraciones con APIs y pequeñas aplicaciones resueltas con recursos propios. Un espacio para explorar sin límites y llevar lo aprendido en el día a día a proyectos propios.',
+        'Trabajos personales y experimentos donde pruebo ideas de punta a punta: automatización de flujos completos, integraciones con APIs y pequeñas aplicaciones.',
       textFull: {
         type: 'links',
         items: [
@@ -225,7 +225,7 @@ const PANEL_COPY = {
       title: 'Experience',
       color: '#facc15',
       text:
-        'Five years in QA, from manual testing to agentic automation. At a consulting firm for a health insurer I tested a patient platform: treatment authorizations, discount eligibility, insurance verification, claims and billing. Now at Upex I build an AI Test Management System from scratch with an OpenCode harness.',
+        'Five years in QA, from manual testing to agentic automation. At a consulting firm for a health insurer I tested a patient platform: treatment authorizations',
       textFull: {
         type: 'experience',
         jobs: [
@@ -278,7 +278,7 @@ const PANEL_COPY = {
       title: 'Methodology',
       color: '#facc15',
       text:
-        'My QA process with AI agents runs in three stages: discovery and research to understand the product, test-strategy design, and agentic automation with an OpenCode harness. Every stage ends in an artifact the next one consumes —brief, spec, tests, release— without losing human judgment on the decisions.',
+        'My QA process with AI agents runs in three stages: discovery and research to understand the product, test-strategy design.',
       textFull: {
         type: 'badge',
         item: { title: 'My Methodology', icon: 'method', href: '/methodology.html' }
@@ -288,7 +288,7 @@ const PANEL_COPY = {
       title: 'Achievements',
       color: '#facc15',
       text:
-        'Results measured with data: regressions cut from hours to minutes, critical bugs caught before they reach users, and stable coverage that keeps deliveries moving. Every achievement starts from a real problem, is solved with judgment, and is validated with metrics, not impressions.',
+        'Results measured with data: regressions cut from hours to minutes, critical bugs caught before they reach users, and stable coverage that keeps deliveries moving.',
       textFull: {
         type: 'badges',
         items: [
@@ -367,7 +367,7 @@ const PANEL_COPY = {
       title: 'Skills',
       color: '#facc15',
       text:
-        'The stack I use daily: Playwright and Selenium for automation, Postman and the console for APIs, Git with CI to integrate changes, and Jira to track work closely. I evaluate new tools with a critical eye and discard the ones that do not bring real value to the team.',
+        'The stack I use daily: Playwright and Selenium for automation, Postman and the console for APIs, Git with CI to integrate changes, and Jira to track work closely.',
       textFull: {
         type: 'skills',
         groups: [
@@ -411,7 +411,7 @@ const PANEL_COPY = {
       title: 'Projects',
       color: '#facc15',
       text:
-        'Personal work and experiments where I test ideas end to end: full-flow automation, API integrations, and small applications built with my own resources. A space to explore without limits and turn everyday learning into projects of my own.',
+        'Personal work and experiments where I test ideas end to end: full-flow automation, API integrations, and small applications.',
       textFull: {
         type: 'links',
         items: [
