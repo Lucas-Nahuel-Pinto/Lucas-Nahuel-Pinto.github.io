@@ -1,0 +1,1812 @@
+/* Glass option panel: slides in from the right over the artwork and fills
+   its whole area. z-3 sits above the overlay (1) and scrim (2) but below
+   the navbar (10). The panel's own HUD artwork covers the whole box under
+   a dark tint so the white copy stays readable (WCAG AA). */
+#option-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 3;
+  width: 35%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  /* Vertical insets are the SAME in both states (48 top / 32 bottom) — the
+     collapsed panel and the expanded one share one layout and only differ
+     in width. justify-content stays flex-start: the body stretches down
+     (its own flex rules) instead of centering through auto margins. */
+  justify-content: flex-start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Left inset is larger than the right one: the copy starts off the door's
+     left frame instead of hugging it, which is where the artwork's edge is
+     busiest. The top inset clears the door's horizontal rail so the title
+     never sits on the line. */
+  padding: 68px clamp(28px, 5vw, 72px) 32px calc(clamp(28px, 5vw, 72px) + 28px);
+  /* One type size drives the whole vertical rhythm below: the title, and the
+     gap that keeps the glass equally far from the title and from the toggle. */
+  --panel-title-size: clamp(30px, 4vw, 44px);
+  --panel-rhythm: 24px;
+  /* HUD artwork fills the entire panel — cover spans width and height in
+     both states (35% collapsed / JS width expanded) — pinned to its LEFT
+     edge: the collapsed panel shows the door's left half, and since the
+     panel's right edge is fixed while the left edge sweeps left, the
+     artwork travels right-to-left with it like a sliding metal door.
+     The dark tint layer keeps white/yellow copy at AA contrast over the
+     bright blue. */
+  background:
+    linear-gradient(rgba(4, 14, 34, 0.55), rgba(4, 14, 34, 0.55)),
+    url('/assets/media/backgrounds/about-panel-day.jpg') left center / cover no-repeat;
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border-left: 1px solid rgba(120, 220, 255, 0.35);
+  box-shadow: -18px 0 48px rgba(0, 0, 0, 0.45);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    width 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 520ms;
+  pointer-events: none;
+}
+
+#option-panel.is-open {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    width 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0s;
+}
+
+/* Expanded: the glass reaches left toward the wheel and stops before it —
+   the width comes from JS so HUD, wheel and panel never overlap. The
+   vertical padding is shared with the collapsed state (see above). */
+#option-panel.is-expanded {
+  width: var(--panel-expanded-w, 65%);
+}
+
+/* DEEP-LINK ARRIVAL (html.is-deeplink, set by JS while the loading veil is
+   still up): panel, wheel and face veil snap to their final state with no
+   transitions, so the veil reveals an already-deployed panel instead of
+   the deployment itself. JS drops the class after the first frames — no
+   property changes on removal, so nothing re-animates afterwards. */
+html.is-deeplink #option-panel,
+html.is-deeplink #option-panel-close,
+html.is-deeplink #option-panel-body,
+html.is-deeplink .wheel-wrap,
+html.is-deeplink .wheel-item,
+html.is-deeplink #face-veil {
+  transition: none;
+}
+
+/* Plain paragraphs keep a readable measure even in the wide panel; the
+   structured Experiencia list (.is-structured) uses the full width. Only
+   the expanded state is ever wide enough for the cap to bite. */
+#option-panel.is-expanded #option-panel-text:not(.is-structured) {
+  max-width: 68ch;
+}
+
+/* ONE layout for both open states on desktop: the body stretches to fill
+   the panel, the reading area grows and scrolls on its own, and the toggle
+   lands right above the bottom edge — the collapsed panel is just a
+   narrower copy of the expanded one (same padding, same top alignment,
+   same right edge). Below 768px the panel is nearly full screen and keeps
+   its centered mobile layout. */
+@media (min-width: 768px) {
+  #option-panel.is-open #option-panel-body {
+    max-width: none;
+    margin-block: 0;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    /* The door artwork's bottom beam starts at ~88% of the panel height (the
+       background is height-driven `cover`, so that fraction is the same at
+       every size). This reserve keeps every centred element above it: the
+       auto margins below can only share the room left over after it, so the
+       toggle lands clear of the beam instead of on top of it — and on a short
+       viewport, where there is no slack at all, the block simply starts at
+       the top. */
+    padding-bottom: 12vh;
+  }
+
+  /* The body is a flex column so the reading area can grow — the toggle
+     must keep hugging its own content instead of stretching full width. */
+  #option-panel.is-open #option-panel-expand {
+    align-self: flex-start;
+  }
+
+  /* VERTICAL BALANCE. The body spans the panel's whole inner height, and on a
+     1080p screen at 100% scale the fixed block left ~360px of dead panel
+     below the toggle — the content read as "stuck to the top". The block
+     (title + glass + toggle, or title + contact links) is now centred by an
+     auto margin above and below it. Unlike justify-content: center, auto
+     margins collapse to zero when there is no free space, so a short
+     viewport scrolls from the title instead of clipping it above the fold. */
+  #option-panel.is-open #option-panel-title {
+    margin-top: auto;
+  }
+
+  #option-panel.is-open #option-panel-expand,
+  #option-panel.is-open #option-panel-actions {
+    margin-bottom: auto;
+  }
+
+  /* The reading pane keeps the base-rule height in every section and in both
+     states, which is what keeps title and glass together as one block; the
+     block itself is centred by the auto margins (title above, toggle below). */
+  #option-panel.is-open #option-panel-text {
+    flex: 0 1 auto;
+    min-height: 0;
+    /* The pane's right edge already carries the glass padding; this is the
+       gap the scrollbar sits in, not a second inset. */
+    padding-right: 12px;
+  }
+}
+
+#option-panel-close {
+  position: absolute;
+  /* Top-right corner of the door, centred on the artwork's top rail — not on
+     the title — and close to the panel's own edge, the way a window control
+     sits on the frame. */
+  top: 20px;
+  right: 20px;
+  left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(4, 14, 34, 0.5);
+  border: 1px solid rgba(120, 220, 255, 0.35);
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    top 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+#option-panel-close:hover,
+#option-panel-close:focus-visible {
+  color: #fff;
+  border-color: rgba(160, 235, 255, 0.8);
+  outline: none;
+}
+
+#option-panel-body {
+  max-width: 45ch;
+  /* Top-aligned in every state and viewport: the close button and the toggle
+     hold fixed positions only if the block above them never drifts. */
+  margin-block: 0;
+  opacity: 1;
+  transition: opacity 120ms ease, max-width 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#option-panel-title {
+  /* The rhythm below is shared with the toggle: the glass sits at the same
+     visual distance from the title (margin + the line box's leading under the
+     glyphs) as it does from the button. */
+  margin: 0 0 var(--panel-rhythm);
+  font-family: var(--font-heading);
+  font-size: var(--panel-title-size);
+  line-height: 2;
+  color: #facc15; /* overwritten per option from JS */
+}
+
+/* The copy sits on its own pane of glass, not on the panel itself: the
+   sliding-door artwork has to stay visible around it in BOTH themes, so the
+   theme only repaints this pane (tokens re-pointed under
+   [data-theme="light"] at the end of the file). */
+#option-panel-text {
+  --panel-glass-sheen: linear-gradient(
+    158deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.03) 38%,
+    rgba(255, 255, 255, 0) 64%
+  );
+  --panel-glass-fill: linear-gradient(
+    180deg,
+    rgba(4, 16, 38, 0.62) 0%,
+    rgba(2, 8, 22, 0.74) 100%
+  );
+  --panel-glass-edge: rgba(120, 220, 255, 0.26);
+  --panel-glass-ink: rgba(255, 255, 255, 0.92);
+  --panel-glass-strong: #ffffff;
+  --panel-glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 18px 44px rgba(0, 8, 26, 0.34);
+  margin: 0;
+  /* The height below is the glass box the reader sees, not the copy area, so
+     the toggle keeps one position: border and padding live inside it. */
+  box-sizing: border-box;
+  padding: clamp(16px, 2.4vw, 24px);
+  /* One reading box for every section: the toggle below it then always sits
+     at the same height, instead of jumping as the copy gets longer. Short
+     copy leaves air inside the glass, long copy scrolls inside it. */
+  height: clamp(240px, 42vh, 400px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 220, 255, 0.45) transparent;
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.65;
+  color: var(--panel-glass-ink);
+  border-radius: 18px;
+  border: 1px solid var(--panel-glass-edge);
+  background: var(--panel-glass-sheen), var(--panel-glass-fill);
+  box-shadow: var(--panel-glass-shadow);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+}
+
+/* Structured full copy (Experiencia): each role is a bold heading with its
+   items as interactive flip cards, one card per row — each card spans the
+   full width of the expanded panel, up to the right padding edge. */
+#option-panel-text .copy-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#option-panel-text .copy-list > li {
+  margin: 0 0 20px;
+  list-style: none;
+}
+
+#option-panel-text .copy-list > li:last-child {
+  margin-bottom: 0;
+}
+
+#option-panel-text .copy-list > li > strong {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--panel-glass-strong);
+  font-weight: 700;
+}
+
+#option-panel-text .copy-list > li > ul {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* FLIP CARD: front = HUD line-art drawing + label, back = the copy. Both
+   faces share one grid cell (grid-area: 1/1) so the row keeps the text's
+   height and the front overlays it exactly; perspective sits on the card
+   and the scene rotates on .is-flipped. */
+#option-panel-text .copy-card {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.55;
+  cursor: pointer;
+  border-radius: 12px;
+  perspective: 1200px;
+}
+
+#option-panel-text .copy-card-scene {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#option-panel-text .copy-card.is-flipped .copy-card-scene {
+  transform: rotateY(180deg);
+}
+
+#option-panel-text .copy-card-face {
+  grid-area: 1 / 1;
+  padding: 16px 18px;
+  box-sizing: border-box;
+  background: rgba(10, 40, 80, 0.45);
+  border: 1px solid rgba(120, 220, 255, 0.35);
+  border-radius: 12px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: border-color 0.2s ease;
+}
+
+#option-panel-text .copy-card-front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+}
+
+#option-panel-text .copy-card-back {
+  /* The copy stays left-aligned readable text, rotated away until flip.
+     Solid, not glass: Firefox keeps painting the front face behind this
+     one (backface-visibility does not hide it there), and a translucent
+     background would bleed the drawing through the text. */
+  transform: rotateY(180deg);
+  text-align: left;
+  background: #0a2850;
+}
+
+#option-panel-text .copy-card:hover .copy-card-face {
+  border-color: rgba(160, 235, 255, 0.8);
+}
+
+#option-panel-text .copy-card:focus-visible {
+  outline: 2px solid rgba(160, 235, 255, 0.95);
+  outline-offset: 2px;
+}
+
+#option-panel-text .copy-card-icon {
+  width: clamp(44px, 4vw, 60px);
+  height: clamp(44px, 4vw, 60px);
+  color: #78dcff;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(120, 220, 255, 0.5));
+}
+
+#option-panel-text .copy-card-label {
+  color: #fff;
+  font-weight: 700;
+  font-size: clamp(14px, 1.1vw, 16px);
+}
+
+#option-panel-actions {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+  width: 100%;
+}
+
+#option-panel-actions a {
+  display: block;
+  text-align: center;
+  padding: 14px 16px;
+  font-family: var(--font-heading);
+  font-size: clamp(16px, 1.4vw, 18px);
+  color: #fff;
+  text-decoration: none;
+  background: rgba(10, 40, 80, 0.55);
+  border: 1px solid rgba(120, 220, 255, 0.35);
+  border-radius: 10px;
+  transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+#option-panel-actions a:hover,
+#option-panel-actions a:focus-visible {
+  background: rgba(20, 60, 110, 0.7);
+  border-color: rgba(160, 235, 255, 0.8);
+  outline: none;
+}
+
+/* EXPAND BUTTON: the "there is more to read" affordance. The glow pulse
+   and the left-nudging chevron pull the eye; the chevron flips when the
+   panel is already open so the label reads as a toggle. Hidden through
+   the [hidden] attribute when the entry has no full copy. */
+#option-panel-expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  /* The toggle sits at the same visual distance from the glass as the title
+     does: the title's margin plus the leading that the line box leaves under
+     its glyphs (0.636em at line-height 2). Fixed, not auto — auto margins made
+     the gap grow with the viewport, so the rhythm broke on tall screens. */
+  margin-top: calc(var(--panel-rhythm) + 0.636 * var(--panel-title-size));
+  margin-bottom: 0;
+  padding: 12px 22px;
+  font-family: var(--font-heading);
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1;
+  color: #fff;
+  cursor: pointer;
+  background: rgba(10, 40, 80, 0.55);
+  border: 1px solid rgba(120, 220, 255, 0.55);
+  border-radius: 999px;
+  animation: expand-pulse 2.2s ease-in-out infinite;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+#option-panel-expand[hidden] {
+  display: none;
+}
+
+#option-panel-expand:hover,
+#option-panel-expand:focus-visible {
+  background: rgba(20, 60, 110, 0.7);
+  border-color: rgba(160, 235, 255, 0.95);
+  outline: none;
+}
+
+#option-panel-expand .chev {
+  display: inline-flex;
+}
+
+#option-panel.is-expanded #option-panel-expand .chev {
+  transform: scaleX(-1);
+}
+
+#option-panel-expand .chev svg {
+  animation: chev-nudge 2.2s ease-in-out infinite;
+}
+
+@keyframes expand-pulse {
+  0%,
+  100% {
+    border-color: rgba(120, 220, 255, 0.45);
+    box-shadow: 0 0 0 rgba(80, 215, 255, 0);
+  }
+  50% {
+    border-color: rgba(160, 235, 255, 0.95);
+    box-shadow:
+      0 0 18px rgba(80, 215, 255, 0.65),
+      0 0 4px rgba(160, 235, 255, 0.5);
+  }
+}
+
+@keyframes chev-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-4px);
+  }
+}
+
+@media (max-width: 767px) {
+  /* Nearly full screen: only a thin strip of video stays visible. The extra
+     left inset keeps the copy off the door's frame here too. */
+  #option-panel {
+    width: calc(100% - 16px);
+    padding: 96px 24px 40px calc(24px + 20px);
+  }
+
+  #option-panel-close {
+    /* Same top rail as desktop; only the right inset tightens. */
+    top: 20px;
+    left: auto;
+    right: 20px;
+  }
+
+  /* The panel already spans the width: no expand affordance, no pan —
+     and a stray is-expanded (JS guard) must not shrink the glass. */
+  #option-panel-expand {
+    display: none;
+  }
+
+  #option-panel.is-expanded {
+    width: calc(100% - 16px);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Light mode: the reading pane only.
+
+   The panel is a sliding laboratory door — its artwork and dark tint are the
+   whole point, so the panel itself stays byte-identical in both themes. What
+   changes is the pane the copy sits on: the dark glass becomes white glass
+   and the ink goes navy, the way the rest of the light theme paints its
+   surfaces. Everything outside that pane (title, close button, expander)
+   keeps sitting on the door and keeps its dark-theme styling.
+   --------------------------------------------------------------------------- */
+[data-theme="light"] #option-panel-text {
+  /* "Lit from above" white glass, the same recipe as the project cards: the
+     fill stays see-through enough that the door glows through the frost, the
+     sheen lays a highlight across the top-left corner, and the inset ring
+     gives the pane an edge without painting a solid sheet. */
+  --panel-glass-sheen: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.28) 34%,
+    rgba(255, 255, 255, 0.04) 62%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+  --panel-glass-fill: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(222, 238, 255, 0.8) 100%
+  );
+  --panel-glass-edge: rgba(6, 26, 51, 0.22);
+  --panel-glass-ink: #061a33;
+  --panel-glass-strong: #04122e;
+  --panel-glass-shadow:
+    inset 0 0 0 1px rgba(6, 26, 51, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 18px 44px rgba(6, 26, 51, 0.2);
+  /* Frostier than dark mode: with a thinner fill the blur is what keeps the
+     copy readable over the door's bright frames. */
+  backdrop-filter: blur(22px) saturate(1.35);
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  scrollbar-color: rgba(6, 26, 51, 0.35) transparent;
+}
+
+/* Nested cards: white glass on the frosted pane, with the navy hairline the
+   light theme uses everywhere else — glass on glass would erase the edge. */
+[data-theme="light"] #option-panel-text .copy-card-face {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(238, 246, 255, 0.88));
+  border-color: rgba(6, 26, 51, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 8px 20px rgba(6, 26, 51, 0.1);
+}
+
+/* Solid, not glass: the back face must not let the front drawing bleed
+   through where backface-visibility is not honoured (same reason as dark). */
+[data-theme="light"] #option-panel-text .copy-card-back {
+  background: #e8f3ff;
+}
+
+[data-theme="light"] #option-panel-text .copy-card:hover .copy-card-face {
+  border-color: rgba(11, 116, 196, 0.65);
+}
+
+[data-theme="light"] #option-panel-text .copy-card:focus-visible {
+  outline-color: #0b4c86;
+}
+
+[data-theme="light"] #option-panel-text .copy-card-icon {
+  color: #0b74c4;
+  filter: drop-shadow(0 0 6px rgba(11, 116, 196, 0.25));
+}
+
+[data-theme="light"] #option-panel-text .copy-card-label {
+  color: #061a33;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No slide: fade only (width and pan snap with it). */
+  #option-panel {
+    transform: none;
+    opacity: 0;
+    transition: opacity 150ms ease, visibility 0s linear 150ms;
+  }
+
+  #option-panel.is-open {
+    opacity: 1;
+    transition: opacity 150ms ease, visibility 0s linear 0s;
+  }
+
+  #option-panel-expand,
+  #option-panel-expand .chev svg {
+    animation: none;
+  }
+
+  #option-panel-text .copy-card-scene {
+    /* No 3D spin: the faces swap instantly. */
+    transition: none;
+  }
+
+  #option-panel-close {
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Badge grids (Logros + Experiencia) and the badge dialog.
+
+   Both sections render medallion badges in a grid; clicking a badge opens
+   one shared dialog. Every badge hides its title at rest and reveals it
+   on hover/focus by the medal sliding up like a hatch. Achievements page
+   three at a time with side arrows; Experience groups them under tabs.
+   --------------------------------------------------------------------------- */
+/* The grids need the pane's full width, not a reading measure. */
+#option-panel.is-expanded #option-panel-text.is-badges {
+  max-width: none;
+}
+
+#option-panel-text .copy-badge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: clamp(6px, 1.2vh, 14px) clamp(8px, 1.2vw, 16px);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Logros pager: three cards on screen inside a clipped stage; the track
+   holds all six in one row at double width and the arrows translate it by
+   one page, so paging reads as one continuous strip sliding sideways.
+   Track width = 2 stage widths + one column gap (6 cards + 5 gaps =
+   2 × (3 cards + 2 gaps) + 1 gap); the page-2 offset is half the track
+   plus half a gap. */
+#option-panel-text .badge-pager {
+  --badge-gap-x: clamp(8px, 1.2vw, 16px);
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1vw, 16px);
+  height: 100%;
+}
+
+#option-panel-text .badge-pager-stage {
+  flex: 1 1 auto;
+  min-width: 0;
+  align-self: stretch;
+  overflow: hidden;
+}
+
+#option-panel-text .badge-pager-track {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: var(--badge-gap-x);
+  width: calc(200% + var(--badge-gap-x));
+  transform: translateX(0);
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+
+#option-panel-text .badge-pager-track[data-page="1"] {
+  transform: translateX(calc(-50% - var(--badge-gap-x) / 2));
+}
+
+#option-panel-text .badge-pager-arrow {
+  flex: 0 0 auto;
+}
+
+/* Link badges (Proyectos): all four cards in one row. */
+#option-panel-text .badge-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+}
+
+#option-panel-text .badge-grid-4 > a.copy-card {
+  text-decoration: none;
+}
+
+/* Skills pager: same sliding stage as Logros, but the window shifts one
+   card at a time. The track is (cols/3) stage widths plus the gap share,
+   so exactly 3 cards are visible at any offset. */
+#option-panel-text .skills-pager {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+}
+
+#option-panel-text .skills-track {
+  grid-template-columns: repeat(var(--pager-cols), minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: var(--badge-gap-x);
+  width: calc(
+    (var(--pager-cols) / 3) * 100% +
+    var(--badge-gap-x) * (var(--pager-cols) - 3) / 3
+  );
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+
+/* Author display:grid would otherwise override the hidden attribute. */
+#option-panel-text .badge-pager-arrow[hidden] {
+  display: none;
+}
+
+/* Single badge (Metodología): one plaque centred in the pane, same size
+   as a pager card. */
+#option-panel-text .badge-single {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+#option-panel-text .badge-single-card {
+  width: min(360px, 100%);
+  height: 100%;
+  text-decoration: none;
+}
+
+#option-panel-text .copy-badge-grid > .copy-card {
+  width: 100%;
+  height: 100%;
+}
+
+#option-panel-text .copy-card--badge {
+  font-size: clamp(13px, 1.05vw, 16px);
+}
+
+/* No plate behind the plate: the badge front is the glass plaque. */
+#option-panel-text .copy-card--badge .copy-card-face {
+  height: 100%;
+  min-height: 0;
+  padding: clamp(6px, 1.2vh, 14px);
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+#option-panel-text .copy-card--badge .copy-card-scene {
+  height: 100%;
+}
+
+/* Front: a glass plaque holding the emblem — same sheet language as the
+   job cards (hairline, sheen, inset top light), with a cool halo behind
+   the medal so the rounded plate does not read as empty space. Overflow
+   hidden is load-bearing: it clips the medal as it slides up and out. */
+#option-panel-text .copy-card--badge .copy-badge-front {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(150, 235, 255, 0.42);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 36%, rgba(0, 170, 255, 0.22), rgba(0, 60, 150, 0.06) 56%, rgba(0, 20, 60, 0) 76%),
+    linear-gradient(158deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 40%, rgba(255, 255, 255, 0) 68%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+#option-panel-text .copy-card--badge:hover .copy-badge-front,
+#option-panel-text .copy-card--badge:focus-visible .copy-badge-front {
+  border-color: rgba(180, 245, 255, 0.85);
+}
+
+#option-panel-text .copy-card--badge .copy-card-front {
+  justify-content: center;
+  gap: clamp(3px, 0.9vh, 9px);
+}
+
+/* Inside the plate, so the grid's edge cannot cut the ring. */
+#option-panel-text .copy-card--badge:focus-visible {
+  outline-offset: -3px;
+}
+
+#option-panel-text .copy-badge-medal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(clamp(96px, 24vh, 190px), 62%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid rgba(150, 235, 255, 0.72);
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 58%),
+    radial-gradient(circle at 50% 50%, rgba(0, 170, 255, 0.2), rgba(1, 22, 74, 0.45));
+  box-shadow:
+    0 0 20px rgba(80, 215, 255, 0.32),
+    inset 0 0 22px rgba(80, 215, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Dashed inner ring: reads as an engraved seal, not as another border. */
+#option-panel-text .copy-badge-medal::after {
+  content: '';
+  position: absolute;
+  inset: 8%;
+  border: 1px dashed rgba(150, 235, 255, 0.4);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#option-panel-text .copy-badge-medal .copy-card-icon {
+  width: 46%;
+  height: 46%;
+  filter: none;
+}
+
+#option-panel-text .copy-badge-title {
+  font-family: var(--font-heading);
+  font-size: clamp(13px, 1.05vw, 17px);
+  line-height: 1.25;
+  color: #fff;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  text-shadow: 0 1px 3px rgba(2, 10, 25, 0.6);
+}
+
+#option-panel-text .copy-card--badge:hover .copy-badge-medal,
+#option-panel-text .copy-card--badge:focus-visible .copy-badge-medal {
+  border-color: rgba(180, 245, 255, 0.95);
+  box-shadow:
+    0 0 26px rgba(120, 230, 255, 0.5),
+    inset 0 0 24px rgba(120, 230, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Achievement hatch (shared by every badge): the slide layer covers the
+   plaque at rest (medal centred, no title). On hover/focus the medal
+   sweeps up and out — the front's overflow clips it — while the dark
+   panel slides up from below on the same timing. The title layer never
+   moves: it stays fixed in the centre and is uncovered bottom-to-top by
+   a clip-path that tracks the panel's top edge exactly (same duration
+   and easing), so the white text is only ever visible over the dark
+   panel rising behind it. */
+#option-panel-text .badge-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(0);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+#option-panel-text .badge-reveal {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 8, 20, 0.92);
+  border-radius: 15px;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+  pointer-events: none;
+}
+
+#option-panel-text .badge-reveal-title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(8px, 1.2vh, 14px);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+
+#option-panel-text .badge-reveal-title .copy-badge-title {
+  color: #fff;
+  text-shadow: none;
+}
+
+#option-panel-text .copy-card--badge:hover .badge-slide,
+#option-panel-text .copy-card--badge:focus-visible .badge-slide {
+  transform: translateY(-100%);
+}
+
+#option-panel-text .copy-card--badge:hover .badge-reveal,
+#option-panel-text .copy-card--badge:focus-visible .badge-reveal {
+  transform: translateY(0);
+}
+
+#option-panel-text .copy-card--badge:hover .badge-reveal-title,
+#option-panel-text .copy-card--badge:focus-visible .badge-reveal-title {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Link badges (Proyectos panel): no upward hatch — the medal stays put and
+   a centred title label fades in over the card. The vertical-door variant
+   further below replaces the label with top/bottom leaves. */
+#option-panel-text .copy-card--linkbadge .badge-reveal {
+  display: none;
+}
+
+#option-panel-text .copy-card--linkbadge:hover .badge-slide,
+#option-panel-text .copy-card--linkbadge:focus-visible .badge-slide {
+  transform: none;
+}
+
+#option-panel-text .copy-card--linkbadge .badge-reveal-title {
+  clip-path: none;
+  opacity: 0;
+  transform: translateY(6px) scale(0.97);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+#option-panel-text .copy-card--linkbadge .badge-reveal-title .copy-badge-title {
+  padding: 10px 20px;
+  max-width: 92%;
+  background: rgba(2, 8, 20, 0.92);
+  border: 1px solid rgba(150, 235, 255, 0.45);
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(2, 8, 20, 0.45);
+}
+
+#option-panel-text .copy-card--linkbadge:hover .badge-reveal-title,
+#option-panel-text .copy-card--linkbadge:focus-visible .badge-reveal-title {
+  opacity: 1;
+  transform: none;
+}
+
+/* Proyectos link badges override the centred label above with a vertical
+   double door: top/bottom leaves part upward/downward, uncovering the
+   fixed title centre-out in the vertical axis (mirrored clip-path on the
+   same timing as the leaves). */
+#option-panel-text .copy-badge-front--door-v .badge-reveal {
+  display: block;
+  transform: none;
+}
+
+#option-panel-text .copy-badge-front--door-v .badge-reveal-title .copy-badge-title {
+  padding: 0;
+  max-width: none;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+#option-panel-text .copy-badge-front--door-v .badge-reveal-title--door-v {
+  clip-path: inset(50% 0 50% 0);
+  opacity: 1;
+  transform: none;
+  transition: clip-path 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+#option-panel-text .badge-door-v {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(12, 44, 84, 0.42), rgba(8, 30, 64, 0.28));
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+  pointer-events: none;
+}
+
+#option-panel-text .badge-door--top {
+  top: 0;
+  border-bottom: 1px solid rgba(150, 235, 255, 0.4);
+  border-radius: 15px 15px 0 0;
+}
+
+#option-panel-text .badge-door--bottom {
+  bottom: 0;
+  border-radius: 0 0 15px 15px;
+}
+
+#option-panel-text .badge-door-v .copy-badge-medal {
+  position: absolute;
+  left: 50%;
+}
+
+#option-panel-text .badge-door--top .copy-badge-medal {
+  top: 100%;
+  transform: translate(-50%, -50%);
+}
+
+#option-panel-text .badge-door--bottom .copy-badge-medal {
+  top: 0;
+  transform: translate(-50%, -50%);
+}
+
+#option-panel-text .copy-card--badge:hover .badge-door--top,
+#option-panel-text .copy-card--badge:focus-visible .badge-door--top {
+  transform: translateY(-100%);
+}
+
+#option-panel-text .copy-card--badge:hover .badge-door--bottom,
+#option-panel-text .copy-card--badge:focus-visible .badge-door--bottom {
+  transform: translateY(100%);
+}
+
+#option-panel-text .copy-card--badge:hover .badge-reveal-title--door-v,
+#option-panel-text .copy-card--badge:focus-visible .badge-reveal-title--door-v {
+  clip-path: inset(0 0 0 0);
+}
+
+[data-theme="light"] #option-panel-text .badge-door-v {
+  background: linear-gradient(180deg, rgba(6, 26, 51, 0.08), rgba(6, 26, 51, 0.04));
+}
+
+/* Logros double sliding door: two leaves meet at the centre seam, each
+   carrying its half of the medal (centred on the seam), and part sideways
+   on hover/focus. The dark backdrop stays put while the title — fixed in
+   the centre — is uncovered centre-out by a clip-path tracking the leaf
+   edges on the same timing. */
+#option-panel-text .copy-badge-front--door .badge-reveal {
+  transform: none;
+}
+
+#option-panel-text .badge-reveal-title--door {
+  clip-path: inset(0 50% 0 50%);
+  transition: clip-path 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+#option-panel-text .badge-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(12, 44, 84, 0.42), rgba(8, 30, 64, 0.28));
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+  pointer-events: none;
+}
+
+#option-panel-text .badge-door--left {
+  left: 0;
+  border-right: 1px solid rgba(150, 235, 255, 0.4);
+  border-radius: 15px 0 0 15px;
+}
+
+#option-panel-text .badge-door--right {
+  right: 0;
+  border-radius: 0 15px 15px 0;
+}
+
+#option-panel-text .badge-door .copy-badge-medal {
+  position: absolute;
+  top: 50%;
+}
+
+#option-panel-text .badge-door--left .copy-badge-medal {
+  left: 100%;
+  transform: translate(-50%, -50%);
+}
+
+#option-panel-text .badge-door--right .copy-badge-medal {
+  left: 0;
+  transform: translate(-50%, -50%);
+}
+
+#option-panel-text .copy-card--badge:hover .badge-door--left,
+#option-panel-text .copy-card--badge:focus-visible .badge-door--left {
+  transform: translateX(-100%);
+}
+
+#option-panel-text .copy-card--badge:hover .badge-door--right,
+#option-panel-text .copy-card--badge:focus-visible .badge-door--right {
+  transform: translateX(100%);
+}
+
+#option-panel-text .copy-card--badge:hover .badge-reveal-title--door,
+#option-panel-text .copy-card--badge:focus-visible .badge-reveal-title--door {
+  clip-path: inset(0 0 0 0);
+}
+
+[data-theme="light"] #option-panel-text .badge-door {
+  background: linear-gradient(180deg, rgba(6, 26, 51, 0.08), rgba(6, 26, 51, 0.04));
+}
+
+/* Metodología single card: hover only illuminates — no sweep, no panel,
+   no title. The link's aria-label still carries the name. */
+#option-panel-text .badge-single-card .badge-reveal,
+#option-panel-text .badge-single-card .badge-reveal-title {
+  display: none;
+}
+
+#option-panel-text .badge-single-card:hover .badge-slide,
+#option-panel-text .badge-single-card:focus-visible .badge-slide {
+  transform: none;
+}
+
+#option-panel-text .badge-single-card:hover .copy-badge-front,
+#option-panel-text .badge-single-card:focus-visible .copy-badge-front {
+  border-color: rgba(180, 245, 255, 0.95);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 26px rgba(120, 230, 255, 0.35);
+}
+
+/* The medal is the protagonist: oversized and strongly lit against a
+   quieter card background (single piece, no seam, no door split). */
+#option-panel-text .badge-single-card .copy-badge-front {
+  background: linear-gradient(180deg, rgba(4, 10, 24, 0.55), rgba(2, 8, 20, 0.68));
+}
+
+#option-panel-text .badge-single-card .copy-badge-medal {
+  /* Height-driven so the medal can never outgrow the card: aspect-ratio
+     (from the base medal rule) derives the width from this height. */
+  width: auto;
+  height: min(200px, 72%);
+  border-color: rgba(180, 245, 255, 0.9);
+  box-shadow:
+    0 0 34px rgba(120, 230, 255, 0.45),
+    inset 0 0 26px rgba(120, 230, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+#option-panel-text .badge-single-card .copy-badge-medal .copy-card-icon {
+  filter: drop-shadow(0 0 10px rgba(255, 204, 0, 0.55));
+}
+
+/* Light theme: the emblem becomes a lit badge on white glass. */
+[data-theme="light"] #option-panel-text .copy-badge-medal {
+  border-color: rgba(11, 116, 196, 0.6);
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 60%),
+    radial-gradient(circle at 50% 50%, rgba(206, 232, 255, 0.98), rgba(150, 198, 244, 0.74));
+  box-shadow:
+    0 10px 22px rgba(6, 26, 51, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 18px rgba(255, 255, 255, 0.6);
+}
+
+[data-theme="light"] #option-panel-text .copy-badge-medal::after {
+  border-color: rgba(11, 116, 196, 0.35);
+}
+
+[data-theme="light"] #option-panel-text .copy-card--badge:hover .copy-badge-medal,
+[data-theme="light"] #option-panel-text .copy-card--badge:focus-visible .copy-badge-medal {
+  border-color: rgba(11, 116, 196, 0.92);
+  box-shadow:
+    0 10px 24px rgba(6, 26, 51, 0.18),
+    inset 0 1px 0 #fff;
+}
+
+[data-theme="light"] #option-panel-text .copy-badge-title {
+  color: #061a33;
+  text-shadow: none;
+}
+
+[data-theme="light"] #option-panel-text .copy-card--badge .copy-badge-front {
+  border-color: rgba(6, 26, 51, 0.16);
+  background:
+    radial-gradient(circle at 50% 36%, rgba(120, 190, 255, 0.3), rgba(206, 232, 255, 0.12) 58%, rgba(255, 255, 255, 0) 78%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.36), rgba(238, 246, 255, 0.26));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 20px rgba(6, 26, 51, 0.06);
+}
+
+[data-theme="light"] #option-panel-text .copy-card--badge:hover .copy-badge-front,
+[data-theme="light"] #option-panel-text .copy-card--badge:focus-visible .copy-badge-front {
+  border-color: rgba(11, 116, 196, 0.6);
+}
+
+[data-theme="light"] #option-panel-text .badge-reveal {
+  background: rgba(6, 26, 51, 0.96);
+}
+
+[data-theme="light"] #option-panel-text .badge-reveal-title .copy-badge-title {
+  color: #fff;
+}
+
+/* Experience panel: tabs + meta + grid. Same badge plaques, just grouped. */
+#option-panel-text .exp-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 10px;
+}
+
+#option-panel-text .exp-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 4px 6px;
+  background: rgba(2, 8, 20, 0.4);
+  border-radius: 10px;
+  border: 1px solid rgba(150, 235, 255, 0.18);
+  flex-shrink: 0;
+}
+
+#option-panel-text .exp-tab {
+  flex: 1;
+  padding: 6px 10px;
+  font-family: var(--font-heading);
+  font-size: clamp(13px, 1vw, 15px);
+  color: rgba(190, 240, 255, 0.72);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+#option-panel-text .exp-tab[aria-selected="true"] {
+  color: #fff;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(0, 170, 255, 0.22), rgba(0, 170, 255, 0) 60%),
+    rgba(0, 20, 60, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 14px rgba(80, 215, 255, 0.2);
+}
+
+#option-panel-text .exp-tab:hover:not([aria-selected="true"]) {
+  color: #eaf9ff;
+  background: rgba(0, 40, 80, 0.4);
+}
+
+#option-panel-text .exp-tab:focus-visible {
+  outline: 2px solid rgba(160, 235, 255, 0.95);
+  outline-offset: 2px;
+}
+
+#option-panel-text .exp-meta {
+  margin: 0;
+  padding: 0 4px;
+  font-size: clamp(12px, 0.95vw, 14px);
+  color: rgba(190, 240, 255, 0.6);
+  flex-shrink: 0;
+}
+
+#option-panel-text .exp-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+[data-theme="light"] #option-panel-text .exp-tabs {
+  background: rgba(6, 26, 51, 0.06);
+  border-color: rgba(6, 26, 51, 0.1);
+}
+
+[data-theme="light"] #option-panel-text .exp-tab {
+  color: rgba(6, 26, 51, 0.58);
+}
+
+[data-theme="light"] #option-panel-text .exp-tab[aria-selected="true"] {
+  color: #061a33;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(120, 190, 255, 0.3), rgba(120, 190, 255, 0) 60%),
+    rgba(206, 232, 255, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 14px rgba(120, 190, 255, 0.3);
+}
+
+[data-theme="light"] #option-panel-text .exp-tab:hover:not([aria-selected="true"]) {
+  color: #061a33;
+  background: rgba(6, 26, 51, 0.06);
+}
+
+[data-theme="light"] #option-panel-text .exp-tab:focus-visible {
+  outline-color: #0b6fb8;
+}
+
+[data-theme="light"] #option-panel-text .exp-meta {
+  color: rgba(6, 26, 51, 0.5);
+}
+
+/* Short windows (13" laptops at 100%): the pane is only ~230px tall, so the
+   plaques shed their chrome instead of shrinking the columns. */
+@media (max-height: 720px) {
+  #option-panel-text .copy-card--badge .copy-card-face {
+    padding: 10px 8px;
+  }
+
+  #option-panel-text .copy-card--badge .copy-card-front {
+    gap: 5px;
+  }
+
+  #option-panel-text .copy-badge-medal {
+    width: clamp(56px, 13vh, 92px);
+  }
+
+  #option-panel-text .copy-badge-title {
+    font-size: 12.5px;
+    line-height: 1.2;
+  }
+}
+
+/* Narrow windows: the medallion and the text step down together. */
+@media (max-width: 900px) {
+  #option-panel-text .copy-badge-medal {
+    width: clamp(48px, 8vh, 88px);
+  }
+
+  #option-panel-text .copy-badge-title {
+    font-size: 13.5px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Badge dialog.
+
+   Clicking a badge opens its copy: achievements in three columns (action,
+   drawing, impact), experience in two (drawing, text). A native <dialog>
+   keeps it in the top layer with the backdrop, Escape and the focus return
+   handled by the browser. The side arrows walk the same list.
+   --------------------------------------------------------------------------- */
+.badge-modal {
+  /* Wide enough for the card plus one arrow on each side; the card keeps
+     its 1120px measure inside that. */
+  width: min(1256px, calc(100vw - 24px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  overflow: visible;
+}
+
+.badge-modal::backdrop {
+  background: rgba(2, 8, 20, 0.72);
+  backdrop-filter: blur(7px);
+}
+
+/* Arrows flanking the card: a grid so the card keeps the centre column and
+   the buttons never squeeze its measure. */
+.badge-modal-shell {
+  display: grid;
+  grid-template-areas: 'prev card next';
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(6px, 1vw, 16px);
+}
+
+.badge-modal-arrow {
+  display: grid;
+  place-items: center;
+  width: clamp(34px, 3.4vw, 46px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(150, 235, 255, 0.38);
+  background: rgba(6, 24, 48, 0.72);
+  color: rgba(190, 240, 255, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.badge-modal-arrow svg {
+  width: 58%;
+  height: 58%;
+}
+
+.badge-modal-arrow:hover:not([aria-disabled='true']),
+.badge-modal-arrow:focus-visible {
+  border-color: rgba(180, 245, 255, 0.9);
+  background: rgba(10, 44, 84, 0.86);
+  color: #fff;
+  outline: none;
+}
+
+.badge-modal-arrow[aria-disabled='true'] {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.badge-modal-arrow--prev {
+  grid-area: prev;
+}
+
+.badge-modal-arrow--next {
+  grid-area: next;
+}
+
+.badge-modal-card {
+  grid-area: card;
+  display: flex;
+  flex-direction: column;
+  max-height: min(86vh, 780px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 220, 255, 0.35) transparent;
+  border: 1px solid rgba(150, 235, 255, 0.3);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 78% -10%, rgba(0, 150, 255, 0.16), rgba(0, 20, 60, 0) 58%),
+    linear-gradient(158deg, #08203c 0%, #051229 55%, #04101f 100%);
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.badge-modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 18px);
+  padding: clamp(16px, 2vw, 22px) clamp(20px, 2.6vw, 34px);
+  border-bottom: 1px solid rgba(150, 235, 255, 0.16);
+  background: linear-gradient(180deg, #08203c, #071a33);
+}
+
+.badge-modal-medal {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid rgba(150, 235, 255, 0.72);
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 58%),
+    radial-gradient(circle at 50% 50%, rgba(0, 170, 255, 0.2), rgba(1, 22, 74, 0.5));
+  box-shadow:
+    0 0 18px rgba(80, 215, 255, 0.3),
+    inset 0 0 16px rgba(80, 215, 255, 0.18);
+}
+
+/* Same paint as the deck's emblem: the icon's line style lives on the
+   scoped panel rule, and the dialog sits outside that scope. An inline
+   color (Logros yellow) still wins over this rule. */
+.badge-modal-medal .copy-card-icon {
+  width: 26px;
+  height: 26px;
+  color: #78dcff;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(120, 220, 255, 0.5));
+}
+
+.badge-modal-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.badge-modal-kicker {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(190, 240, 255, 0.66);
+}
+
+.badge-modal-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(19px, 1.7vw, 24px);
+  line-height: 1.2;
+  color: #fff;
+}
+
+.badge-modal-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid rgba(200, 240, 255, 0.32);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: #eaf9ff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.badge-modal-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(200, 240, 255, 0.7);
+}
+
+.badge-modal-close:focus-visible {
+  outline: 2px solid #facc15;
+  outline-offset: 2px;
+}
+
+.badge-modal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.85fr) minmax(0, 1fr);
+  gap: clamp(20px, 2.8vw, 44px);
+  padding: clamp(22px, 3vw, 34px) clamp(20px, 2.6vw, 34px) clamp(26px, 3.4vw, 40px);
+}
+
+.badge-modal-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.badge-modal-col h3 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7fdcff;
+}
+
+.badge-modal-col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge-modal-col li {
+  position: relative;
+  padding-left: 16px;
+  font-size: clamp(14px, 0.95vw, 15.5px);
+  line-height: 1.55;
+  color: rgba(235, 247, 255, 0.92);
+}
+
+.badge-modal-col--action li::before,
+.badge-modal-col--impact li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: #7fdcff;
+  box-shadow: 0 0 8px rgba(120, 220, 255, 0.55);
+}
+
+.badge-modal-col--impact li::before {
+  border-radius: 50%;
+  background: #facc15;
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.5);
+}
+
+/* Experience variant: drawing left, text right. */
+.badge-modal-card.is-experience .badge-modal-grid {
+  grid-template-columns: minmax(220px, 0.65fr) minmax(0, 1fr);
+}
+
+.badge-modal-card.is-experience .badge-modal-col--text li {
+  padding-left: 0;
+}
+
+/* Skills variant: drawing only, centred at a larger measure. */
+.badge-modal-card.is-skills .badge-modal-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.badge-modal-card.is-skills .badge-modal-figure {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+/* The drawing reads as a plate, not as an image: a halo behind it and a
+   hairline frame tie it to the badge the reader clicked. */
+.badge-modal-figure {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: clamp(12px, 1.6vw, 20px);
+  border: 1px solid rgba(150, 235, 255, 0.16);
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 42%, rgba(0, 150, 255, 0.14), rgba(0, 20, 60, 0) 72%);
+}
+
+.badge-figure-svg {
+  display: block;
+  width: min(100%, 240px);
+  height: auto;
+  color: #8fe6ff;
+}
+
+.badge-figure-svg .fig-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.92;
+}
+
+.badge-figure-svg .fig-soft {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.55;
+}
+
+.badge-figure-svg .fig-dash {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 5 6;
+  opacity: 0.7;
+}
+
+.badge-figure-svg .fig-halo {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-dasharray: 2 6;
+  opacity: 0.35;
+}
+
+.badge-figure-svg .fig-fill {
+  fill: currentColor;
+  stroke: none;
+  opacity: 0.55;
+}
+
+.badge-figure-svg .fig-dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+.badge-figure-svg .fig-accent {
+  fill: none;
+  stroke: #facc15;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.badge-figure-svg .fig-accent-dot {
+  fill: #facc15;
+  stroke: none;
+}
+
+/* Light theme: the dialog becomes white glass, the drawing turns ink blue
+   and the impact bullets keep the amber accent at a readable depth. */
+[data-theme="light"] .badge-modal-card {
+  border-color: rgba(6, 26, 51, 0.14);
+  background:
+    radial-gradient(circle at 78% -10%, rgba(120, 190, 255, 0.32), rgba(255, 255, 255, 0) 58%),
+    linear-gradient(158deg, #f8fcff 0%, #eef6ff 60%, #e8f2ff 100%);
+  box-shadow:
+    0 30px 80px rgba(6, 26, 51, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  color: #061a33;
+}
+
+[data-theme="light"] .badge-modal-head {
+  border-bottom-color: rgba(6, 26, 51, 0.1);
+  background: linear-gradient(180deg, #f8fcff, #f1f8ff);
+}
+
+[data-theme="light"] .badge-modal-medal {
+  border-color: rgba(11, 116, 196, 0.6);
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 60%),
+    radial-gradient(circle at 50% 50%, rgba(206, 232, 255, 0.98), rgba(150, 198, 244, 0.74));
+  box-shadow:
+    0 8px 18px rgba(6, 26, 51, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+[data-theme="light"] .badge-modal-kicker {
+  color: rgba(6, 26, 51, 0.58);
+}
+
+[data-theme="light"] .badge-modal-title {
+  color: #061a33;
+}
+
+[data-theme="light"] .badge-modal-close {
+  border-color: rgba(6, 26, 51, 0.24);
+  background: rgba(6, 26, 51, 0.04);
+  color: #061a33;
+}
+
+[data-theme="light"] .badge-modal-close:hover {
+  background: rgba(6, 26, 51, 0.1);
+  border-color: rgba(6, 26, 51, 0.45);
+}
+
+[data-theme="light"] .badge-modal-arrow {
+  border-color: rgba(6, 26, 51, 0.22);
+  background: rgba(238, 246, 255, 0.92);
+  color: #0b6fb8;
+  box-shadow:
+    0 8px 18px rgba(6, 26, 51, 0.1),
+    inset 0 1px 0 #fff;
+}
+
+[data-theme="light"] .badge-modal-arrow:hover:not([aria-disabled='true']),
+[data-theme="light"] .badge-modal-arrow:focus-visible {
+  border-color: rgba(11, 116, 196, 0.7);
+  background: #fff;
+  color: #061a33;
+}
+
+[data-theme="light"] .badge-modal-col h3 {
+  color: #0b6fb8;
+}
+
+[data-theme="light"] .badge-modal-col li {
+  color: #14304f;
+}
+
+[data-theme="light"] .badge-modal-col--action li::before {
+  background: #0b74c4;
+  box-shadow: none;
+}
+
+[data-theme="light"] .badge-modal-col--impact li::before {
+  background: #b45309;
+  box-shadow: none;
+}
+
+[data-theme="light"] .badge-modal-figure {
+  border-color: rgba(6, 26, 51, 0.12);
+  background: radial-gradient(circle at 50% 42%, rgba(120, 190, 255, 0.26), rgba(255, 255, 255, 0) 72%);
+}
+
+[data-theme="light"] .badge-figure-svg {
+  color: #0b6fb8;
+}
+
+[data-theme="light"] .badge-figure-svg .fig-accent {
+  stroke: #b45309;
+}
+
+[data-theme="light"] .badge-figure-svg .fig-accent-dot {
+  fill: #b45309;
+}
+
+[data-theme="light"] .badge-modal-medal .copy-card-icon {
+  color: #0b74c4;
+  filter: drop-shadow(0 0 6px rgba(11, 116, 196, 0.25));
+}
+
+/* Narrow windows: one column, action -> drawing -> impact, the same order
+   the reader follows in the three-column layout. The arrows move under
+   the card so they never take width from the text. */
+@media (max-width: 900px) {
+  .badge-modal {
+    width: calc(100vw - 24px);
+  }
+
+  .badge-modal-shell {
+    grid-template-areas:
+      'card card'
+      'prev next';
+    grid-template-columns: 1fr 1fr;
+    row-gap: 12px;
+  }
+
+  .badge-modal-arrow--prev {
+    justify-self: end;
+  }
+
+  .badge-modal-arrow--next {
+    justify-self: start;
+  }
+
+  .badge-modal-card {
+    max-height: min(76vh, 780px);
+  }
+
+  .badge-modal-grid,
+  .badge-modal-card.is-experience .badge-modal-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .badge-modal-figure {
+    width: 100%;
+    max-width: 260px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .badge-modal-medal {
+    width: 42px;
+    height: 42px;
+  }
+
+  .badge-modal-medal .copy-card-icon {
+    width: 21px;
+    height: 21px;
+  }
+
+  .badge-modal-title {
+    font-size: 18px;
+  }
+
+  .badge-modal-card {
+    max-height: 88vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #option-panel-text .badge-slide,
+  #option-panel-text .badge-reveal,
+  #option-panel-text .badge-reveal-title,
+  #option-panel-text .badge-pager-track,
+  #option-panel-text .skills-track,
+  #option-panel-text .badge-door,
+  #option-panel-text .badge-door-v {
+    transition: none;
+  }
+}
