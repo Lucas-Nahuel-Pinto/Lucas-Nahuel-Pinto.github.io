@@ -936,6 +936,77 @@ html.is-deeplink #face-veil {
   clip-path: inset(0 0 0 0);
 }
 
+/* Logros double sliding door: two leaves meet at the centre seam, each
+   carrying its half of the medal (centred on the seam), and part sideways
+   on hover/focus. The dark backdrop stays put while the title — fixed in
+   the centre — is uncovered centre-out by a clip-path tracking the leaf
+   edges on the same timing. */
+#option-panel-text .copy-badge-front--door .badge-reveal {
+  transform: none;
+}
+
+#option-panel-text .badge-reveal-title--door {
+  clip-path: inset(0 50% 0 50%);
+  transition: clip-path 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+#option-panel-text .badge-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(12, 44, 84, 0.42), rgba(8, 30, 64, 0.28));
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+  pointer-events: none;
+}
+
+#option-panel-text .badge-door--left {
+  left: 0;
+  border-right: 1px solid rgba(150, 235, 255, 0.4);
+  border-radius: 15px 0 0 15px;
+}
+
+#option-panel-text .badge-door--right {
+  right: 0;
+  border-radius: 0 15px 15px 0;
+}
+
+#option-panel-text .badge-door .copy-badge-medal {
+  position: absolute;
+  top: 50%;
+}
+
+#option-panel-text .badge-door--left .copy-badge-medal {
+  left: 100%;
+  transform: translate(-50%, -50%);
+}
+
+#option-panel-text .badge-door--right .copy-badge-medal {
+  left: 0;
+  transform: translate(-50%, -50%);
+}
+
+#option-panel-text .copy-card--badge:hover .badge-door--left,
+#option-panel-text .copy-card--badge:focus-visible .badge-door--left {
+  transform: translateX(-100%);
+}
+
+#option-panel-text .copy-card--badge:hover .badge-door--right,
+#option-panel-text .copy-card--badge:focus-visible .badge-door--right {
+  transform: translateX(100%);
+}
+
+#option-panel-text .copy-card--badge:hover .badge-reveal-title--door,
+#option-panel-text .copy-card--badge:focus-visible .badge-reveal-title--door {
+  clip-path: inset(0 0 0 0);
+}
+
+[data-theme="light"] #option-panel-text .badge-door {
+  background: linear-gradient(180deg, rgba(6, 26, 51, 0.08), rgba(6, 26, 51, 0.04));
+}
+
 /* Metodología single card: hover only illuminates — no sweep, no panel,
    no title. The link's aria-label still carries the name. */
 #option-panel-text .badge-single-card .badge-reveal,
@@ -1656,7 +1727,8 @@ html.is-deeplink #face-veil {
   #option-panel-text .badge-reveal,
   #option-panel-text .badge-reveal-title,
   #option-panel-text .badge-pager-track,
-  #option-panel-text .skills-track {
+  #option-panel-text .skills-track,
+  #option-panel-text .badge-door {
     transition: none;
   }
 }

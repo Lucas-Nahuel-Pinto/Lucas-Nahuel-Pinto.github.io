@@ -1366,7 +1366,8 @@ export function createOptionPanel() {
   // the dialog to show one text column instead of the achievement's
   // action/impact pair.
   //
-  // Every badge hides its title at rest: the medal slides up on hover/focus
+  // Every badge hides its title at rest. Logros badges open like a double
+  // sliding door (two leaves part sideways); the rest sweep the medal up
   // like a hatch while a dark panel slides up from below, uncovering the
   // title fixed in the centre.
   function buildBadgeCard(item, index, items, job) {
@@ -1391,16 +1392,14 @@ export function createOptionPanel() {
 
     const front = document.createElement('div');
     front.className = 'copy-card-face copy-card-front copy-badge-front';
-    const medal = document.createElement('span');
-    medal.className = 'copy-badge-medal';
-    medal.appendChild(buildCardIcon(item.icon, BADGE_ICON_COLOR));
 
-    // Slide layer (the medal) sweeps up and out on hover/focus. Under it,
-    // the dark reveal panel slides up from below while the title stays
-    // fixed in the centre, uncovered bottom-to-top by the rising panel.
-    const slide = document.createElement('div');
-    slide.className = 'badge-slide';
-    slide.appendChild(medal);
+    const buildMedal = () => {
+      const medal = document.createElement('span');
+      medal.className = 'copy-badge-medal';
+      medal.appendChild(buildCardIcon(item.icon, BADGE_ICON_COLOR));
+      return medal;
+    };
+
     const reveal = document.createElement('div');
     reveal.className = 'badge-reveal';
     reveal.setAttribute('aria-hidden', 'true');
@@ -1411,7 +1410,31 @@ export function createOptionPanel() {
     revealTitle.className = 'copy-badge-title';
     revealTitle.textContent = item.title;
     revealTitleLayer.appendChild(revealTitle);
-    front.append(slide, reveal, revealTitleLayer);
+
+    if (!job && !isLink) {
+      // Logros: double sliding door. Two leaves meet at the centre seam,
+      // each carrying its half of the medal (centred on the seam), and part
+      // sideways on hover/focus to uncover the fixed title.
+      front.classList.add('copy-badge-front--door');
+      revealTitleLayer.classList.add('badge-reveal-title--door');
+      const doorLeft = document.createElement('div');
+      doorLeft.className = 'badge-door badge-door--left';
+      doorLeft.setAttribute('aria-hidden', 'true');
+      doorLeft.appendChild(buildMedal());
+      const doorRight = document.createElement('div');
+      doorRight.className = 'badge-door badge-door--right';
+      doorRight.setAttribute('aria-hidden', 'true');
+      doorRight.appendChild(buildMedal());
+      front.append(reveal, revealTitleLayer, doorLeft, doorRight);
+    } else {
+      // Slide layer (the medal) sweeps up and out on hover/focus. Under it,
+      // the dark reveal panel slides up from below while the title stays
+      // fixed in the centre, uncovered bottom-to-top by the rising panel.
+      const slide = document.createElement('div');
+      slide.className = 'badge-slide';
+      slide.appendChild(buildMedal());
+      front.append(slide, reveal, revealTitleLayer);
+    }
 
     scene.appendChild(front);
     card.appendChild(scene);
