@@ -1366,10 +1366,10 @@ export function createOptionPanel() {
   // the dialog to show one text column instead of the achievement's
   // action/impact pair.
   //
-  // Every badge hides its title at rest. Logros badges open like a double
-  // sliding door (two leaves part sideways); the rest sweep the medal up
-  // like a hatch while a dark panel slides up from below, uncovering the
-  // title fixed in the centre.
+  // Every badge hides its title at rest. Logros and Habilidades badges open
+  // like a horizontal double sliding door (two leaves part sideways);
+  // Proyectos and Experiencia use the vertical door (leaves part
+  // up/down). Both uncover the title fixed in the centre.
   function buildBadgeCard(item, index, items, job) {
     // A badge with an href (Proyectos) is a real link to that page's
     // section; the rest are buttons that open the dialog.
@@ -1425,8 +1425,8 @@ export function createOptionPanel() {
       doorBottom.setAttribute('aria-hidden', 'true');
       doorBottom.appendChild(buildMedal());
       front.append(reveal, revealTitleLayer, doorTop, doorBottom);
-    } else if (!job) {
-      // Logros: double sliding door. Two leaves meet at the centre seam,
+    } else if (!job || job.skills) {
+      // Logros and Habilidades: double sliding door. Two leaves meet at the centre seam,
       // each carrying its half of the medal (centred on the seam), and part
       // sideways on hover/focus to uncover the fixed title.
       front.classList.add('copy-badge-front--door');

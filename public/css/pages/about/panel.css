@@ -991,33 +991,6 @@ html.is-deeplink #face-veil {
   background: linear-gradient(180deg, rgba(6, 26, 51, 0.08), rgba(6, 26, 51, 0.04));
 }
 
-/* Skills badges invert the hatch: the medal sweeps down and out, the dark
-   panel slides down from above, and the fixed title is uncovered
-   top-to-bottom by a clip-path tracking the panel's bottom edge (same
-   duration and easing, mirrored inset). */
-#option-panel-text #skills-panel .badge-reveal {
-  transform: translateY(-100%);
-}
-
-#option-panel-text #skills-panel .badge-reveal-title {
-  clip-path: inset(0 0 100% 0);
-}
-
-#option-panel-text #skills-panel .copy-card--badge:hover .badge-slide,
-#option-panel-text #skills-panel .copy-card--badge:focus-visible .badge-slide {
-  transform: translateY(100%);
-}
-
-#option-panel-text #skills-panel .copy-card--badge:hover .badge-reveal,
-#option-panel-text #skills-panel .copy-card--badge:focus-visible .badge-reveal {
-  transform: translateY(0);
-}
-
-#option-panel-text #skills-panel .copy-card--badge:hover .badge-reveal-title,
-#option-panel-text #skills-panel .copy-card--badge:focus-visible .badge-reveal-title {
-  clip-path: inset(0 0 0 0);
-}
-
 /* Logros double sliding door: two leaves meet at the centre seam, each
    carrying its half of the medal (centred on the seam), and part sideways
    on hover/focus. The dark backdrop stays put while the title — fixed in
