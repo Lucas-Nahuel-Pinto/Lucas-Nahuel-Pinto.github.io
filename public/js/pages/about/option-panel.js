@@ -1465,6 +1465,13 @@ export function createOptionPanel() {
         const box = document.createElement('div');
         box.className = 'badge-box';
         box.setAttribute('aria-hidden', 'true');
+        const back = document.createElement('div');
+        back.className = 'badge-box-back';
+        const wallLeft = document.createElement('div');
+        wallLeft.className = 'badge-box-wall badge-box-wall--left';
+        const wallRight = document.createElement('div');
+        wallRight.className = 'badge-box-wall badge-box-wall--right';
+        box.append(back, wallLeft, wallRight);
         front.append(box);
       }
       front.append(reveal, revealTitleLayer, doorTop, doorBottom);
