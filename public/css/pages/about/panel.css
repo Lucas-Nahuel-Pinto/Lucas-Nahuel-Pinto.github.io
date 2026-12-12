@@ -991,6 +991,126 @@ html.is-deeplink #face-veil {
   background: linear-gradient(180deg, rgba(6, 26, 51, 0.08), rgba(6, 26, 51, 0.04));
 }
 
+#option-panel-text {
+  position: relative;
+}
+
+/* Experiencia first card: an extruded 3D copy of the icon spins in as the
+   vertical doors part and pops out of the card, with the title below it
+   outside the card. The portal lives on the pane so nothing clips it. */
+#option-panel-text .badge-3d-portal {
+  position: absolute;
+  z-index: 5;
+  perspective: 700px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease 0.05s;
+}
+
+#option-panel-text .badge-3d-portal.is-open {
+  opacity: 1;
+}
+
+#option-panel-text .badge-3d-portal::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 108px;
+  width: 130px;
+  height: 18px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55), transparent 70%);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+#option-panel-text .badge-3d-enter {
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  height: 100%;
+  transform: translateX(-50%) translateY(10px) rotateY(-55deg) scale(0.8);
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s;
+}
+
+#option-panel-text .badge-3d-portal.is-open .badge-3d-enter {
+  transform: translateX(-50%) translateY(2px) translateZ(70px) scale(1.3);
+}
+
+#option-panel-text .badge-3d-float {
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: badge-3d-float 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes badge-3d-float {
+  from {
+    transform: translateY(-5px) rotateY(-7deg);
+  }
+  to {
+    transform: translateY(5px) rotateY(7deg);
+  }
+}
+
+#option-panel-text .badge-3d-object {
+  position: relative;
+  width: auto;
+  height: min(112px, 54%);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  animation: badge-3d-spin 6.4s linear infinite;
+}
+
+@keyframes badge-3d-spin {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+#option-panel-text .badge-3d-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+#option-panel-text .badge-3d-layer .copy-card-icon {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 10px rgba(255, 204, 0, 0.55));
+}
+
+/* On this card the title lives in the portal below the card, so the
+   in-front title layer stays hidden. */
+#option-panel-text .copy-card--expfirst .badge-reveal-title {
+  display: none;
+}
+
+#option-panel-text .badge-3d-portal-title {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  font-family: var(--font-heading);
+  font-size: clamp(17px, 1.4vw, 23px);
+  line-height: 1.25;
+  color: #fff;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(2, 10, 25, 0.6);
+  transform: translateX(-50%);
+  /* Same bob as the object's float, minus the sway (text must stay readable). */
+  animation: badge-3d-title-float 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes badge-3d-title-float {
+  from {
+    transform: translate(-50%, -5px);
+  }
+  to {
+    transform: translate(-50%, 5px);
+  }
+}
+
 /* Logros double sliding door: two leaves meet at the centre seam, each
    carrying its half of the medal (centred on the seam), and part sideways
    on hover/focus. The dark backdrop stays put while the title — fixed in
@@ -1806,7 +1926,15 @@ html.is-deeplink #face-veil {
   #option-panel-text .badge-pager-track,
   #option-panel-text .skills-track,
   #option-panel-text .badge-door,
-  #option-panel-text .badge-door-v {
+  #option-panel-text .badge-door-v,
+  #option-panel-text .badge-3d-portal,
+  #option-panel-text .badge-3d-enter {
     transition: none;
+  }
+
+  #option-panel-text .badge-3d-float,
+  #option-panel-text .badge-3d-object,
+  #option-panel-text .badge-3d-portal-title {
+    animation: none;
   }
 }

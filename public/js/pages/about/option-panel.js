@@ -891,6 +891,35 @@ function buildCardIcon(name, strokeColor) {
   return svg;
 }
 
+// Extruded 3D copy of a badge icon (Experiencia first card): the same SVG
+// stacked in depth so the stroke edges read as a solid object when the
+// wrapper rotates in. Pure CSS 3D — no WebGL needed for one small emblem.
+function buildBadge3D(name, color, titleText) {
+  const portal = document.createElement('div');
+  portal.className = 'badge-3d-portal';
+  portal.setAttribute('aria-hidden', 'true');
+  const enter = document.createElement('div');
+  enter.className = 'badge-3d-enter';
+  const float = document.createElement('div');
+  float.className = 'badge-3d-float';
+  const object = document.createElement('div');
+  object.className = 'badge-3d-object';
+  for (let i = 0; i < 8; i++) {
+    const layer = document.createElement('span');
+    layer.className = 'badge-3d-layer';
+    layer.style.transform = 'translateZ(' + (i - 3.5) * 1.5 + 'px)';
+    layer.appendChild(buildCardIcon(name, color));
+    object.appendChild(layer);
+  }
+  float.appendChild(object);
+  enter.appendChild(float);
+  const title = document.createElement('div');
+  title.className = 'badge-3d-portal-title';
+  title.textContent = titleText;
+  portal.append(enter, title);
+  return portal;
+}
+
 export function createOptionPanel() {
   const panel = document.getElementById('option-panel');
   const body = document.getElementById('option-panel-body');
@@ -1086,6 +1115,7 @@ export function createOptionPanel() {
     });
     experienceMeta.textContent = job.meta;
     experienceGrid.setAttribute('aria-labelledby', 'exp-tab-' + index);
+    text.querySelectorAll('.badge-3d-portal').forEach((el) => el.remove());
     experienceGrid.replaceChildren(
       ...job.items.map((item, i) => buildBadgeCard(item, i, job.items, job))
     );
@@ -1374,9 +1404,13 @@ export function createOptionPanel() {
     // A badge with an href (Proyectos) is a real link to that page's
     // section; the rest are buttons that open the dialog.
     const isLink = Boolean(item.href);
+    const isExpFirst =
+      Boolean(job) && !job.skills && job.tab === 'Endava' && index === 0;
     const card = document.createElement(isLink ? 'a' : 'li');
     card.className =
-      'copy-card copy-card--badge' + (isLink ? ' copy-card--linkbadge' : '');
+      'copy-card copy-card--badge' +
+      (isLink ? ' copy-card--linkbadge' : '') +
+      (isExpFirst ? ' copy-card--expfirst' : '');
     if (isLink) {
       card.href = item.href;
     } else {
@@ -1452,6 +1486,48 @@ export function createOptionPanel() {
 
     scene.appendChild(front);
     card.appendChild(scene);
+    // The 3D object + title live outside the card (portal on the pane), so
+    // they can pop beyond its bounds — the grid would clip them otherwise.
+    // Positioned over this card on hover/focus, removed when the grid is
+    // rebuilt (paintExperienceJob / renderCopy).
+    if (isExpFirst) {
+      const portal = buildBadge3D(item.icon, BADGE_ICON_COLOR, item.title);
+      // Deferred: renderCopy replaces the pane's children right after the
+      // build, which would wipe a portal appended during it.
+      queueMicrotask(() => text.appendChild(portal));
+      const placePortal = () => {
+        const cardRect = card.getBoundingClientRect();
+        const paneRect = text.getBoundingClientRect();
+        portal.style.left =
+          cardRect.left - paneRect.left + text.scrollLeft + 'px';
+        portal.style.top =
+          cardRect.top - paneRect.top + text.scrollTop + 'px';
+        portal.style.width = cardRect.width + 'px';
+        portal.style.height = cardRect.height + 'px';
+      };
+      const openPortal = () => {
+        // Only open while the card itself is hovered or keyboard-focused.
+        // The focus return after closing the dialog must not reopen it
+        // while its doors stay shut.
+        if (!card.matches(':hover') && !card.matches(':focus-visible')) return;
+        placePortal();
+        portal.classList.add('is-open');
+      };
+      const closePortal = () => portal.classList.remove('is-open');
+      card.addEventListener('mouseenter', openPortal);
+      card.addEventListener('mouseleave', () => {
+        // Moving the mouse away must not hide the portal while the card
+        // is still keyboard-focused (its doors stay open then too).
+        if (!card.matches(':focus-visible')) closePortal();
+      });
+      card.addEventListener('focus', openPortal);
+      card.addEventListener('blur', () => {
+        if (!card.matches(':hover')) closePortal();
+      });
+      window.addEventListener('resize', () => {
+        if (portal.classList.contains('is-open')) placePortal();
+      });
+    }
     return card;
   }
 
@@ -1591,6 +1667,11 @@ export function createOptionPanel() {
 
   function openBadgeModal(entry) {
     if (!entry) return;
+    // The portal belongs to the hover underneath; park it while the
+    // dialog is up (it must not outlive the modal).
+    text.querySelectorAll('.badge-3d-portal.is-open').forEach((el) =>
+      el.classList.remove('is-open')
+    );
     const dialog = buildBadgeModal();
     renderBadgeModal(entry);
     if (!dialog.open) dialog.showModal();
