@@ -1743,25 +1743,18 @@ html.is-deeplink #face-veil {
   box-shadow: 0 0 8px rgba(250, 204, 21, 0.5);
 }
 
-/* Experience variant: drawing left, text right. */
-.badge-modal-card.is-experience .badge-modal-grid {
+/* Experience and Skills variants: drawing left, text right. */
+.badge-modal-card.is-experience .badge-modal-grid,
+.badge-modal-card.is-skills .badge-modal-grid {
   grid-template-columns: minmax(220px, 0.65fr) minmax(0, 1fr);
 }
 
-.badge-modal-card.is-experience .badge-modal-col--text li {
+.badge-modal-card.is-experience .badge-modal-col--text li,
+.badge-modal-card.is-skills .badge-modal-col--text li {
   padding-left: 0;
 }
 
-/* Skills variant: drawing only, centred at a larger measure. */
-.badge-modal-card.is-skills .badge-modal-grid {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.badge-modal-card.is-skills .badge-modal-figure {
-  width: 100%;
-  max-width: 340px;
-  margin: 0 auto;
-}
+/* Skills variant shares the experience layout (drawing + text). */
 
 /* The drawing reads as a plate, not as an image: a halo behind it and a
    hairline frame tie it to the badge the reader clicked. */
@@ -1975,7 +1968,8 @@ html.is-deeplink #face-veil {
   }
 
   .badge-modal-grid,
-  .badge-modal-card.is-experience .badge-modal-grid {
+  .badge-modal-card.is-experience .badge-modal-grid,
+  .badge-modal-card.is-skills .badge-modal-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 22px;
   }

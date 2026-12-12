@@ -166,34 +166,34 @@ const PANEL_COPY = {
           {
             tab: 'IA agéntica',
             items: [
-              { title: 'Context Engineering', icon: 'context' },
-              { title: 'Harness Engineering', icon: 'harness' },
-              { title: 'Orquestación de agentes de IA', icon: 'orchestration' }
+              { title: 'Context Engineering', icon: 'context', text: 'Diseño qué información le llega a cada agente en cada tarea: instrucciones claras, contexto recortado a lo relevante y ejemplos que alinean el resultado. Un contexto bien curado reduce errores, tokens desperdiciados y respuestas fuera de foco.' },
+              { title: 'Harness Engineering', icon: 'harness', text: 'Construyo el andamiaje que opera a los agentes: agente principal, subagentes especializados, skills por etapa y herramientas conectadas por MCP. El arnés convierte pedidos sueltos en un flujo de trabajo repetible, observable y corregible.' },
+              { title: 'Orquestación de agentes de IA', icon: 'orchestration', text: 'Coordino el trabajo entre un agente principal de QA y subagentes especialistas por fase —research, diseño, automatización, review— repartiendo tareas, revisando entregables y manteniendo el criterio humano en las decisiones clave.' }
             ]
           },
           {
             tab: 'QA funcional',
             items: [
-              { title: 'Integración', icon: 'integration' },
-              { title: 'E2E', icon: 'e2e' },
-              { title: 'Gestión y reportes', icon: 'report' },
-              { title: 'CI', icon: 'cycle' }
+              { title: 'Integración', icon: 'integration', text: 'Pruebo cómo se comunican los módulos entre sí: contratos de API, pasaje de datos y dependencias entre servicios. Detectar el desacople acá evita que el error aparezca recién en el flujo completo.' },
+              { title: 'E2E', icon: 'e2e', text: 'Verifico los flujos completos de usuario de punta a punta, tal como los vive la persona usuaria: desde la entrada hasta la confirmación final, incluyendo los caminos de error más importantes.' },
+              { title: 'Gestión y reportes', icon: 'report', text: 'Traduzco el estado de testing en información accionable: avance de casos, defectos por severidad, cobertura y riesgos abiertos, en reportes claros para que el equipo decida sin adivinar.' },
+              { title: 'CI', icon: 'cycle', text: 'Integro las suites a pipelines de CI para que cada cambio se valide automáticamente al instante: regresión rápida en cada push y suite completa antes del release, sin depender de corridas manuales.' }
             ]
           },
           {
             tab: 'Técnicas y Estrategias',
             items: [
-              { title: 'Estrategias de ejecución', icon: 'strategy' },
-              { title: 'Técnicas de diseño de pruebas', icon: 'design' }
+              { title: 'Estrategias de ejecución', icon: 'strategy', text: 'Defino cómo se ejecuta el testing antes de escribir un caso: orden por riesgo, entornos, datos de prueba, paralelización y criterios de salida, para que la corrida sea eficiente y repetible.' },
+              { title: 'Técnicas de diseño de pruebas', icon: 'design', text: 'Diseño casos con técnicas clásicas y sistemáticas —partición de equivalencias, valores límite, tablas de decisión y casos de uso— para cubrir el comportamiento con pocos casos bien elegidos.' }
             ]
           },
           {
             tab: 'Enfoques y Metodologías',
             items: [
-              { title: 'Shift-Left / Right', icon: 'shift' },
-              { title: 'BDD', icon: 'bdd' },
-              { title: 'Risk Based', icon: 'risk' },
-              { title: 'Scrum', icon: 'scrum' }
+              { title: 'Shift-Left / Right', icon: 'shift', text: 'Shift-left: la calidad empieza temprano, con refinamiento y diseño de pruebas antes de codear. Shift-right: la validación sigue en producción con monitoreo y pruebas sobre el sistema real. El testing no termina en el release.' },
+              { title: 'BDD', icon: 'bdd', text: 'Trabajo con escenarios en lenguaje común entre negocio, desarrollo y QA (Given/When/Then): cada historia se discute con ejemplos concretos antes de escribir código, y esos escenarios quedan como pruebas ejecutables.' },
+              { title: 'Risk Based', icon: 'risk', text: 'Priorizo por riesgo: cruzo impacto en el negocio con probabilidad de falla para concentrar el esfuerzo donde duele más. Lo crítico se prueba a fondo; lo menor, con la cobertura justa.' },
+              { title: 'Scrum', icon: 'scrum', text: 'Trabajo en sprints con refinamiento, planning, dailies, review y retrospectiva: el testing se integra al ritmo del equipo, con estimación y visibilidad del avance en cada iteración.' }
             ]
           }
         ]
@@ -374,34 +374,34 @@ const PANEL_COPY = {
           {
             tab: 'Agentic AI',
             items: [
-              { title: 'Context Engineering', icon: 'context' },
-              { title: 'Harness Engineering', icon: 'harness' },
-              { title: 'AI agent orchestration', icon: 'orchestration' }
+              { title: 'Context Engineering', icon: 'context', text: 'I design what information reaches each agent on each task: clear instructions, context trimmed to what matters and examples that align the output. Well-curated context cuts errors, wasted tokens and off-target answers.' },
+              { title: 'Harness Engineering', icon: 'harness', text: 'I build the scaffolding that operates the agents: a main agent, specialized subagents, skills per stage and tools connected over MCP. The harness turns loose requests into a repeatable, observable and correctable workflow.' },
+              { title: 'AI agent orchestration', icon: 'orchestration', text: 'I coordinate the work between a main QA agent and phase specialists —research, design, automation, review— assigning tasks, checking deliverables and keeping human judgment on the key decisions.' }
             ]
           },
           {
             tab: 'Functional QA',
             items: [
-              { title: 'Integration', icon: 'integration' },
-              { title: 'E2E', icon: 'e2e' },
-              { title: 'Management & reporting', icon: 'report' },
-              { title: 'CI', icon: 'cycle' }
+              { title: 'Integration', icon: 'integration', text: 'I test how modules communicate with each other: API contracts, data passing and service dependencies. Catching a mismatch here keeps the error from surfacing only in the full flow.' },
+              { title: 'E2E', icon: 'e2e', text: 'I verify complete user journeys end to end, exactly as the user lives them: from entry to final confirmation, including the most important error paths.' },
+              { title: 'Management & reporting', icon: 'report', text: 'I turn testing status into actionable information: case progress, defects by severity, coverage and open risks, in clear reports so the team can decide without guessing.' },
+              { title: 'CI', icon: 'cycle', text: 'I wire the suites into CI pipelines so every change is validated automatically on the spot: fast regression on each push and the full suite before release, with no manual runs.' }
             ]
           },
           {
             tab: 'Techniques & Strategies',
             items: [
-              { title: 'Execution strategies', icon: 'strategy' },
-              { title: 'Test design techniques', icon: 'design' }
+              { title: 'Execution strategies', icon: 'strategy', text: 'I define how testing runs before writing a single case: risk-based ordering, environments, test data, parallelization and exit criteria, so the run is efficient and repeatable.' },
+              { title: 'Test design techniques', icon: 'design', text: 'I design cases with classic, systematic techniques —equivalence partitioning, boundary values, decision tables and use cases— to cover behavior with a few well-chosen cases.' }
             ]
           },
           {
             tab: 'Approaches & Methodologies',
             items: [
-              { title: 'Shift-Left / Right', icon: 'shift' },
-              { title: 'BDD', icon: 'bdd' },
-              { title: 'Risk Based', icon: 'risk' },
-              { title: 'Scrum', icon: 'scrum' }
+              { title: 'Shift-Left / Right', icon: 'shift', text: 'Shift-left: quality starts early, with refinement and test design before coding. Shift-right: validation continues in production with monitoring and testing on the real system. Testing does not end at release.' },
+              { title: 'BDD', icon: 'bdd', text: 'I work with scenarios in a shared language between business, development and QA (Given/When/Then): every story is discussed with concrete examples before code is written, and those scenarios stay as executable tests.' },
+              { title: 'Risk Based', icon: 'risk', text: 'I prioritize by risk: business impact crossed with failure probability, to concentrate effort where it hurts most. Critical areas get deep testing; minor ones, just enough coverage.' },
+              { title: 'Scrum', icon: 'scrum', text: 'I work in sprints with refinement, planning, dailies, review and retrospective: testing integrates with the team rhythm, with estimation and visible progress every iteration.' }
             ]
           }
         ]
@@ -1124,8 +1124,8 @@ export function createOptionPanel() {
   }
 
   // Skills (Habilidades): the experience tabbed layout, grouped by area and
-  // with no meta line. Items carry only a title and an icon — the dialog
-  // shows the drawing and the title, no paragraph.
+  // with no meta line. Items carry a title, an icon and a short text; the
+  // dialog shows drawing + text like Experiencia.
   let skillsGroups = [];
   let skillsTabs = [];
   let skillsGrid = null;
@@ -1719,9 +1719,7 @@ export function createOptionPanel() {
     }
     badgeModalTitle.textContent = item.title;
     badgeModalMedal.replaceChildren(buildCardIcon(item.icon, BADGE_ICON_COLOR));
-    if (isSkills) {
-      badgeModalGrid.replaceChildren(buildModalFigure(item.icon));
-    } else if (isExperience) {
+    if (isSkills || isExperience) {
       badgeModalGrid.replaceChildren(
         buildModalFigure(item.icon),
         buildModalColumn('text', '', [item.text])
