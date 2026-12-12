@@ -1458,6 +1458,15 @@ export function createOptionPanel() {
       doorBottom.className = 'badge-door-v badge-door--bottom';
       doorBottom.setAttribute('aria-hidden', 'true');
       doorBottom.appendChild(buildMedal());
+      if (isExpFirst) {
+        // Interior box behind the doors: recessed back wall + converging
+        // top/bottom walls so the opening reads as a deep cavity the 3D
+        // object emerges from (its portal layer floats above all this).
+        const box = document.createElement('div');
+        box.className = 'badge-box';
+        box.setAttribute('aria-hidden', 'true');
+        front.append(box);
+      }
       front.append(reveal, revealTitleLayer, doorTop, doorBottom);
     } else if (!job || job.skills) {
       // Logros and Habilidades: double sliding door. Two leaves meet at the centre seam,

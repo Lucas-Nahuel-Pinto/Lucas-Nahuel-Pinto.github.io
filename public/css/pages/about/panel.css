@@ -1083,6 +1083,50 @@ html.is-deeplink #face-veil {
 
 /* On this card the title lives in the portal below the card, so the
    in-front title layer stays hidden. */
+/* Interior box (first Experiencia card): a recessed cavity behind the
+   parting leaves — dark back wall, converging ceiling/floor planes and
+   deep inset shadows on every edge — so the opening reads as depth. */
+#option-panel-text .badge-box {
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  overflow: hidden;
+  background: radial-gradient(ellipse 62% 50% at 50% 40%, rgba(34, 84, 140, 0.38), rgba(2, 6, 15, 0.94) 72%);
+  box-shadow:
+    inset 0 22px 30px rgba(0, 0, 0, 0.85),
+    inset 0 -22px 30px rgba(0, 0, 0, 0.7),
+    inset 22px 0 30px rgba(0, 0, 0, 0.55),
+    inset -22px 0 30px rgba(0, 0, 0, 0.55),
+    inset 0 0 60px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+#option-panel-text .badge-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 24%;
+  background: linear-gradient(180deg, rgba(140, 220, 255, 0.13), rgba(0, 0, 0, 0.35));
+  clip-path: polygon(10% 0, 90% 0, 76% 100%, 24% 100%);
+}
+
+#option-panel-text .badge-box::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 8%;
+  right: 8%;
+  height: 24%;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.55), rgba(10, 20, 38, 0.1));
+  clip-path: polygon(24% 0, 76% 0, 90% 100%, 10% 100%);
+}
+
+#option-panel-text .copy-card--expfirst .badge-reveal {
+  display: none;
+}
+
 #option-panel-text .copy-card--expfirst .badge-reveal-title {
   display: none;
 }
