@@ -1062,6 +1062,16 @@ html.is-deeplink #face-veil {
   animation: badge-3d-spin 6.4s linear infinite;
 }
 
+/* Metodología's taller card gets a proportionally larger object. */
+#option-panel-text .badge-3d-portal--single .badge-3d-object {
+  height: min(150px, 54%);
+}
+
+/* Lower anchor so the spinning object clears the pane's top edge. */
+#option-panel-text .badge-3d-portal--single .badge-3d-enter {
+  top: 38px;
+}
+
 @keyframes badge-3d-spin {
   to {
     transform: rotateY(360deg);
@@ -1286,6 +1296,69 @@ html.is-deeplink #face-veil {
 
 #option-panel-text .badge-single-card .copy-badge-medal .copy-card-icon {
   filter: drop-shadow(0 0 10px rgba(255, 204, 0, 0.55));
+}
+
+/* Metodología gate: horizontal double door — the top leaf slides right,
+   the bottom leaf slides left, each carrying its half of the medal
+   (centred on the seam). The dark interior shows between them; no title. */
+#option-panel-text .copy-badge-front--mcdoor .badge-reveal {
+  display: block;
+  transform: none;
+}
+
+#option-panel-text .badge-door-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(12, 44, 84, 0.42), rgba(8, 30, 64, 0.28));
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+  pointer-events: none;
+}
+
+#option-panel-text .badge-door-h--top {
+  top: 0;
+  border-bottom: 1px solid rgba(150, 235, 255, 0.4);
+  border-radius: 15px 15px 0 0;
+}
+
+#option-panel-text .badge-door-h--bottom {
+  bottom: 0;
+  border-radius: 0 0 15px 15px;
+}
+
+#option-panel-text .badge-single-card .badge-door-h .copy-badge-medal {
+  position: absolute;
+  left: 50%;
+  width: auto;
+  height: min(200px, 128%);
+  aspect-ratio: 1;
+}
+
+#option-panel-text .badge-door-h--top .copy-badge-medal {
+  top: 100%;
+  transform: translate(-50%, -50%);
+}
+
+#option-panel-text .badge-door-h--bottom .copy-badge-medal {
+  top: 0;
+  transform: translate(-50%, -50%);
+}
+
+#option-panel-text .badge-single-card:hover .badge-door-h--top,
+#option-panel-text .badge-single-card:focus-visible .badge-door-h--top {
+  transform: translateX(100%);
+}
+
+#option-panel-text .badge-single-card:hover .badge-door-h--bottom,
+#option-panel-text .badge-single-card:focus-visible .badge-door-h--bottom {
+  transform: translateX(-100%);
+}
+
+[data-theme="light"] #option-panel-text .badge-door-h {
+  background: linear-gradient(180deg, rgba(6, 26, 51, 0.08), rgba(6, 26, 51, 0.04));
 }
 
 /* Light theme: the emblem becomes a lit badge on white glass. */
@@ -2009,6 +2082,7 @@ html.is-deeplink #face-veil {
   #option-panel-text .skills-track,
   #option-panel-text .badge-door,
   #option-panel-text .badge-door-v,
+  #option-panel-text .badge-door-h,
   #option-panel-text .badge-3d-portal,
   #option-panel-text .badge-3d-enter {
     transition: none;
