@@ -1021,6 +1021,10 @@ export function createOptionPanel() {
     // A rebuilt grid invalidates the dialog's item data: close it rather than
     // leave a stale badge on screen after a language or section change.
     closeBadgeModal();
+    // The metodologia portal lives on <body>; drop stale copies on rebuild.
+    document
+      .querySelectorAll('.badge-3d-portal--single')
+      .forEach((el) => el.remove());
     const type = content && content.type;
     const isBadges = type === 'badges';
     const isExperience = type === 'experience';
@@ -1355,16 +1359,15 @@ export function createOptionPanel() {
 
     // Portal with the spinning 3D icon + title below it, positioned over
     // this card on hover/focus (same pattern as the Experiencia first card).
+    // It lives on <body> as a fixed layer so the object can overflow the
+    // card (and even the pane) without being clipped by either.
     const portal = buildBadge3D(item.icon, BADGE_ICON_COLOR, item.title);
     portal.classList.add('badge-3d-portal--single');
-    queueMicrotask(() => text.appendChild(portal));
+    document.body.appendChild(portal);
     const placePortal = () => {
       const cardRect = card.getBoundingClientRect();
-      const paneRect = text.getBoundingClientRect();
-      portal.style.left =
-        cardRect.left - paneRect.left + text.scrollLeft + 'px';
-      portal.style.top =
-        cardRect.top - paneRect.top + text.scrollTop + 'px';
+      portal.style.left = cardRect.left + 'px';
+      portal.style.top = cardRect.top + 'px';
       portal.style.width = cardRect.width + 'px';
       portal.style.height = cardRect.height + 'px';
     };
@@ -1383,6 +1386,9 @@ export function createOptionPanel() {
       if (!card.matches(':hover')) closePortal();
     });
     window.addEventListener('resize', () => {
+      if (portal.classList.contains('is-open')) placePortal();
+    });
+    text.addEventListener('scroll', () => {
       if (portal.classList.contains('is-open')) placePortal();
     });
 
