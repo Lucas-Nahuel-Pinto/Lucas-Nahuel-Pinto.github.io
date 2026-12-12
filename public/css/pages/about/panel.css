@@ -1498,6 +1498,30 @@ html.is-deeplink #face-veil {
   backdrop-filter: blur(7px);
 }
 
+/* Opening transition: the panel's own ease (cubic-bezier(0.16, 1, 0.3, 1),
+   520ms on the sliding door) shortened to 450ms — the modal rises 14px,
+   settles from scale .97 and fades in while the backdrop dims. */
+.badge-modal {
+  transition:
+    opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.badge-modal::backdrop {
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@starting-style {
+  .badge-modal {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+
+  .badge-modal::backdrop {
+    opacity: 0;
+  }
+}
+
 /* Arrows flanking the card: a grid so the card keeps the centre column and
    the buttons never squeeze its measure. */
 .badge-modal-shell {
@@ -1993,6 +2017,11 @@ html.is-deeplink #face-veil {
   #option-panel-text .badge-door-v,
   #option-panel-text .badge-3d-portal,
   #option-panel-text .badge-3d-enter {
+    transition: none;
+  }
+
+  .badge-modal,
+  .badge-modal::backdrop {
     transition: none;
   }
 
