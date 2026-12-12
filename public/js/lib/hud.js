@@ -11,6 +11,7 @@
  * Geometry, fills and states live in css/base/hud.css; state, persistence
  * and the artwork swap live in js/lib/theme.js and js/lib/i18n.js.
  */
+import { initBadges } from './badges.js';
 
 const SHAPE = `
   <svg class="corner-hud__shape" viewBox="0 0 260 260" aria-hidden="true">
@@ -102,4 +103,6 @@ export function initHud() {
     hud.innerHTML = SHAPE + CORE[variant] + SECTORS;
     hud.dataset.mounted = 'true';
   });
+  // The collectible-badges button + checklist ride along on every page.
+  initBadges();
 }

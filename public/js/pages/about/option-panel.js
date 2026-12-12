@@ -5,6 +5,7 @@
  */
 import { contactMailto } from '/js/lib/contact-link.js';
 import { getLang, t } from '/js/lib/i18n.js';
+import { collectCard, markSection } from '/js/lib/badges.js';
 
 const PANEL_COPY = {
   es: {
@@ -1691,6 +1692,29 @@ export function createOptionPanel() {
     const dialog = buildBadgeModal();
     renderBadgeModal(entry);
     if (!dialog.open) dialog.showModal();
+    // Clicking the badge collects it (completion may schedule the
+    // congratulation once this dialog closes).
+    collectCard(badgeCardId(entry));
+  }
+
+  // Catalog ids in js/lib/badges.js derive from the same fields: logros by
+  // icon, experiencia by tab + icon, habilidades by icon.
+  function badgeCardId(entry) {
+    const item = entry.items[entry.index];
+    if (entry.job && entry.job.skills) return 'skill-' + item.icon;
+    if (entry.job) {
+      return 'exp-' + entry.job.tab.toLowerCase() + '-' + item.icon;
+    }
+    return 'logro-' + item.icon;
+  }
+
+  function collectLinkCard(card) {
+    if (card.classList.contains('badge-single-card')) {
+      collectCard('metodologia-card');
+    } else if (card.classList.contains('copy-card--linkbadge')) {
+      const slug = (card.getAttribute('href') || '').split('#')[1];
+      if (slug) collectCard('proyecto-' + slug);
+    }
   }
 
   function stepBadgeModal(direction) {
@@ -1792,15 +1816,23 @@ export function createOptionPanel() {
     const wasSelecting = selectingInCard;
     selectingInCard = false;
     if (!card || wasSelecting) return;
-    // A badge that is a real link (Metodología) navigates on its own.
-    if (card.tagName === 'A') return;
+    // A badge that is a real link (Proyectos, Metodología) collects on the
+    // click, then navigates on its own.
+    if (card.tagName === 'A') {
+      collectLinkCard(card);
+      return;
+    }
     openBadgeModal(badgeItems.get(card));
   });
   text.addEventListener('keydown', (event) => {
     const card = event.target.closest && event.target.closest('.copy-card--badge');
     if (!card) return;
-    // Links keep their native Enter activation (see click handler above).
-    if (card.tagName === 'A') return;
+    // Links keep their native Enter activation (see click handler above),
+    // but the Enter click still collects the card first.
+    if (card.tagName === 'A') {
+      if (event.key === 'Enter') collectLinkCard(card);
+      return;
+    }
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       openBadgeModal(badgeItems.get(card));
@@ -1847,6 +1879,7 @@ export function createOptionPanel() {
     const copy = strings[key];
     if (!copy) return false;
     currentKey = key;
+    markSection('panel:' + key.slice(1));
     title.textContent = copy.title;
     title.style.color = copy.color;
 

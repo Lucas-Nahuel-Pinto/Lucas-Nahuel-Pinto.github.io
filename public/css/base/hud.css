@@ -294,3 +294,405 @@ html[data-theme] .corner-hud:has(.hud-sector--theme:focus-visible) .corner-hud__
     --hud-scale: 0.3;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Collectible badges: fixed top-right button (every page, rides above the
+   about option panel — shifted left while that panel is open so it never
+   covers the panel's own close button) and the checklist dialog, built by
+   js/lib/badges.js. Glass recipe matches the HUD chips and panel panes.
+   --------------------------------------------------------------------------- */
+.badges-button {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: #eaf9ff;
+  background:
+    linear-gradient(112deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03) 45%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, rgba(8, 36, 84, 0.88), rgba(2, 10, 28, 0.94));
+  border: 1px solid rgba(126, 232, 255, 0.45);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 26px rgba(2, 8, 20, 0.45);
+  backdrop-filter: blur(12px) saturate(1.25);
+  -webkit-backdrop-filter: blur(12px) saturate(1.25);
+  cursor: pointer;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.badges-button svg {
+  width: 20px;
+  height: 20px;
+  color: #ffcc00;
+}
+
+.badges-button:hover,
+.badges-button:focus-visible {
+  border-color: rgba(180, 240, 255, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 18px rgba(0, 170, 255, 0.35),
+    0 10px 26px rgba(2, 8, 20, 0.45);
+  outline: none;
+}
+
+body:has(#option-panel.is-open) .badges-button {
+  transform: translateX(-72px);
+}
+
+[data-theme="light"] .badges-button {
+  color: #061a33;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(222, 238, 255, 0.82));
+  border-color: rgba(6, 26, 51, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 10px 24px rgba(6, 26, 51, 0.16);
+}
+
+.badges-modal {
+  width: min(720px, calc(100vw - 32px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  overflow: visible;
+  transition:
+    opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.badges-modal::backdrop {
+  background: rgba(2, 8, 20, 0.72);
+  backdrop-filter: blur(7px);
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@starting-style {
+  .badges-modal {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+
+  .badges-modal::backdrop {
+    opacity: 0;
+  }
+}
+
+.badges-card {
+  display: flex;
+  flex-direction: column;
+  max-height: min(86vh, 780px);
+  overflow: hidden;
+  border: 1px solid rgba(126, 232, 255, 0.35);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 78% -10%, rgba(0, 150, 255, 0.16), rgba(0, 20, 60, 0) 58%),
+    linear-gradient(158deg, #08203c 0%, #051229 55%, #04101f 100%);
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.badges-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid rgba(126, 232, 255, 0.16);
+  background: linear-gradient(180deg, #08203c, #071a33);
+}
+
+.badges-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(19px, 1.7vw, 24px);
+  line-height: 1.2;
+  color: #fff;
+}
+
+.badges-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid rgba(200, 240, 255, 0.32);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: #eaf9ff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.badges-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(200, 240, 255, 0.7);
+}
+
+.badges-close:focus-visible {
+  outline: 2px solid #facc15;
+  outline-offset: 2px;
+}
+
+.badges-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px 4px;
+}
+
+.badges-progress-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(126, 232, 255, 0.15);
+  overflow: hidden;
+}
+
+.badges-progress-bar {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #00beff, #005abe);
+  transition: width 0.4s ease;
+}
+
+.badges-progress-text {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(234, 249, 255, 0.75);
+}
+
+.badges-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 22px 22px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(126, 232, 255, 0.4) transparent;
+}
+
+.badges-heading {
+  margin: 20px 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7fdcff;
+}
+
+.badges-group-title {
+  margin: 14px 0 6px;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(234, 249, 255, 0.85);
+}
+
+.badges-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badges-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: rgba(234, 249, 255, 0.45);
+}
+
+.badges-row.is-done {
+  color: #fff;
+}
+
+.badges-check {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid rgba(126, 232, 255, 0.5);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+}
+
+.badges-row.is-done .badges-check {
+  background: linear-gradient(180deg, #00beff, #005abe);
+  border-color: rgba(160, 240, 255, 0.9);
+}
+
+.badges-row.is-done .badges-check::after {
+  content: '✓';
+}
+
+.badges-final {
+  margin-top: 16px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 204, 0, 0.5);
+  border-radius: 12px;
+  background: rgba(255, 204, 0, 0.08);
+}
+
+.badges-final .badges-row {
+  color: #ffd75e;
+  font-family: var(--font-heading);
+  letter-spacing: 0.06em;
+}
+
+.badges-final .badges-check {
+  border-color: rgba(255, 204, 0, 0.8);
+  background: linear-gradient(180deg, #ffcc00, #b8860b);
+  color: #231803;
+}
+
+.badges-congrats-card {
+  align-items: center;
+  text-align: center;
+  padding: 34px 28px 28px;
+  gap: 10px;
+}
+
+.badges-congrats-medal {
+  color: #ffcc00;
+  filter: drop-shadow(0 0 22px rgba(255, 204, 0, 0.55));
+}
+
+.badges-congrats-medal svg {
+  width: 92px;
+  height: 92px;
+}
+
+.badges-congrats-text {
+  margin: 0;
+  max-width: 42ch;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(234, 249, 255, 0.85);
+}
+
+.badges-congrats-name {
+  margin: 2px 0 6px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffcc00;
+}
+
+.badges-congrats-btn {
+  padding: 11px 22px;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: linear-gradient(180deg, #00beff, #005abe);
+  border: 1px solid rgba(160, 240, 255, 0.7);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.badges-congrats-btn:hover,
+.badges-congrats-btn:focus-visible {
+  border-color: rgba(200, 245, 255, 0.95);
+  box-shadow: 0 0 18px rgba(0, 170, 255, 0.4);
+  outline: none;
+}
+
+.badges-congrats-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  margin-left: 0;
+}
+
+.badges-congrats-card {
+  position: relative;
+}
+
+[data-theme="light"] .badges-card {
+  border-color: rgba(6, 26, 51, 0.16);
+  background:
+    radial-gradient(circle at 78% -10%, rgba(120, 190, 255, 0.32), rgba(255, 255, 255, 0) 58%),
+    linear-gradient(158deg, #f8fcff 0%, #eef6ff 60%, #e8f2ff 100%);
+  color: #061a33;
+  box-shadow:
+    0 30px 80px rgba(6, 26, 51, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+[data-theme="light"] .badges-head {
+  border-bottom-color: rgba(6, 26, 51, 0.1);
+  background: linear-gradient(180deg, #f8fcff, #f1f8ff);
+}
+
+[data-theme="light"] .badges-title {
+  color: #061a33;
+}
+
+[data-theme="light"] .badges-heading {
+  color: #0b6fb8;
+}
+
+[data-theme="light"] .badges-group-title {
+  color: rgba(6, 26, 51, 0.8);
+}
+
+[data-theme="light"] .badges-row {
+  color: rgba(6, 26, 51, 0.5);
+}
+
+[data-theme="light"] .badges-row.is-done {
+  color: #061a33;
+}
+
+[data-theme="light"] .badges-progress-text {
+  color: rgba(6, 26, 51, 0.65);
+}
+
+[data-theme="light"] .badges-close {
+  border-color: rgba(6, 26, 51, 0.24);
+  background: rgba(6, 26, 51, 0.04);
+  color: #061a33;
+}
+
+@media (max-width: 640px) {
+  .badges-button {
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badges-button,
+  .badges-modal,
+  .badges-modal::backdrop {
+    transition: none;
+  }
+}
