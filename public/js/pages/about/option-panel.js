@@ -895,6 +895,22 @@ function buildCardIcon(name, strokeColor) {
 // Extruded 3D copy of a badge icon (Experiencia first card): the same SVG
 // stacked in depth so the stroke edges read as a solid object when the
 // wrapper rotates in. Pure CSS 3D — no WebGL needed for one small emblem.
+// Interior perspective box: recessed back wall plus four converging
+// wall planes, shared by the first Experiencia card and Metodología.
+function buildBadgeBox() {
+  const box = document.createElement('div');
+  box.className = 'badge-box';
+  box.setAttribute('aria-hidden', 'true');
+  const back = document.createElement('div');
+  back.className = 'badge-box-back';
+  const wallLeft = document.createElement('div');
+  wallLeft.className = 'badge-box-wall badge-box-wall--left';
+  const wallRight = document.createElement('div');
+  wallRight.className = 'badge-box-wall badge-box-wall--right';
+  box.append(back, wallLeft, wallRight);
+  return box;
+}
+
 function buildBadge3D(name, color, titleText) {
   const portal = document.createElement('div');
   portal.className = 'badge-3d-portal';
@@ -1308,31 +1324,68 @@ export function createOptionPanel() {
     scene.className = 'copy-card-scene';
 
     const front = document.createElement('div');
-    front.className = 'copy-card-face copy-card-front copy-badge-front';
+    front.className =
+      'copy-card-face copy-card-front copy-badge-front copy-badge-front--mcdoor';
 
-    const medal = document.createElement('span');
-    medal.className = 'copy-badge-medal';
-    medal.appendChild(buildCardIcon(item.icon, BADGE_ICON_COLOR));
+    const buildMedalCopy = () => {
+      const medal = document.createElement('span');
+      medal.className = 'copy-badge-medal';
+      medal.appendChild(buildCardIcon(item.icon, BADGE_ICON_COLOR));
+      return medal;
+    };
 
-    const slide = document.createElement('div');
-    slide.className = 'badge-slide';
-    slide.appendChild(medal);
+    // Interior perspective box behind the leaves (same cavity as the
+    // first Experiencia card); the 3D object emerges from it below.
+    front.append(buildBadgeBox());
 
-    const reveal = document.createElement('div');
-    reveal.className = 'badge-reveal';
-    reveal.setAttribute('aria-hidden', 'true');
+    // Horizontal double door: the top leaf slides right and the bottom
+    // leaf slides left, each carrying its half of the medal.
+    const doorTop = document.createElement('div');
+    doorTop.className = 'badge-door-h badge-door-h--top';
+    doorTop.setAttribute('aria-hidden', 'true');
+    doorTop.appendChild(buildMedalCopy());
+    const doorBottom = document.createElement('div');
+    doorBottom.className = 'badge-door-h badge-door-h--bottom';
+    doorBottom.setAttribute('aria-hidden', 'true');
+    doorBottom.appendChild(buildMedalCopy());
 
-    const revealTitleLayer = document.createElement('div');
-    revealTitleLayer.className = 'badge-reveal-title';
-    revealTitleLayer.setAttribute('aria-hidden', 'true');
-    const revealTitle = document.createElement('span');
-    revealTitle.className = 'copy-badge-title';
-    revealTitle.textContent = item.title;
-    revealTitleLayer.appendChild(revealTitle);
-
-    front.append(slide, reveal, revealTitleLayer);
+    front.append(doorTop, doorBottom);
     scene.appendChild(front);
     card.appendChild(scene);
+
+    // Portal with the spinning 3D icon + title below it, positioned over
+    // this card on hover/focus (same pattern as the Experiencia first card).
+    const portal = buildBadge3D(item.icon, BADGE_ICON_COLOR, item.title);
+    portal.classList.add('badge-3d-portal--single');
+    queueMicrotask(() => text.appendChild(portal));
+    const placePortal = () => {
+      const cardRect = card.getBoundingClientRect();
+      const paneRect = text.getBoundingClientRect();
+      portal.style.left =
+        cardRect.left - paneRect.left + text.scrollLeft + 'px';
+      portal.style.top =
+        cardRect.top - paneRect.top + text.scrollTop + 'px';
+      portal.style.width = cardRect.width + 'px';
+      portal.style.height = cardRect.height + 'px';
+    };
+    const openPortal = () => {
+      if (!card.matches(':hover') && !card.matches(':focus-visible')) return;
+      placePortal();
+      portal.classList.add('is-open');
+    };
+    const closePortal = () => portal.classList.remove('is-open');
+    card.addEventListener('mouseenter', openPortal);
+    card.addEventListener('mouseleave', () => {
+      if (!card.matches(':focus-visible')) closePortal();
+    });
+    card.addEventListener('focus', openPortal);
+    card.addEventListener('blur', () => {
+      if (!card.matches(':hover')) closePortal();
+    });
+    window.addEventListener('resize', () => {
+      if (portal.classList.contains('is-open')) placePortal();
+    });
+
     wrap.appendChild(card);
     return wrap;
   }
@@ -1463,17 +1516,7 @@ export function createOptionPanel() {
         // Interior box behind the doors: recessed back wall + converging
         // top/bottom walls so the opening reads as a deep cavity the 3D
         // object emerges from (its portal layer floats above all this).
-        const box = document.createElement('div');
-        box.className = 'badge-box';
-        box.setAttribute('aria-hidden', 'true');
-        const back = document.createElement('div');
-        back.className = 'badge-box-back';
-        const wallLeft = document.createElement('div');
-        wallLeft.className = 'badge-box-wall badge-box-wall--left';
-        const wallRight = document.createElement('div');
-        wallRight.className = 'badge-box-wall badge-box-wall--right';
-        box.append(back, wallLeft, wallRight);
-        front.append(box);
+        front.append(buildBadgeBox());
       }
       front.append(reveal, revealTitleLayer, doorTop, doorBottom);
     } else if (!job || job.skills) {
