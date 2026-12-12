@@ -1064,7 +1064,13 @@ html.is-deeplink #face-veil {
 
 /* Metodología's taller card gets a proportionally larger object. */
 #option-panel-text .badge-3d-portal--single .badge-3d-object {
-  height: min(150px, 54%);
+  height: min(104px, 40%);
+}
+
+/* Title anchored just below the object's layout box so the smaller
+   object and the title never overlap at any card height. */
+#option-panel-text .badge-3d-portal--single .badge-3d-portal-title {
+  top: calc(60px + min(104px, 40%));
 }
 
 /* Lower anchor so the spinning object clears the pane's top edge. */
