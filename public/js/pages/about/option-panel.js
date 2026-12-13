@@ -1505,8 +1505,23 @@ export function createOptionPanel() {
     revealTitle.textContent = item.title;
     revealTitleLayer.appendChild(revealTitle);
 
-    if (isLink || (job && !job.skills)) {
-      // Proyectos and Experiencia: vertical double door — top and bottom
+    if (isLink) {
+      // Proyectos: diagonal double door — the top-left triangle slides up
+      // and the bottom-right triangle slides down along their shared
+      // diagonal seam, uncovering the fixed title centre-out.
+      front.classList.add('copy-badge-front--diag');
+      revealTitleLayer.classList.add('badge-reveal-title--diag');
+      const doorTl = document.createElement('div');
+      doorTl.className = 'badge-door-d badge-door-d--tl';
+      doorTl.setAttribute('aria-hidden', 'true');
+      doorTl.appendChild(buildMedal());
+      const doorBr = document.createElement('div');
+      doorBr.className = 'badge-door-d badge-door-d--br';
+      doorBr.setAttribute('aria-hidden', 'true');
+      doorBr.appendChild(buildMedal());
+      front.append(reveal, revealTitleLayer, doorTl, doorBr);
+    } else if (job && !job.skills) {
+      // Experiencia: vertical double door — top and bottom
       // leaves part upward/downward, uncovering the fixed title.
       front.classList.add('copy-badge-front--door-v');
       revealTitleLayer.classList.add('badge-reveal-title--door-v');

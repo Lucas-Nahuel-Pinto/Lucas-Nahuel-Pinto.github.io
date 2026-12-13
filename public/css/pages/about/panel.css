@@ -991,6 +991,80 @@ html.is-deeplink #face-veil {
   background: linear-gradient(180deg, rgba(6, 26, 51, 0.08), rgba(6, 26, 51, 0.04));
 }
 
+/* Proyectos diagonal door: two triangular leaves split along the
+   bottom-left-to-top-right diagonal. The top-left triangle slides up,
+   the bottom-right slides down, and the fixed title is uncovered
+   centre-out along the diagonal by a clip-path whose edges track the
+   leaf hypotenuses on the same timing. */
+#option-panel-text .copy-badge-front--diag .badge-reveal {
+  display: block;
+  transform: none;
+}
+
+#option-panel-text .copy-badge-front--diag .badge-reveal-title .copy-badge-title {
+  padding: 0;
+  max-width: none;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+#option-panel-text .copy-card--linkbadge .badge-reveal-title--diag {
+  clip-path: polygon(0 100%, 100% 0, 100% 0, 0 100%);
+  opacity: 1;
+  transform: none;
+  transition: clip-path 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+#option-panel-text .badge-door-d {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+  pointer-events: none;
+}
+
+#option-panel-text .badge-door-d--tl {
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  background: linear-gradient(135deg, rgba(140, 220, 255, 0.1), rgba(12, 44, 84, 0.42) 55%);
+}
+
+#option-panel-text .badge-door-d--br {
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(315deg, rgba(140, 220, 255, 0.06), rgba(8, 30, 64, 0.34) 55%);
+}
+
+#option-panel-text .badge-door-d .copy-badge-medal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#option-panel-text .copy-card--linkbadge:hover .badge-door-d--tl,
+#option-panel-text .copy-card--linkbadge:focus-visible .badge-door-d--tl {
+  transform: translateY(-100%);
+}
+
+#option-panel-text .copy-card--linkbadge:hover .badge-door-d--br,
+#option-panel-text .copy-card--linkbadge:focus-visible .badge-door-d--br {
+  transform: translateY(100%);
+}
+
+#option-panel-text .copy-card--badge:hover .badge-reveal-title--diag,
+#option-panel-text .copy-card--badge:focus-visible .badge-reveal-title--diag {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+[data-theme="light"] #option-panel-text .badge-door-d--tl {
+  background: linear-gradient(135deg, rgba(6, 26, 51, 0.1), rgba(6, 26, 51, 0.04) 55%);
+}
+
+[data-theme="light"] #option-panel-text .badge-door-d--br {
+  background: linear-gradient(315deg, rgba(6, 26, 51, 0.06), rgba(6, 26, 51, 0.03) 55%);
+}
+
 #option-panel-text {
   position: relative;
 }
@@ -2105,6 +2179,7 @@ html.is-deeplink #face-veil {
   #option-panel-text .skills-track,
   #option-panel-text .badge-door,
   #option-panel-text .badge-door-v,
+  #option-panel-text .badge-door-d,
   #option-panel-text .badge-door-h,
   .badge-3d-portal,
   .badge-3d-enter {
