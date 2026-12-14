@@ -152,6 +152,42 @@ const PANEL_COPY = {
               'La visualización de dependencias y el sistema de alertas facilitaron la identificación de errores y conflictos.',
               'Mientras que la posibilidad de cambiar modelos y administrar componentes brindó mayor flexibilidad y control sobre el comportamiento de los agentes.'
             ]
+          },
+          {
+            title: 'Mejora del flujo de Jira',
+            icon: 'cycle',
+            points: [
+              'Diseñé una entidad de ejecución de regresión (RTR) a nivel de producto en el modelo de Jira, porque el esquema solo representaba la regresión por sprint (STR) o por historia (ATR).',
+              'La vinculé al plan de regresión (RTP) y al épico de artefactos de QA, con alcance de producto completo y ejecución por release, por hito o continua.'
+            ],
+            impact: [
+              'La regresión dejó de perderse entre sprints: ahora tiene un resultado propio y trazable que reúne los casos de todos los sprints.',
+              'El equipo puede reportar cobertura y veredictos GO/NO-GO sobre el producto completo, no solo sobre un sprint aislado.'
+            ]
+          },
+          {
+            title: 'Bugs reportados en el harness de QA',
+            icon: 'risk',
+            points: [
+              'Detecté y documenté tres fallas de portabilidad en Windows del harness de QA: la migración cross-harness rechazaba junctions válidas, la verificación de variables marcaba falsos positivos y el comando de políticas de git rompía por una ruta /tmp inexistente (issues #25, #26 y #34).',
+              'Cada reporte incluyó entorno, causa raíz, pasos de reproducción y un parche validado: normalizar separadores a POSIX y usar el directorio temporal del sistema.'
+            ],
+            impact: [
+              'Los tres bugs quedaron cerrados y desbloquearon el flujo completo del harness en Windows: migración, commits y políticas de git.',
+              'La causa raíz era compartida —rutas POSIX comparadas contra rutas nativas— así que el reporte dejó el patrón documentado para evitar una cuarta ocurrencia.'
+            ]
+          },
+          {
+            title: 'Sistema de subagentes de QA',
+            icon: 'orchestration',
+            points: [
+              'Definí cinco roles especializados (qa-plan, qa-code, qa-write, qa-bulk y qa-vision) y los mapeé a seis skills de testing con más de 24 puntos de despacho en todo el pipeline: shift-left, sprint testing, documentación, automatización y regresión.',
+              'Asigné cada tipo de tarea al modelo adecuado —razonamiento, código, mecánico, prosa y visión— y definí patrones de ejecución single, secuencial, paralelo, background e inline, con topes de concurrencia y fallback para horas pico.'
+            ],
+            impact: [
+              'El pipeline pasó de pasos manuales sueltos a un flujo orquestado y repetible, donde cada tarea va al rol y al modelo más eficiente.',
+              'El paralelismo en creación de casos, verificación y clasificación de fallos redujo el tiempo de las etapas más pesadas, y los modelos gratuitos bajaron el costo de las tareas mecánicas.'
+            ]
           }
         ]
       }
@@ -359,6 +395,42 @@ const PANEL_COPY = {
               'Dynamic MCP management avoided loading tools that a session did not use, reducing potential token consumption.',
               'Dependency visualization and the alert system made errors and conflicts easier to identify.',
               'And the ability to switch models and manage components gave more flexibility and control over agent behavior.'
+            ]
+          },
+          {
+            title: 'Jira workflow improvement',
+            icon: 'cycle',
+            points: [
+              'I designed a product-level regression execution entity (RTR) in the Jira model, because the schema only represented regression per sprint (STR) or per story (ATR).',
+              'I linked it to the regression plan (RTP) and the QA Test Artifacts epic, with full-product scope and execution per release, per milestone or continuous.'
+            ],
+            impact: [
+              'Regression stopped getting lost between sprints: it now has its own traceable result that aggregates the cases from every sprint.',
+              'The team can report coverage and GO/NO-GO verdicts for the whole product, not just for an isolated sprint.'
+            ]
+          },
+          {
+            title: 'QA harness bug reports',
+            icon: 'risk',
+            points: [
+              'I found and documented three Windows portability failures in the QA harness: cross-harness migration rejected valid junctions, the variable check raised false positives and the git policy command crashed on a missing /tmp path (issues #25, #26 and #34).',
+              'Each report included environment, root cause, reproduction steps and a validated patch: normalize separators to POSIX and use the system temp directory.'
+            ],
+            impact: [
+              'All three bugs were closed and unblocked the full harness flow on Windows: migration, commits and git policies.',
+              'The root cause was shared —POSIX paths compared against native paths— so the reports left the pattern documented to prevent a fourth occurrence.'
+            ]
+          },
+          {
+            title: 'QA subagent system',
+            icon: 'orchestration',
+            points: [
+              'I defined five specialized roles (qa-plan, qa-code, qa-write, qa-bulk and qa-vision) and mapped them to six testing skills across 24+ dispatch points in the pipeline: shift-left, sprint testing, documentation, automation and regression.',
+              'I assigned each task type to the right model —reasoning, code, mechanical, prose and vision— and defined single, sequential, parallel, background and inline execution patterns, with concurrency caps and peak-hour fallback.'
+            ],
+            impact: [
+              'The pipeline went from loose manual steps to an orchestrated, repeatable flow where every task goes to the most efficient role and model.',
+              'Parallelism in case creation, verification and failure classification cut time on the heaviest stages, and free models lowered the cost of mechanical work.'
             ]
           }
         ]
@@ -1425,6 +1497,9 @@ export function createOptionPanel() {
 
     function paint() {
       grid.dataset.page = String(page);
+      grid.style.setProperty('--pager-cols', String(items.length));
+      grid.style.setProperty('--pager-pages', String(pages));
+      grid.style.setProperty('--pager-page', String(page));
       [...grid.children].forEach((card, index) => {
         const inPage = Math.floor(index / perPage) === page;
         card.tabIndex = inPage ? 0 : -1;
@@ -2044,7 +2119,9 @@ export function createOptionPanel() {
     if (panel.contains(event.target)) return;
     if (
       event.target.closest &&
-      event.target.closest('.wheel-item, .wheel-hint, #wheel, .corner-hud, .badge-modal')
+      event.target.closest(
+        '.wheel-item, .wheel-hint, #wheel, .corner-hud, .badge-modal, .badges-modal, .badges-button'
+      )
     ) {
       return;
     }
@@ -2052,9 +2129,10 @@ export function createOptionPanel() {
   });
 
   document.addEventListener('keydown', (event) => {
-    // Escape belongs to the badge dialog while it is open; the panel stays
-    // behind it (the dialog handles Escape natively).
-    if (event.key === 'Escape' && !(badgeModal && badgeModal.open)) close();
+    // Escape belongs to whichever dialog is open (badge, checklist,
+    // congratulations): the panel stays behind it and must survive.
+    if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+    close();
   });
 
   // ES/EN flip while open: re-render the visible copy in the new language.

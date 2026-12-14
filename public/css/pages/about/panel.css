@@ -619,11 +619,11 @@ html.is-deeplink #face-veil {
 }
 
 /* Logros pager: three cards on screen inside a clipped stage; the track
-   holds all six in one row at double width and the arrows translate it by
-   one page, so paging reads as one continuous strip sliding sideways.
-   Track width = 2 stage widths + one column gap (6 cards + 5 gaps =
-   2 × (3 cards + 2 gaps) + 1 gap); the page-2 offset is half the track
-   plus half a gap. */
+   holds every card in one row at `--pager-pages` stage widths and the
+   arrows translate it by one page, so paging reads as one continuous
+   strip sliding sideways. Track width = pages × stage + (pages - 1) gaps;
+   a page offset is one stage plus one gap, which as a share of the track
+   is (100% + gap) / pages. The JS sets the three custom properties. */
 #option-panel-text .badge-pager {
   --badge-gap-x: clamp(8px, 1.2vw, 16px);
   display: flex;
@@ -640,17 +640,23 @@ html.is-deeplink #face-veil {
 }
 
 #option-panel-text .badge-pager-track {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  --pager-cols: 6;
+  --pager-pages: 2;
+  --pager-page: 0;
+  grid-template-columns: repeat(var(--pager-cols), minmax(0, 1fr));
   grid-template-rows: minmax(0, 1fr);
   column-gap: var(--badge-gap-x);
-  width: calc(200% + var(--badge-gap-x));
-  transform: translateX(0);
+  width: calc(
+    var(--pager-pages) * 100% + (var(--pager-pages) - 1) * var(--badge-gap-x)
+  );
+  transform: translateX(
+    calc(
+      -1 * var(--pager-page) *
+        (100% / var(--pager-pages) + var(--badge-gap-x) / var(--pager-pages))
+    )
+  );
   transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
   will-change: transform;
-}
-
-#option-panel-text .badge-pager-track[data-page="1"] {
-  transform: translateX(calc(-50% - var(--badge-gap-x) / 2));
 }
 
 #option-panel-text .badge-pager-arrow {

@@ -44,7 +44,10 @@ const CARD_GROUPS = [
       { id: 'logro-trace', es: 'Trazabilidad de casos', en: 'Case traceability' },
       { id: 'logro-jira', es: 'Mapeo de Jira', en: 'Jira mapping' },
       { id: 'logro-workflow', es: 'Validación de workflows', en: 'Workflow validation' },
-      { id: 'logro-harness', es: 'Configuración del Arnés de IA', en: 'AI harness setup' }
+      { id: 'logro-harness', es: 'Configuración del Arnés de IA', en: 'AI harness setup' },
+      { id: 'logro-cycle', es: 'Mejora del flujo de Jira', en: 'Jira workflow improvement' },
+      { id: 'logro-risk', es: 'Bugs reportados en el harness', en: 'QA harness bug reports' },
+      { id: 'logro-orchestration', es: 'Sistema de subagentes de QA', en: 'QA subagent system' }
     ]
   },
   {
