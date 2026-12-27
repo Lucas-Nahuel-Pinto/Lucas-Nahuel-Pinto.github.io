@@ -1,0 +1,33 @@
+/* Intro scene: page-level defaults. Shared tokens (fonts, focus, text) come
+   from css/base/tokens.css. */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-heading);
+  color: var(--text);
+  background-color: #030a14; /* fallback while the image loads */
+  overflow: hidden;
+}
+
+/* Page scene: everything the exit dive scales together (background,
+   navbar, chart, board overlays). The loading veil lives OUTSIDE this
+   wrapper so it always covers at normal scale. */
+#page-zoom {
+  position: fixed;
+  inset: 0;
+  /* Night artwork (dark mode, the default). js/lib/theme.js flips
+     data-theme on <html>; the day variant swaps in below. */
+  background-image: url("/assets/media/backgrounds/mainPage-bg-night.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Light mode: same scene, daytime artwork. Higher specificity than the
+   #page-zoom id rule above, so it wins without !important. */
+[data-theme="light"] #page-zoom {
+  background-image: url("/assets/media/backgrounds/mainPage-bg-day.jpg");
+}

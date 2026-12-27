@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lucas Pinto — Portfolio</title>
+    <meta
+      name="description"
+      content="Menú principal 3D en forma de gráfico de torta: Mi Metodología y proyectos personales de Lucas Pinto."
+    />
+    <!-- Theme: apply the stored preference before the first paint so the
+         intro never flashes the default (dark) artwork. Dark ships as the
+         static data-theme="dark" on <html> — no JS needed for the default. -->
+    <script>
+      try {
+        var storedTheme = localStorage.getItem('portfolio-theme');
+        if (storedTheme === 'light' || storedTheme === 'dark') {
+          document.documentElement.dataset.theme = storedTheme;
+        }
+      } catch (error) {
+        /* private mode / storage disabled: stay on the dark default */
+      }
+    </script>
+    <!-- Loading veil: inline critical CSS — no fetch, so the very first
+         paint is always the opaque veil even if Firefox forces layout
+         before the other stylesheets load (bug 1404468). -->
+    <style>
+      /* Full-screen loading veil. js/lib/loader.js adds .is-done once the
+         critical resources are ready; the transition layer toggles the
+         same veil around same-origin navigations.
+         html/body background: any paint that happens between the first
+         bytes of <body> and the veil div being parsed comes out dark
+         instead of the default white canvas. */
+      html,
+      body {
+        background: #030a14;
+      }
+
+      #page-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #030a14;
+        opacity: 1;
+        transition: opacity 0.45s ease, visibility 0s linear 0s;
+      }
+
+      #page-loader.is-done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        /* Keep covering (and blocking) until the fade finishes. */
+        transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+      }
+
+      /* Indeterminate spinner: thin cyan ring with the site's glow recipe. */
+      .loader-spinner {
+        width: 46px;
+        height: 46px;
+        border: 3px solid rgba(120, 240, 255, 0.16);
+        border-top-color: #7ef0ff;
+        border-radius: 50%;
+        box-shadow:
+          0 0 14px rgba(80, 215, 255, 0.55),
+          inset 0 0 10px rgba(80, 215, 255, 0.14);
+        animation: loader-spin 0.8s linear infinite;
+      }
+
+      @keyframes loader-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #page-loader,
+        #page-loader.is-done {
+          transition: none;
+        }
+
+        .loader-spinner {
+          animation: none;
+        }
+      }
+    </style>
+    <noscript><style>#page-loader { display: none; }</style></noscript>
+    <link rel="stylesheet" href="/css/base/reset.css" />
+    <link rel="stylesheet" href="/css/base/tokens.css" />
+    <link rel="stylesheet" href="/css/pages/intro/tokens.css" />
+    <link rel="stylesheet" href="/css/base/hud.css" />
+    <link rel="stylesheet" href="/css/pages/intro/stage.css" />
+    <link rel="stylesheet" href="/css/pages/intro/board.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="application-name" content="Lucas-Pinto" />
+    <meta name="theme-color" content="#040e4f" />
+  </head>
+  <body>
+    <!-- Loading veil: paints on the first frame, hidden by js/lib/loader.js -->
+    <div id="page-loader" role="status" aria-label="Cargando" data-i18n-aria="loading">
+      <span class="loader-spinner" aria-hidden="true"></span>
+    </div>
+
+    <!-- Page scene: everything the exit dive scales together. The loading
+         veil above stays OUTSIDE this wrapper so it covers at normal scale. -->
+    <div id="page-zoom">
+    <!-- Corner HUD (theme, language, core link): the markup lives in
+         js/lib/hud.js, the geometry and states in css/base/hud.css. -->
+    <div class="corner-hud" data-variant="brand"></div>
+
+    <main class="stage">
+      <h1 class="sr-only">Lucas Pinto — Portfolio</h1>
+
+      <div id="chart-wrap" class="chart-wrap">
+        <canvas id="chart"></canvas>
+
+        <!-- Minimalist side arrows (rotate menu) -->
+        <button type="button" class="chart-arrow chart-arrow--left" aria-label="Seccion anterior" data-i18n-aria="prevSection">
+          <svg viewBox="0 0 18 10" fill="none" aria-hidden="true">
+            <path d="M13 1 L5 5 L13 9" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button type="button" class="chart-arrow chart-arrow--right" aria-label="Seccion siguiente" data-i18n-aria="nextSection">
+          <svg viewBox="0 0 18 10" fill="none" aria-hidden="true">
+            <path d="M5 1 L13 5 L5 9" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <!-- Visible fallback when WebGL is unavailable -->
+        <div id="fallback">
+          <a href="methodology.html" data-i18n="methodology">Metodología</a>
+          <a href="proyectos.html#qa-flow-checker">QA Flow Checker</a>
+          <a href="proyectos.html#jira-trace-mapper">Jira Trace Mapper</a>
+          <a href="proyectos.html#harness-tweaker">Harness Tweaker</a>
+          <a href="proyectos.html#agents-manager">Agents Manager</a>
+        </div>
+
+        <!-- Name of the active section, right below the chart -->
+        <p id="chart-label" aria-live="polite"><span id="chart-label-text"></span></p>
+      </div>
+
+      <!-- Interactive overlays over the boards painted in the background.
+           viewBox matches the background image (1672x941) so both keep the
+           boards' perspective at any viewport size. -->
+      <svg
+        class="board-menu"
+        viewBox="0 0 1672 941"
+        preserveAspectRatio="none"
+        role="group"
+        aria-label="Seleccionar proyecto"
+        data-i18n-aria="selectProject"
+      >
+        <defs>
+          <!-- The panel reads as a screen: horizontal scanlines plus a slow
+               sweep band, clipped to the panel's halo quad so both follow its
+               perspective. Painted over the slides (pointer-events: none). -->
+          <pattern id="board-scanlines" width="12" height="3" patternUnits="userSpaceOnUse">
+            <rect x="0" y="0" width="12" height="1" fill="#00121f" opacity="0.22" />
+          </pattern>
+          <linearGradient id="board-sweep" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c8f8ff" stop-opacity="0" />
+            <stop offset="45%" stop-color="#c8f8ff" stop-opacity="0.14" />
+            <stop offset="55%" stop-color="#c8f8ff" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#c8f8ff" stop-opacity="0" />
+          </linearGradient>
+          <clipPath id="board-slider-clip">
+            <polygon points="1093,212 1379,186 1379,409 1089,373" />
+          </clipPath>
+          <!-- Projects board screen: measured off the painted panel's inner
+               edge, so the scanlines and the sweep stay inside the frame even
+               though this board is bigger and tilted the other way. -->
+          <clipPath id="board-projects-clip">
+            <polygon points="246.6,210.9 572,225 574,368 273.6,428" />
+          </clipPath>
+        </defs>
+        <!-- Projects board: project menu.
+             Panel-local coordinates (340x216) mapped onto the board's quad.
+             The painted frame has real perspective (its edges converge), so
+             each element gets its own best-fit affine of the homography —
+             one matrix per row keeps every row parallel to its own edge.
+
+             The panel shows three rows but the menu lists one row per
+             project, so the list scrolls instead of shrinking the type:
+             the rows live in #board-list-scroll, clipped to the panel's
+             inner quad, and the bar on the right is a real control
+             (js/pages/intro/board.js). -->
+        <g id="board-projects">
+          <g transform="matrix(0.9258,0.0082,0.0626,0.8358,269.6518,215.6371)">
+            <text class="panel-title" x="98" y="37" fill="#ffffff" data-i18n="projects">Proyectos</text>
+          </g>
+
+          <!-- List window: the panel's inner quad in viewBox units (rows at
+               panel-local y 58..184 of the 340x216 panel space). Each row
+               carries its own affine, so a panel-local clip would not map to
+               a single polygon — the window is clipped here instead. -->
+          <clipPath id="board-list-clip" clipPathUnits="userSpaceOnUse">
+            <polygon points="268.16,284.45 584.33,274.86 591.97,371.31 276.24,402.79" />
+          </clipPath>
+
+          <g clip-path="url(#board-list-clip)">
+            <!-- Pointer/wheel catcher for the gaps between rows: painted
+                 first so the row links stay on top of it. -->
+            <rect class="board-list-hit" x="250" y="255" width="360" height="170" />
+
+            <g id="board-list-scroll">
+              <g transform="matrix(0.9299,-0.0282,0.0623,0.8483,264.5511,235.2481)">
+                <a href="proyectos.html#jira-trace-mapper" aria-label="Ir a Jira Trace Mapper" data-i18n-aria="goToJira">
+                  <rect class="row-bg" x="12" y="58" width="318" height="40" rx="8" />
+                  <circle cx="30" cy="78" r="8.5" fill="#43e05a" />
+                  <text class="row-label" x="47" y="86">Jira Trace Mapper</text>
+                  <path class="row-chev" d="M309 72 L315 78 L309 84" fill="none" stroke="#eaf9ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </a>
+              </g>
+
+              <g transform="matrix(0.9293,-0.0603,0.0625,0.8516,264.6319,240.4101)">
+                <a href="proyectos.html#qa-flow-checker" aria-label="Ir a QA Flow Checker" data-i18n-aria="goToQa">
+                  <rect class="row-bg" x="12" y="100" width="318" height="40" rx="8" />
+                  <circle cx="30" cy="120" r="8.5" fill="#ffd22b" />
+                  <text class="row-label" x="47" y="128">QA Flow Checker</text>
+                  <path class="row-chev" d="M309 114 L315 120 L309 126" fill="none" stroke="#eaf9ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </a>
+              </g>
+
+              <g transform="matrix(0.9286,-0.0926,0.0627,0.855,264.7044,245.4722)">
+                <a href="proyectos.html#harness-tweaker" aria-label="Ir a Harness Tweaker" data-i18n-aria="goToTweaker">
+                  <rect class="row-bg" x="12" y="142" width="318" height="40" rx="8" />
+                  <circle cx="30" cy="162" r="8.5" fill="#ff5545" />
+                  <text class="row-label" x="47" y="170">Harness Tweaker</text>
+                  <path class="row-chev" d="M309 156 L315 162 L309 168" fill="none" stroke="#eaf9ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </a>
+              </g>
+
+              <g transform="matrix(0.928,-0.1247,0.0629,0.8584,264.778,250.63)">
+                <a href="proyectos.html#agents-manager" aria-label="Ir a Agents Manager" data-i18n-aria="goToHarness">
+                  <rect class="row-bg" x="12" y="184" width="318" height="40" rx="8" />
+                  <circle cx="30" cy="204" r="8.5" fill="#b07bff" />
+                  <text class="row-label" x="47" y="212">Agents Manager</text>
+                  <path class="row-chev" d="M309 198 L315 204 L309 210" fill="none" stroke="#eaf9ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </a>
+              </g>
+            </g>
+
+            <!-- Scrollbar: rides the middle row's affine so it sits in the
+                 panel's perspective; the thumb's y is set by js/pages/intro/board.js
+                 in panel-local units. -->
+            <g id="board-scrollbar" transform="matrix(0.9293,-0.0603,0.0625,0.8516,264.6319,240.4101)" aria-hidden="true">
+              <rect class="scroll-track" x="321" y="58" width="6" height="126" rx="3" />
+              <rect class="scroll-thumb" x="321" y="58" width="6" height="95" rx="3" />
+            </g>
+          </g>
+
+          <!-- Screen effect, same language as the Logros board: scanlines plus
+               a slow sweep band, clipped to this panel. Painted last so it
+               covers the list like a display overlay; pointer-events stay off
+               so the rows and the scrollbar keep working. -->
+          <g class="board-screen" clip-path="url(#board-projects-clip)" aria-hidden="true">
+            <rect class="board-scanlines" x="240" y="196" width="350" height="250" fill="url(#board-scanlines)" />
+            <rect class="board-sweep" x="240" y="190" width="350" height="86" fill="url(#board-sweep)" />
+          </g>
+        </g>
+
+        <!-- Logros board: the painted "Test Execution" screen rotates through
+             four sections (Logros, Experiencia, Habilidades, Contactar).
+             Transparent overlay — the artwork shows through untouched.
+             The painted screen is a TRAPEZOID (left edge 161px tall, right
+             edge 223px), so its box can't be an affine rect: both polygons
+             carry the 4 vertices measured off mainPage-bg-night.jpg
+             (TL 1082,202 / TR 1390,174 / BR 1390,421 / BL 1078,383) —
+             edit each point independently to re-register the box.
+             js/pages/intro/slider.js advances the slides every 5s and pauses
+             while the pointer or the keyboard focus rests on the board. -->
+        <g id="board-slider">
+          <g class="board-slide is-active">
+            <a class="board-link" href="about.html#resueltos" data-no-zoom aria-label="Ir a Logros" data-i18n-aria="goToAchievements">
+              <!-- Invisible hit area: frame glow centerline -->
+              <polygon class="board-hit" points="1082,202 1390,174 1390,421 1078,383" />
+              <!-- Hover halo: same quad inset 11px, just inside the glow -->
+              <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
+              <!-- Icon and label ride the same perspective. The icon is
+                   centred on the halo quad's centroid (1235,295): each <image>
+                   is offset by half its own box so the artwork's middle lands
+                   on that point. The section name is the .board-float chip
+                   parked right of the panel, above the raccoon; it fades in on
+                   hover. .board-slide-text is the animated wrapper. -->
+              <g class="board-slide-text">
+                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,295) rotate(-2) scale(2.3)">
+                  <image href="/assets/media/icons/achievements-icon.png" x="-29" y="-28.2" width="58" height="55.94" preserveAspectRatio="xMidYMid meet" />
+                </g>
+                <!-- Floating label: the section name appears to the right of the panel,
+                     above the raccoon, while the pointer or keyboard focus rests here. -->
+                <g class="board-float" aria-hidden="true">
+                  <rect class="board-float-bg" x="1402" y="212" width="166" height="40" rx="9" />
+                  <rect class="board-float-tab" x="1413" y="221" width="3.5" height="22" rx="1.75" />
+                  <text class="board-float-text" x="1488" y="239" text-anchor="middle" data-i18n="achievements">Logros</text>
+                </g>
+              </g>
+            </a>
+          </g>
+
+          <g class="board-slide">
+            <a class="board-link" href="about.html#experiencia" data-no-zoom aria-label="Ir a Experiencia" data-i18n-aria="goToExperience">
+              <polygon class="board-hit" points="1082,202 1390,174 1390,421 1078,383" />
+              <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
+              <g class="board-slide-text">
+                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,295) rotate(-2) scale(2.3)">
+                  <image href="/assets/media/icons/experience-icon.png" x="-29" y="-28.65" width="58" height="55.94" preserveAspectRatio="xMidYMid meet"></image>
+                </g>
+                <!-- Floating label: the section name appears to the right of the panel,
+                     above the raccoon, while the pointer or keyboard focus rests here. -->
+                <g class="board-float" aria-hidden="true">
+                  <rect class="board-float-bg" x="1402" y="212" width="166" height="40" rx="9" />
+                  <rect class="board-float-tab" x="1413" y="221" width="3.5" height="22" rx="1.75" />
+                  <text class="board-float-text" x="1488" y="239" text-anchor="middle" data-i18n="experience">Experiencia</text>
+                </g>
+              </g>
+            </a>
+          </g>
+
+          <g class="board-slide">
+            <a class="board-link" href="about.html#herramientas" data-no-zoom aria-label="Ir a Habilidades" data-i18n-aria="goToSkills">
+              <polygon class="board-hit" points="1082,202 1390,174 1390,421 1078,383" />
+              <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
+              <g class="board-slide-text">
+                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,295) rotate(-2) scale(2.3)">
+                  <image href="/assets/media/icons/skills-icon.png" x="-28.66" y="-28.42" width="58" height="55.94" preserveAspectRatio="xMidYMid meet"></image>
+                </g>
+                <!-- Floating label: the section name appears to the right of the panel,
+                     above the raccoon, while the pointer or keyboard focus rests here. -->
+                <g class="board-float" aria-hidden="true">
+                  <rect class="board-float-bg" x="1402" y="212" width="166" height="40" rx="9" />
+                  <rect class="board-float-tab" x="1413" y="221" width="3.5" height="22" rx="1.75" />
+                  <text class="board-float-text" x="1488" y="239" text-anchor="middle" data-i18n="tools">Habilidades</text>
+                </g>
+              </g>
+            </a>
+          </g>
+
+          <g class="board-slide">
+            <a class="board-link" href="about.html#contacto" data-no-zoom aria-label="Ir a Contactar" data-i18n-aria="goToContact">
+              <polygon class="board-hit" points="1082,202 1390,174 1390,421 1078,383" />
+              <polygon class="board-link-bg" points="1093,212 1379,186 1379,409 1089,373" />
+              <g class="board-slide-text">
+                <g class="board-slide-icon" aria-hidden="true" transform="translate(1235,295) rotate(-2) scale(2.3)">
+                <image href="/assets/media/icons/contact-icon.png" x="-29.11" y="-27.63" width="58" height="55.94" preserveAspectRatio="xMidYMid meet"></image>
+                </g>
+                <!-- Floating label: the section name appears to the right of the panel,
+                     above the raccoon, while the pointer or keyboard focus rests here. -->
+                <g class="board-float" aria-hidden="true">
+                  <rect class="board-float-bg" x="1402" y="212" width="166" height="40" rx="9" />
+                  <rect class="board-float-tab" x="1413" y="221" width="3.5" height="22" rx="1.75" />
+                  <text class="board-float-text" x="1488" y="239" text-anchor="middle" data-i18n="contact">Contactar</text>
+                </g>
+              </g>
+            </a>
+          </g>
+
+          <!-- Side arrows: step one section back/forward. They sit above the
+               slide links (painted last) and carry their own handler, so a
+               click on them never navigates. Only the chevron is painted; the
+               hit rect is transparent and the ring shows on keyboard focus. -->
+          <g class="board-arrow board-arrow--prev" role="button" tabindex="0" aria-label="Sección anterior" data-i18n-aria="prevSection">
+            <rect class="board-arrow-hit" x="1100" y="280" width="40" height="40" rx="8" />
+            <path class="board-arrow-icon" d="M1128 289 L1116 300 L1128 311" />
+          </g>
+          <g class="board-arrow board-arrow--next" role="button" tabindex="0" aria-label="Sección siguiente" data-i18n-aria="nextSection">
+            <rect class="board-arrow-hit" x="1329" y="282" width="40" height="40" rx="8" />
+            <path class="board-arrow-icon" d="M1340 291 L1352 302 L1340 313" />
+          </g>
+
+          <!-- Screen effect: scanlines + a slow sweep band, clipped to the
+               panel. Painted last so it covers icon and title like a display
+               overlay; pointer-events stay off so the controls work. -->
+          <g class="board-screen" clip-path="url(#board-slider-clip)" aria-hidden="true">
+            <rect class="board-scanlines" x="1080" y="170" width="320" height="260" fill="url(#board-scanlines)" />
+            <rect class="board-sweep" x="1080" y="168" width="320" height="86" fill="url(#board-sweep)" />
+          </g>
+        </g>
+      </svg>
+
+      <!-- Real links: keyboard, SEO and semantic layer over the 3D canvas -->
+      <nav class="sr-only" aria-label="Secciones del portfolio" data-i18n-aria="portfolioSections">
+        <a id="sr-about" href="methodology.html" data-i18n="methodology">Metodología</a>
+        <a id="sr-p1" href="proyectos.html#harness-tweaker">Harness Tweaker</a>
+        <a id="sr-p2" href="proyectos.html#qa-flow-checker">QA Flow Checker</a>
+        <a id="sr-p3" href="proyectos.html#jira-trace-mapper">Jira Trace Mapper</a>
+        <a id="sr-p4" href="proyectos.html#agents-manager">Agents Manager</a>
+      </nav>
+    </main>
+    </div><!-- /#page-zoom -->
+
+    <script type="module" src="/js/pages/intro/index.js"></script>
+
+    <script type="module" src="/js/pages/intro/chart.js"></script>
+  </body>
+</html>

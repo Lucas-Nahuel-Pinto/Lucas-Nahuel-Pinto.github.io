@@ -1,0 +1,285 @@
+/* Board overlays: interactive screens laid over the boards painted in the
+   background artwork. The overlay SVG uses the background image's viewBox
+   (1672x941), so it registers with the scene at every viewport size. */
+.board-menu {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  /* Only the links take the pointer; the rest of the stage must stay
+     interactive for the 3D pie behind it. */
+  pointer-events: none;
+}
+
+.board-menu a {
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+}
+
+/* --- Project board: menu rows --- */
+.board-menu .row-bg {
+  fill: transparent;
+  stroke: transparent;
+  transition: fill 0.15s ease, stroke 0.15s ease;
+}
+
+.board-menu a:hover .row-bg {
+  fill: rgba(120, 240, 255, 0.18);
+  stroke: rgba(140, 245, 255, 0.55);
+}
+
+.board-menu a:focus-visible .row-bg {
+  fill: rgba(120, 240, 255, 0.2);
+  stroke: #facc15;
+}
+
+.board-menu .row-label {
+  fill: #eaf9ff;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  letter-spacing: 0.01em;
+}
+
+.board-menu a:hover .row-label,
+.board-menu a:focus-visible .row-label {
+  fill: #ffffff;
+}
+
+.board-menu .row-chev {
+  opacity: 0.4;
+  transition: opacity 0.15s ease;
+}
+
+.board-menu a:hover .row-chev,
+.board-menu a:focus-visible .row-chev {
+  opacity: 1;
+}
+
+.board-menu .panel-title {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  letter-spacing: 0.02em;
+}
+
+/* --- Projects board: scrollable list ---
+   The painted panel shows three rows; the rest of the menu scrolls inside it
+   (js/pages/intro/board.js drives #board-list-scroll and the thumb). */
+.board-menu .board-list-hit {
+  fill: transparent;
+  pointer-events: auto;
+}
+
+.board-menu .scroll-track {
+  fill: rgba(4, 22, 48, 0.4);
+  stroke: rgba(126, 240, 255, 0.3);
+  stroke-width: 0.5;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.board-menu .scroll-thumb {
+  fill: #d9f8ff;
+  fill-opacity: 0.85;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(0 0 2.5px rgba(126, 240, 255, 0.8));
+  transition: fill 0.15s ease;
+}
+
+.board-menu .scroll-thumb:hover,
+.board-menu .scroll-thumb.is-dragging {
+  fill: #ffffff;
+  cursor: grabbing;
+}
+
+/* --- Logros board: whole-board link --- */
+.board-menu .board-hit {
+  fill: transparent;
+}
+
+.board-menu .board-link-bg {
+  fill: transparent;
+  transition: fill 0.15s ease, filter 0.15s ease;
+}
+
+.board-menu a:hover .board-link-bg,
+.board-menu a:focus-visible .board-link-bg {
+  fill: rgba(126, 240, 255, 0.22);
+  filter: drop-shadow(0 0 9px rgba(126, 240, 255, 0.9));
+}
+
+/* Floating label: the section name leaves the artwork alone and rides out to
+   the right of the panel, above the raccoon. It unfolds out of the panel's
+   right edge: a clip wipe opens from its own left border (the side facing the
+   panel) instead of sliding the whole chip, so the type never stretches. The
+   insets are negative on the other three sides so the chip's drop shadow is
+   not clipped once it is open. It shows while the panel (or one of its side
+   arrows) is hovered or holds keyboard focus; pointer-events stays off so the
+   chip never becomes a second target. */
+.board-float {
+  opacity: 0;
+  clip-path: inset(-20px 100% -20px 0);
+  transition: opacity 0.18s ease, clip-path 0.4s cubic-bezier(0.25, 0.8, 0.3, 1);
+  pointer-events: none;
+}
+
+.board-slide a:hover .board-float,
+.board-slide a:focus-visible .board-float,
+#board-slider:hover .board-slide.is-active .board-float,
+#board-slider:has(.board-arrow:focus-visible) .board-slide.is-active .board-float {
+  opacity: 1;
+  clip-path: inset(-20px);
+}
+
+.board-float-bg {
+  fill: rgba(2, 16, 36, 0.72);
+  stroke: rgba(126, 240, 255, 0.6);
+  stroke-width: 1.4;
+  filter: drop-shadow(0 4px 14px rgba(0, 8, 20, 0.6));
+}
+
+.board-float-tab {
+  fill: #7ef0ff;
+}
+
+.board-float-text {
+  fill: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 19px;
+  letter-spacing: 0.07em;
+}
+
+.board-menu .board-link-rule {
+  stroke: rgba(126, 240, 255, 0.5);
+  stroke-width: 1.6;
+  transition: stroke 0.15s ease;
+}
+
+.board-menu a:hover .board-link-rule,
+.board-menu a:focus-visible .board-link-rule {
+  stroke: #7ef0ff;
+}
+
+/* --- Logros board: rotating sections ---
+   Four stacked slides share the same hit quad; only the live one takes the
+   pointer. Icon and floating label ride in .board-slide-text so they can fade
+   in and out without touching the perspective matrix on their groups. */
+.board-slide {
+  pointer-events: none;
+}
+
+.board-slide.is-active {
+  pointer-events: auto;
+}
+
+.board-slide:not(.is-active) a {
+  pointer-events: none;
+}
+
+.board-slide-text {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.board-slide.is-active .board-slide-text {
+  opacity: 1;
+}
+
+/* Only a slide that is no longer live can play the leave animation; an active
+   slide always wins, so a fast run never shows an empty panel. */
+.board-slide.is-leaving:not(.is-active) .board-slide-text {
+  opacity: 0;
+}
+
+/* A burst of steps swaps icons with no fade: the transition can't keep up
+   with a fast scroll and the panel would read as empty. */
+#board-slider.is-instant .board-slide-text {
+  transition: none;
+}
+
+/* Side arrows: the chevron alone, no container. A transparent rect keeps a
+   comfortable hit target; the ring only appears for keyboard focus. */
+.board-menu .board-arrow {
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+}
+
+.board-menu .board-arrow-hit {
+  fill: transparent;
+}
+
+.board-menu .board-arrow-icon {
+  fill: none;
+  stroke: #d9f8ff;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px rgba(120, 230, 255, 0.55));
+  transition: stroke 0.15s ease, filter 0.15s ease;
+}
+
+.board-menu .board-arrow:hover .board-arrow-icon {
+  stroke: #ffffff;
+  filter: drop-shadow(0 0 5px rgba(170, 245, 255, 0.95)) drop-shadow(0 0 12px rgba(0, 150, 255, 0.6));
+}
+
+/* Keyboard focus: no box around the chevron, just the chevron itself turning
+   gold with a halo, so the indicator matches the boxless design. */
+.board-menu .board-arrow:focus-visible .board-arrow-icon {
+  stroke: #facc15;
+  filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.95)) drop-shadow(0 0 14px rgba(250, 204, 21, 0.55));
+}
+
+/* Slide icon: all four sections use illustrated art with its own outlines, so
+   the only treatment is the same soft cyan halo — no scrim, no black shadow
+   behind the artwork. */
+.board-slide-icon {
+  filter: drop-shadow(0 0 4px rgba(150, 240, 255, 0.75));
+}
+
+/* Screen overlay: the panel reads as a display transmitting the image. Thin
+   dark scanlines plus a slow sweep band, clipped to the panel quad. */
+.board-screen {
+  pointer-events: none;
+}
+
+.board-scanlines {
+  opacity: 0.85;
+}
+
+.board-sweep {
+  animation: board-scan-sweep 6.5s linear infinite;
+}
+
+/* Offset the projects board so the two sweeps never travel in lockstep: a
+   negative delay starts it mid-cycle (no empty first pass) while keeping the
+   same 6.5s loop. */
+#board-projects .board-sweep {
+  animation-delay: -2.6s;
+}
+
+@keyframes board-scan-sweep {
+  from {
+    transform: translateY(-86px);
+  }
+  to {
+    transform: translateY(260px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board-sweep {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board-slide-text,
+  .board-float {
+    transition: none;
+  }
+}
